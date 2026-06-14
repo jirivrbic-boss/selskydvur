@@ -9,7 +9,7 @@ import {
   serverTimestamp,
   setDoc,
 } from "firebase/firestore";
-import { db } from "@/lib/firebase";
+import { getFirebaseDb } from "@/lib/firebase";
 import type { ContentDoc } from "@/types/firestore";
 
 const defaultBlocks: Omit<ContentDoc, "id" | "updatedAt">[] = [
@@ -28,7 +28,7 @@ export function CmsPanel() {
   async function load() {
     setLoading(true);
     try {
-      const snap = await getDocs(collection(db, "content"));
+      const snap = await getDocs(collection(getFirebaseDb(), "content"));
       const existing = snap.docs.map((d) => ({
         id: d.id,
         ...(d.data() as Omit<ContentDoc, "id">),
@@ -58,7 +58,7 @@ export function CmsPanel() {
       body: fd.get("body") as string,
       updatedAt: serverTimestamp(),
     };
-    await setDoc(doc(db, "content", block.key), data, { merge: true });
+    await setDoc(doc(getFirebaseDb(), "content", block.key), data, { merge: true });
     setSaved(block.key);
     setTimeout(() => setSaved(""), 2000);
     load();

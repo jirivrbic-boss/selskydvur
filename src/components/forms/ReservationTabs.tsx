@@ -3,7 +3,7 @@
 import { useState, FormEvent } from "react";
 import { useTranslations } from "next-intl";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
-import { db } from "@/lib/firebase";
+import { getFirebaseDb } from "@/lib/firebase";
 
 type Tab = "restaurant" | "pension" | "wedding";
 
@@ -52,7 +52,7 @@ function RestaurantForm() {
     setStatus("loading");
     const fd = new FormData(e.currentTarget);
     try {
-      await addDoc(collection(db, "reservations"), {
+      await addDoc(collection(getFirebaseDb(), "reservations"), {
         type: "table",
         name: fd.get("name"),
         email: fd.get("email"),
@@ -109,7 +109,7 @@ function PensionForm() {
     setStatus("loading");
     const fd = new FormData(e.currentTarget);
     try {
-      await addDoc(collection(db, "reservations"), {
+      await addDoc(collection(getFirebaseDb(), "reservations"), {
         type: "room",
         name: fd.get("name"),
         email: fd.get("email"),
@@ -170,7 +170,7 @@ function WeddingForm() {
     setStatus("loading");
     const fd = new FormData(e.currentTarget);
     try {
-      await addDoc(collection(db, "reservations"), {
+      await addDoc(collection(getFirebaseDb(), "reservations"), {
         type: "wedding",
         name: fd.get("name"),
         email: fd.get("email"),

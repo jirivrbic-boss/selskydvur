@@ -3,7 +3,7 @@
 import { FormEvent, useState } from "react";
 import { useTranslations } from "next-intl";
 import { addDoc, collection, serverTimestamp } from "firebase/firestore";
-import { db } from "@/lib/firebase";
+import { getFirebaseDb } from "@/lib/firebase";
 
 export function ContactInquiryForm() {
   const t = useTranslations("contact");
@@ -14,7 +14,7 @@ export function ContactInquiryForm() {
     setStatus("loading");
     const fd = new FormData(e.currentTarget);
     try {
-      await addDoc(collection(db, "inquiries"), {
+      await addDoc(collection(getFirebaseDb(), "inquiries"), {
         name: fd.get("name"),
         email: fd.get("email"),
         phone: fd.get("phone") || "",

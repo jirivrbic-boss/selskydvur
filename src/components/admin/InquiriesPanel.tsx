@@ -11,7 +11,7 @@ import {
   query,
   updateDoc,
 } from "firebase/firestore";
-import { db } from "@/lib/firebase";
+import { getFirebaseDb } from "@/lib/firebase";
 import type { InquiryDoc, InquiryStatus } from "@/types/firestore";
 import { StatusBadge, inquiryStatuses } from "@/components/admin/AdminUi";
 
@@ -23,7 +23,7 @@ export function InquiriesPanel() {
   async function load() {
     setLoading(true);
     try {
-      const snap = await getDocs(query(collection(db, "inquiries"), orderBy("createdAt", "desc")));
+      const snap = await getDocs(query(collection(getFirebaseDb(), "inquiries"), orderBy("createdAt", "desc")));
       setItems(snap.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<InquiryDoc, "id">) })));
     } catch {
       setItems([]);
@@ -37,13 +37,13 @@ export function InquiriesPanel() {
   }, []);
 
   async function updateStatus(id: string, status: InquiryStatus) {
-    await updateDoc(doc(db, "inquiries", id), { status });
+    await updateDoc(doc(getFirebaseDb(), "inquiries", id), { status });
     setItems((prev) => prev.map((i) => (i.id === id ? { ...i, status } : i)));
   }
 
   async function remove(id: string) {
     if (!confirm(t("confirmDelete"))) return;
-    await deleteDoc(doc(db, "inquiries", id));
+    await deleteDoc(doc(getFirebaseDb(), "inquiries", id));
     setItems((prev) => prev.filter((i) => i.id !== id));
   }
 

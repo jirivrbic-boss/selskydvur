@@ -16,7 +16,7 @@ import {
   type User,
 } from "firebase/auth";
 import { doc, getDoc, serverTimestamp, setDoc } from "firebase/firestore";
-import { auth, db } from "@/lib/firebase";
+import { getFirebaseAuth, getFirebaseDb } from "@/lib/firebase";
 import type { AppUser, UserRole } from "@/types/firestore";
 
 interface AuthContextValue {
@@ -34,7 +34,7 @@ interface AuthContextValue {
 const AuthContext = createContext<AuthContextValue | null>(null);
 
 async function fetchProfile(uid: string): Promise<AppUser | null> {
-  const snap = await getDoc(doc(db, "users", uid));
+  const snap = await getDoc(doc(getFirebaseDb(), "users", uid));
   if (!snap.exists()) return null;
   const data = snap.data();
   return {
@@ -62,7 +62,7 @@ async function ensureProfile(firebaseUser: User): Promise<AppUser | null> {
   };
 
   try {
-    await setDoc(doc(db, "users", firebaseUser.uid), {
+    await setDoc(doc(getFirebaseDb(), "users", firebaseUser.uid), {
       ...profile,
       createdAt: serverTimestamp(),
     });
@@ -78,16 +78,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   const refreshProfile = useCallback(async () => {
-    if (!auth.currentUser) {
+    if (!getFirebaseAuth().currentUser) {
       setProfile(null);
       return;
     }
-    const p = await ensureProfile(auth.currentUser);
+    const current = getFirebaseAuth().currentUser;
+    if (!current) {
+      setProfile(null);
+      return;
+    }
+    const p = await ensureProfile(current);
     setProfile(p);
   }, []);
 
   useEffect(() => {
-    const unsub = onAuthStateChanged(auth, async (firebaseUser) => {
+    const unsub = onAuthStateChanged(getFirebaseAuth(), async (firebaseUser) => {
       setUser(firebaseUser);
       if (firebaseUser) {
         const p = await ensureProfile(firebaseUser);
@@ -101,11 +106,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const signIn = useCallback(async (email: string, password: string) => {
-    await signInWithEmailAndPassword(auth, email, password);
+    await signInWithEmailAndPassword(getFirebaseAuth(), email, password);
   }, []);
 
   const signOut = useCallback(async () => {
-    await firebaseSignOut(auth);
+    await firebaseSignOut(getFirebaseAuth());
   }, []);
 
   const role = profile?.role ?? null;

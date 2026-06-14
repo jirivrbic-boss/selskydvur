@@ -13,7 +13,7 @@ import {
   setDoc,
   updateDoc,
 } from "firebase/firestore";
-import { db } from "@/lib/firebase";
+import { getFirebaseDb } from "@/lib/firebase";
 import { createAuthUser } from "@/lib/create-auth-user";
 import type { AppUser, UserRole } from "@/types/firestore";
 
@@ -27,7 +27,7 @@ export function UsersPanel() {
   async function load() {
     setLoading(true);
     try {
-      const snap = await getDocs(query(collection(db, "users"), orderBy("email")));
+      const snap = await getDocs(query(collection(getFirebaseDb(), "users"), orderBy("email")));
       setUsers(
         snap.docs.map((d) => ({
           uid: d.id,
@@ -57,7 +57,7 @@ export function UsersPanel() {
 
     try {
       const uid = await createAuthUser(email, password);
-      await setDoc(doc(db, "users", uid), {
+      await setDoc(doc(getFirebaseDb(), "users", uid), {
         email,
         displayName,
         role,
@@ -72,13 +72,13 @@ export function UsersPanel() {
   }
 
   async function changeRole(uid: string, role: UserRole) {
-    await updateDoc(doc(db, "users", uid), { role });
+    await updateDoc(doc(getFirebaseDb(), "users", uid), { role });
     setUsers((prev) => prev.map((u) => (u.uid === uid ? { ...u, role } : u)));
   }
 
   async function remove(uid: string) {
     if (!confirm(t("confirmDeleteUser"))) return;
-    await deleteDoc(doc(db, "users", uid));
+    await deleteDoc(doc(getFirebaseDb(), "users", uid));
     setUsers((prev) => prev.filter((u) => u.uid !== uid));
   }
 

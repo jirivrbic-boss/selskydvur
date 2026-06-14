@@ -14,7 +14,7 @@ import {
   updateDoc,
   where,
 } from "firebase/firestore";
-import { db } from "@/lib/firebase";
+import { getFirebaseDb } from "@/lib/firebase";
 import { useAuth } from "@/contexts/AuthContext";
 import type { ShiftDoc, ShiftStatus } from "@/types/firestore";
 import { countApprovedForDate, getShiftLimit, isDayFull } from "@/lib/shift-limits";
@@ -38,12 +38,12 @@ export function ShiftsPanel() {
     setLoading(true);
     try {
       if (isAdmin) {
-        const snap = await getDocs(query(collection(db, "shifts"), orderBy("date", "desc")));
+        const snap = await getDocs(query(collection(getFirebaseDb(), "shifts"), orderBy("date", "desc")));
         setItems(snap.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<ShiftDoc, "id">) })));
       } else {
         const [mineSnap, approvedSnap] = await Promise.all([
-          getDocs(query(collection(db, "shifts"), where("userId", "==", user.uid))),
-          getDocs(query(collection(db, "shifts"), where("status", "==", "approved"))),
+          getDocs(query(collection(getFirebaseDb(), "shifts"), where("userId", "==", user.uid))),
+          getDocs(query(collection(getFirebaseDb(), "shifts"), where("status", "==", "approved"))),
         ]);
         const mine = mineSnap.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<ShiftDoc, "id">) }));
         const approved = approvedSnap.docs.map((d) => ({
@@ -69,13 +69,13 @@ export function ShiftsPanel() {
       alert(t("shiftDayFull"));
       return;
     }
-    await updateDoc(doc(db, "shifts", id), { status });
+    await updateDoc(doc(getFirebaseDb(), "shifts", id), { status });
     await load();
   }
 
   async function remove(id: string) {
     if (!confirm(t("confirmDelete"))) return;
-    await deleteDoc(doc(db, "shifts", id));
+    await deleteDoc(doc(getFirebaseDb(), "shifts", id));
     await load();
   }
 
@@ -83,7 +83,7 @@ export function ShiftsPanel() {
     if (!user || !profile) return;
     setBusy(true);
     try {
-      await addDoc(collection(db, "shifts"), {
+      await addDoc(collection(getFirebaseDb(), "shifts"), {
         userId: user.uid,
         employeeName: profile.displayName || profile.email,
         date: dateKey,
@@ -99,7 +99,7 @@ export function ShiftsPanel() {
   async function cancelRequest(shiftId: string) {
     setBusy(true);
     try {
-      await deleteDoc(doc(db, "shifts", shiftId));
+      await deleteDoc(doc(getFirebaseDb(), "shifts", shiftId));
       await load();
     } finally {
       setBusy(false);

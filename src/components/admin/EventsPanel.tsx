@@ -13,7 +13,7 @@ import {
   serverTimestamp,
   updateDoc,
 } from "firebase/firestore";
-import { db } from "@/lib/firebase";
+import { getFirebaseDb } from "@/lib/firebase";
 import type { EventDoc } from "@/types/firestore";
 
 export function EventsPanel() {
@@ -25,7 +25,7 @@ export function EventsPanel() {
   async function load() {
     setLoading(true);
     try {
-      const snap = await getDocs(query(collection(db, "events"), orderBy("date", "desc")));
+      const snap = await getDocs(query(collection(getFirebaseDb(), "events"), orderBy("date", "desc")));
       setItems(snap.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<EventDoc, "id">) })));
     } catch {
       setItems([]);
@@ -47,10 +47,10 @@ export function EventsPanel() {
       description: (fd.get("description") as string) || "",
     };
     if (editing) {
-      await updateDoc(doc(db, "events", editing.id), data);
+      await updateDoc(doc(getFirebaseDb(), "events", editing.id), data);
       setEditing(null);
     } else {
-      await addDoc(collection(db, "events"), { ...data, createdAt: serverTimestamp() });
+      await addDoc(collection(getFirebaseDb(), "events"), { ...data, createdAt: serverTimestamp() });
     }
     e.currentTarget.reset();
     load();
@@ -58,7 +58,7 @@ export function EventsPanel() {
 
   async function remove(id: string) {
     if (!confirm(t("confirmDelete"))) return;
-    await deleteDoc(doc(db, "events", id));
+    await deleteDoc(doc(getFirebaseDb(), "events", id));
     load();
   }
 

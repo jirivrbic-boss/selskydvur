@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { collection, getCountFromServer, query, where } from "firebase/firestore";
-import { db } from "@/lib/firebase";
+import { getFirebaseDb } from "@/lib/firebase";
 import { useAuth } from "@/contexts/AuthContext";
 import { AdminCard } from "@/components/admin/AdminUi";
 import { Link } from "@/i18n/routing";
@@ -23,10 +23,10 @@ export function DashboardPanel() {
     async function load() {
       try {
         const [res, inq, shifts, events] = await Promise.all([
-          getCountFromServer(query(collection(db, "reservations"), where("status", "==", "pending"))),
-          getCountFromServer(query(collection(db, "inquiries"), where("status", "==", "pending"))),
-          getCountFromServer(query(collection(db, "shifts"), where("status", "==", "requested"))),
-          getCountFromServer(collection(db, "events")),
+          getCountFromServer(query(collection(getFirebaseDb(), "reservations"), where("status", "==", "pending"))),
+          getCountFromServer(query(collection(getFirebaseDb(), "inquiries"), where("status", "==", "pending"))),
+          getCountFromServer(query(collection(getFirebaseDb(), "shifts"), where("status", "==", "requested"))),
+          getCountFromServer(collection(getFirebaseDb(), "events")),
         ]);
         setStats({
           pendingReservations: res.data().count,

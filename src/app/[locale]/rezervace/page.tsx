@@ -1,5 +1,5 @@
 import { PageHero, PageSection } from "@/components/ui/PageHero";
-import { ReservationTabs } from "@/components/forms/ReservationTabs";
+import { ReservationTabsLoader } from "@/components/forms/ReservationTabsLoader";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -19,7 +19,7 @@ export default async function ReservationPage({ params }: Props) {
     <>
       <PageHero title={t("title")} subtitle={t("subtitle")} />
       <PageSection>
-        <ReservationTabs />
+        <ReservationTabsLoader />
       </PageSection>
     </>
   );

@@ -1,5 +1,5 @@
 import { PageHero, PageSection } from "@/components/ui/PageHero";
-import { ContactInquiryForm } from "@/components/contact/ContactInquiryForm";
+import { ContactInquiryFormLoader } from "@/components/contact/ContactInquiryFormLoader";
 import { ContactMap } from "@/components/contact/ContactMap";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
@@ -66,7 +66,7 @@ export default async function ContactPage({ params }: Props) {
         </div>
 
         <div className="mx-auto mt-12 max-w-lg">
-          <ContactInquiryForm />
+          <ContactInquiryFormLoader />
         </div>
       </PageSection>
     </>

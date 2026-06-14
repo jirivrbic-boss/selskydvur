@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { collection, getDocs, query, where } from "firebase/firestore";
-import { db } from "@/lib/firebase";
+import { getFirebaseDb } from "@/lib/firebase";
 
 interface CalendarEvent {
   id: string;
@@ -37,8 +37,8 @@ export function EventsCalendar() {
       setLoading(true);
       try {
         const [eventsSnap, shiftsSnap] = await Promise.all([
-          getDocs(collection(db, "events")),
-          getDocs(query(collection(db, "shifts"), where("status", "==", "approved"))),
+          getDocs(collection(getFirebaseDb(), "events")),
+          getDocs(query(collection(getFirebaseDb(), "shifts"), where("status", "==", "approved"))),
         ]);
 
         const events: CalendarEvent[] = eventsSnap.docs.map((doc) => {

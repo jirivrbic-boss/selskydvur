@@ -11,7 +11,7 @@ import {
   doc,
   deleteDoc,
 } from "firebase/firestore";
-import { db } from "@/lib/firebase";
+import { getFirebaseDb } from "@/lib/firebase";
 import type { ReservationDoc, ReservationStatus } from "@/types/firestore";
 import { StatusBadge, reservationStatuses } from "@/components/admin/AdminUi";
 
@@ -24,7 +24,7 @@ export function ReservationsPanel() {
   async function load() {
     setLoading(true);
     try {
-      const snap = await getDocs(query(collection(db, "reservations"), orderBy("createdAt", "desc")));
+      const snap = await getDocs(query(collection(getFirebaseDb(), "reservations"), orderBy("createdAt", "desc")));
       setItems(
         snap.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<ReservationDoc, "id">) }))
       );
@@ -40,13 +40,13 @@ export function ReservationsPanel() {
   }, []);
 
   async function updateStatus(id: string, status: ReservationStatus) {
-    await updateDoc(doc(db, "reservations", id), { status });
+    await updateDoc(doc(getFirebaseDb(), "reservations", id), { status });
     setItems((prev) => prev.map((r) => (r.id === id ? { ...r, status } : r)));
   }
 
   async function remove(id: string) {
     if (!confirm(t("confirmDelete"))) return;
-    await deleteDoc(doc(db, "reservations", id));
+    await deleteDoc(doc(getFirebaseDb(), "reservations", id));
     setItems((prev) => prev.filter((r) => r.id !== id));
   }
 
