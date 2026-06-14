@@ -1,0 +1,1982 @@
+[
+  {
+    "id": "1",
+    "city": "Františkovy Lázně",
+    "type": "nature",
+    "name": {
+      "cs": "Národní přírodní rezervace Soos – český Yellowstone nedaleko Františkových Lázní",
+      "en": "Soos National Nature Reserve – the Czech Yellowstone near Františkovy Lázně",
+      "de": "Nationales Naturreservat Soos – das tschechische Yellowstone bei Franzensbad",
+      "uk": "Національний природний резерват Soos – чеський Єллоустоун біля Франтішкових Лазень"
+    },
+    "description": {
+      "cs": "Unikátní rezervace s bahenními sopkami a minerálními prameny. Český Yellowstone s naučnou stezkou.",
+      "en": "Unique reserve with mud volcanoes and mineral springs. The Czech Yellowstone with a nature trail.",
+      "de": "Einzigartiges Reservat mit Schlammvulkanen und Mineralquellen. Das tschechische Yellowstone mit Lehrpfad.",
+      "uk": "Унікальний резерват з багнистими вулканами та мінеральними джерелами. Чеський Єллоустоун з пізнавальною стежкою."
+    },
+    "mapsQuery": "Národní přírodní rezervace Soos"
+  },
+  {
+    "id": "2",
+    "city": "Abertamy",
+    "type": "nature",
+    "name": {
+      "cs": "Krušné hory – tajemné Rudohoří",
+      "en": "Ore Mountains – mysterious Rudohoří",
+      "de": "Erzgebirge – das geheimnisvolle Rudohoří",
+      "uk": "Крушні гори – таємниче Рудогір'я"
+    },
+    "description": {
+      "cs": "Malebná horská krajina s bohatou historií těžby. Ideální pro turistiku a poznávání přírody.",
+      "en": "Picturesque mountain landscape with a rich mining history. Ideal for hiking and exploring nature.",
+      "de": "Malerische Berglandschaft mit reicher Bergbaugeschichte. Ideal zum Wandern und für Naturerlebnisse.",
+      "uk": "Мальовнича гірська країна з багатою гірничою історією. Ідеально для туризму та пізнання природи."
+    },
+    "mapsQuery": "Krušné hory"
+  },
+  {
+    "id": "3",
+    "city": "Františkovy Lázně",
+    "type": "nature",
+    "name": {
+      "cs": "Sopka Komorní hůrka – nejmladší sopka v České republice",
+      "en": "Komorní Hůrka Volcano – the youngest volcano in the Czech Republic",
+      "de": "Vulkan Komorní Hůrka – der jüngste Vulkan in Tschechien",
+      "uk": "Вулкан Коморні Гурка – наймолодший вулкан у Чеській Республіці"
+    },
+    "description": {
+      "cs": "Unikátní geologická památka – nejmladší sopka v ČR s naučnou stezkou a výhledem do okolí.",
+      "en": "Unique geological monument – the youngest volcano in the Czech Republic with a nature trail and panoramic views.",
+      "de": "Einzigartiges geologisches Denkmal – der jüngste Vulkan der Tschechischen Republik mit Lehrpfad und Ausblick.",
+      "uk": "Унікальна геологічна пам'ятка – наймолодший вулкан у ЧР з пізнавальною стежкою та краєвидом на околицю."
+    },
+    "mapsQuery": "Sopka Komorní hůrka"
+  },
+  {
+    "id": "4",
+    "city": "Loket",
+    "type": "nature",
+    "name": {
+      "cs": "Svatošské skály u Lokte – zkamenělá svatba",
+      "en": "Svatoš Rocks near Loket – the petrified wedding",
+      "de": "Svatoš-Felsen bei Loket – die versteinerte Hochzeit",
+      "uk": "Скелі Святош біля Локет – окам'яніле весілля"
+    },
+    "description": {
+      "cs": "Přírodní skalní útvary připomínající svatební procesí. Romantické místo v údolí Ohře.",
+      "en": "Natural rock formations resembling a wedding procession. A romantic spot in the Ohře River valley.",
+      "de": "Natürliche Felsformationen, die einer Hochzeitsprozession ähneln. Romantischer Ort im Tal der Eger.",
+      "uk": "Природні скельні утворення, що нагадують весільну процесію. Романтичне місце в долині річки Егер."
+    },
+    "mapsQuery": "Svatošské skály u Lokte"
+  },
+  {
+    "id": "5",
+    "city": "Mariánské Lázně",
+    "type": "nature",
+    "name": {
+      "cs": "Rozhledna Hamelika u Mariánských Lázní",
+      "en": "Hamelika Lookout Tower near Mariánské Lázně",
+      "de": "Aussichtsturm Hamelika bei Marienbad",
+      "uk": "Оглядова вежа Гамеліка біля Маріанських Лазень"
+    },
+    "description": {
+      "cs": "Kamenná rozhledna z roku 1876 s krásným výhledem na Mariánské Lázně a okolní krajinu.",
+      "en": "Stone lookout tower from 1876 with beautiful views of Mariánské Lázně and the surrounding landscape.",
+      "de": "Steinerner Aussichtsturm aus dem Jahr 1876 mit herrlichem Blick auf Marienbad und die Umgebung.",
+      "uk": "Кам'яна оглядова вежа 1876 року з чудовим видом на Маріанські Лазні та навколишній краєвид."
+    },
+    "mapsQuery": "Rozhledna Hamelika u Mariánských Lázní"
+  },
+  {
+    "id": "6",
+    "city": "Sokolov",
+    "type": "summer",
+    "name": {
+      "cs": "Jezero Medard na Sokolovsku",
+      "en": "Lake Medard in the Sokolov Region",
+      "de": "Stausee Medard im Sokolov-Gebiet",
+      "uk": "Озеро Медард на Соколовщині"
+    },
+    "description": {
+      "cs": "Umělé jezero vzniklé zatopením hnědouhelného dolu. Skvělé pro koupání, vodní sporty a relaxaci.",
+      "en": "Artificial lake created by flooding a brown-coal mine. Great for swimming, water sports, and relaxation.",
+      "de": "Künstlicher See, entstanden durch die Flutung eines Braunkohletagebaus. Ideal zum Schwimmen, für Wassersport und Entspannung.",
+      "uk": "Штучне озеро, що виникло затопленням буровугільної шахти. Чудово для купання, водних видів спорту та відпочинку."
+    },
+    "mapsQuery": "Jezero Medard na Sokolovsku"
+  },
+  {
+    "id": "7",
+    "city": "Horní Blatná",
+    "type": "nature",
+    "name": {
+      "cs": "Vlčí jámy u Horní Blatné",
+      "en": "Wolf Pits near Horní Blatná",
+      "de": "Wolfgruben bei Horní Blatná",
+      "uk": "Вовчі ями біля Горні Блатної"
+    },
+    "description": {
+      "cs": "Přírodní zajímavost – propadlina vzniklá po těžbě cínu. Tajuplné místo obklopené lesy.",
+      "en": "Natural curiosity – a sinkhole formed after tin mining. A mysterious place surrounded by forests.",
+      "de": "Natürliche Kuriosität – eine Doline, entstanden nach dem Zinnbergbau. Geheimnisvoller Ort, umgeben von Wäldern.",
+      "uk": "Природна цікавинка – провалля, що утворилося після видобутку олова. Таємниче місце, оточене лісами."
+    },
+    "mapsQuery": "Vlčí jámy u Horní Blatné"
+  },
+  {
+    "id": "8",
+    "city": "Aš",
+    "type": "nature",
+    "name": {
+      "cs": "Rozhledna Háj u Aše",
+      "en": "Háj Lookout Tower near Aš",
+      "de": "Aussichtsturm Háj bei Asch",
+      "uk": "Оглядова вежа Гай біля Аше"
+    },
+    "description": {
+      "cs": "Nejzápadnější rozhledna v ČR s výhledem do Německa. Kamenná věž z roku 1904.",
+      "en": "The westernmost lookout tower in the Czech Republic with views into Germany. Stone tower from 1904.",
+      "de": "Der westlichste Aussichtsturm Tschechiens mit Blick nach Deutschland. Steinturm aus dem Jahr 1904.",
+      "uk": "Найзахідніша оглядова вежа в ЧР з видом на Німеччину. Кам'яна вежа 1904 року."
+    },
+    "mapsQuery": "Rozhledna Háj u Aše"
+  },
+  {
+    "id": "9",
+    "city": "Krásná",
+    "type": "nature",
+    "name": {
+      "cs": "Rozhledna na Krásenském Vrchu",
+      "en": "Lookout Tower on Krásenský Vrch",
+      "de": "Aussichtsturm auf dem Krásenský Vrch",
+      "uk": "Оглядова вежа на Красенському Врху"
+    },
+    "description": {
+      "cs": "Unikátní spirálová rozhledna s kamenným schodištěm venku. Nádherný výhled do okolí.",
+      "en": "Unique spiral lookout tower with an outdoor stone staircase. Magnificent views of the surroundings.",
+      "de": "Einzigartiger spiralförmiger Aussichtsturm mit steinerner Außentreppe. Herrlicher Blick in die Umgebung.",
+      "uk": "Унікальна спіральна оглядова вежа з кам'яними сходами зовні. Чудовий краєвид на околицю."
+    },
+    "mapsQuery": "Rozhledna na Krásenském Vrchu"
+  },
+  {
+    "id": "10",
+    "city": "Boží Dar",
+    "type": "nature",
+    "name": {
+      "cs": "Božidarské rašeliniště s naučnou stezkou",
+      "en": "Boží Dar Peat Bog with Nature Trail",
+      "de": "Božidarské Moor mit Lehrpfad",
+      "uk": "Божидарське торфовище з пізнавальною стежкою"
+    },
+    "description": {
+      "cs": "Rozsáhlé rašeliniště s naučnou stezkou a vyhlídkou. Vzácné rostliny a živočichové.",
+      "en": "Extensive peat bog with a nature trail and viewing platform. Rare plants and wildlife.",
+      "de": "Ausgedehntes Hochmoor mit Lehrpfad und Aussichtspunkt. Seltene Pflanzen und Tiere.",
+      "uk": "Розлоге торфовище з пізнавальною стежкою та оглядовим майданчиком. Рідкісні рослини та тварини."
+    },
+    "mapsQuery": "Božidarské rašeliniště s naučnou stezkou"
+  },
+  {
+    "id": "11",
+    "city": "Mariánské Lázně",
+    "type": "nature",
+    "name": {
+      "cs": "CHKO Slavkovský les – ostrov zeleně v lázeňském trojúhelníku",
+      "en": "Slavkov Forest Protected Landscape Area – an island of green in the spa triangle",
+      "de": "CHKO Slavkovský les – eine grüne Insel im Spadreieck",
+      "uk": "CHKO Славковський ліс – острів зелені в лікувальному трикутнику"
+    },
+    "description": {
+      "cs": "Chráněná krajinná oblast s čistou přírodou, prameny a vzácnými druhy. Ideální pro turistiku.",
+      "en": "Protected landscape area with pristine nature, springs, and rare species. Ideal for hiking.",
+      "de": "Geschützte Landschaftsregion mit unberührter Natur, Quellen und seltenen Arten. Ideal zum Wandern.",
+      "uk": "Охоронювана ландшафтна територія з чистою природою, джерелами та рідкісними видами. Ідеально для туризму."
+    },
+    "mapsQuery": "CHKO Slavkovský les"
+  },
+  {
+    "id": "12",
+    "city": "Abertamy",
+    "type": "nature",
+    "name": {
+      "cs": "Vrchol Plešivec v Krušných horách",
+      "en": "Plešivec Peak in the Ore Mountains",
+      "de": "Gipfel Plešivec im Erzgebirge",
+      "uk": "Вершина Плешивець у Крушних горах"
+    },
+    "description": {
+      "cs": "Horský vrchol s krásným výhledem a naučnou stezkou s mýtickými postavami z krušnohorských pověstí.",
+      "en": "Mountain peak with beautiful views and a nature trail featuring mythical figures from Ore Mountain legends.",
+      "de": "Berggipfel mit herrlichem Ausblick und Lehrpfad mit mythischen Gestalten aus Erzgebirgssagen.",
+      "uk": "Гірська вершина з чудовим краєвидом і пізнавальною стежкою з міфічними постатями з крушногірських легенд."
+    },
+    "mapsQuery": "Vrchol Plešivec v Krušných horách"
+  },
+  {
+    "id": "13",
+    "city": "Boží Dar",
+    "type": "experience",
+    "name": {
+      "cs": "Ježíškova cesta na Božím Daru",
+      "en": "Ježíšek Trail in Boží Dar",
+      "de": "Ježíškova cesta in Boží Dar",
+      "uk": "Доріжка Ізішека в Божому Дару"
+    },
+    "description": {
+      "cs": "Naučná stezka pro děti i dospělé s 12 zastávkami. Kouzelné místo s vánoční atmosférou po celý rok.",
+      "en": "Nature trail for children and adults with 12 stops. A magical place with a Christmas atmosphere all year round.",
+      "de": "Lehrpfad für Kinder und Erwachsene mit 12 Stationen. Zauberhafter Ort mit Weihnachtsatmosphäre das ganze Jahr.",
+      "uk": "Пізнавальна стежка для дітей і дорослих з 12 зупинками. Чарівне місце з різдвяною атмосферою цілий рік."
+    },
+    "mapsQuery": "Ježíškova cesta na Božím Daru"
+  },
+  {
+    "id": "14",
+    "city": "Karlovy Vary",
+    "type": "experience",
+    "name": {
+      "cs": "Motýlí dům Papilonia v komplexu Diana v Karlových Varech",
+      "en": "Papilonia Butterfly House in the Diana complex, Karlovy Vary",
+      "de": "Schmetterlingshaus Papilonia im Diana-Komplex in Karlsbad",
+      "uk": "Метеликовий дім Papilonia в комплексі Діана в Карлових Варах"
+    },
+    "description": {
+      "cs": "Tropický skleník s živými motýly z celého světa. Uklidňující prostředí s exotickými rostlinami.",
+      "en": "Tropical greenhouse with live butterflies from around the world. A calming environment with exotic plants.",
+      "de": "Tropisches Gewächshaus mit lebenden Schmetterlingen aus aller Welt. Beruhigende Umgebung mit exotischen Pflanzen.",
+      "uk": "Тропічна оранжерея з живими метеликами з усього світу. Заспокійливе середовище з екзотичними рослинами."
+    },
+    "mapsQuery": "Motýlí dům Papilonia v komplexu Diana v Karlových Varech"
+  },
+  {
+    "id": "15",
+    "city": "Karlovy Vary",
+    "type": "spa",
+    "name": {
+      "cs": "Vřídlo Karlovy Vary",
+      "en": "Hot Spring (Vřídlo), Karlovy Vary",
+      "de": "Sprudel (Vřídlo), Karlsbad",
+      "uk": "Врідло, Карлові Вари"
+    },
+    "description": {
+      "cs": "Nejznámější a nejsilnější pramen v Karlových Varech tryskající do výšky 12 metrů.",
+      "en": "The most famous and powerful spring in Karlovy Vary, gushing up to 12 metres high.",
+      "de": "Der berühmteste und stärkste Sprudel in Karlsbad, der bis zu 12 Meter hoch aufsteigt.",
+      "uk": "Найвідоміше та найпотужніше джерело в Карлових Варах, що б'є на висоту до 12 метрів."
+    },
+    "mapsQuery": "Vřídlo Karlovy Vary"
+  },
+  {
+    "id": "16",
+    "city": "Cheb",
+    "type": "monument",
+    "name": {
+      "cs": "Bismarckova rozhledna u Chebu",
+      "en": "Bismarck Lookout Tower near Cheb",
+      "de": "Bismarck-Aussichtsturm bei Eger",
+      "uk": "Бісмаркова оглядова вежа біля Хебу"
+    },
+    "description": {
+      "cs": "Historická rozhledna z roku 1909 s výhledem na Cheb, Krušné hory a Smrčiny.",
+      "en": "Historic lookout tower from 1909 with views of Cheb, the Ore Mountains, and the Fichtel Mountains.",
+      "de": "Historischer Aussichtsturm aus dem Jahr 1909 mit Blick auf Eger, das Erzgebirge und das Fichtelgebirge.",
+      "uk": "Історична оглядова вежа 1909 року з видом на Хеб, Крушні гори та Фіхтельські гори."
+    },
+    "mapsQuery": "Bismarckova rozhledna u Chebu"
+  },
+  {
+    "id": "17",
+    "city": "Aš",
+    "type": "nature",
+    "name": {
+      "cs": "Nejzápadnější bod České republiky",
+      "en": "Westernmost Point of the Czech Republic",
+      "de": "Westlichster Punkt der Tschechischen Republik",
+      "uk": "Найзахідніша точка Чеської Республіки"
+    },
+    "description": {
+      "cs": "Symbolické místo na hranici s Německem. Turistický bod nejzápadnějšího místa ČR.",
+      "en": "Symbolic site on the border with Germany. A tourist landmark marking the westernmost point of the Czech Republic.",
+      "de": "Symbolischer Ort an der Grenze zu Deutschland. Touristischer Punkt des westlichsten Ortes der Tschechischen Republik.",
+      "uk": "Символічне місце на кордоні з Німеччиною. Туристичний пункт найзахіднішого місця ЧР."
+    },
+    "mapsQuery": "Nejzápadnější bod České republiky"
+  },
+  {
+    "id": "18",
+    "city": "Prameny",
+    "type": "nature",
+    "name": {
+      "cs": "Přírodní rezervace Smraďoch",
+      "en": "Smraďoch Nature Reserve",
+      "de": "Naturreservat Smraďoch",
+      "uk": "Природний резерват Смрадох"
+    },
+    "description": {
+      "cs": "Rašeliniště s vývěry sirovodíkových pramenů a bahenními sopkami. Unikátní přírodní úkaz.",
+      "en": "Peat bog with hydrogen sulphide spring outflows and mud volcanoes. A unique natural phenomenon.",
+      "de": "Hochmoor mit Austritten von Schwefelwasserstoffquellen und Schlammvulkanen. Einzigartiges Naturphänomen.",
+      "uk": "Торфовище з виходами сірководневих джерел та багнистими вулканами. Унікальне природне явище."
+    },
+    "mapsQuery": "Přírodní rezervace Smraďoch"
+  },
+  {
+    "id": "19",
+    "city": "Karlovy Vary",
+    "type": "nature",
+    "name": {
+      "cs": "Goethova vyhlídka v Karlových Varech",
+      "en": "Goethe Viewpoint in Karlovy Vary",
+      "de": "Goethe-Aussicht in Karlsbad",
+      "uk": "Гетеова оглядова точка в Карлових Варах"
+    },
+    "description": {
+      "cs": "Romantická vyhlídka pojmenovaná po J.W. Goethovi s výhledem na město a údolí řeky Teplé.",
+      "en": "Romantic viewpoint named after J.W. Goethe with views of the city and the Teplá River valley.",
+      "de": "Romantischer Aussichtspunkt, benannt nach J.W. Goethe, mit Blick auf die Stadt und das Tal der Teplá.",
+      "uk": "Романтична оглядова точка на честь Й.В. Гете з видом на місто та долину річки Тепла."
+    },
+    "mapsQuery": "Goethova vyhlídka v Karlových Varech"
+  },
+  {
+    "id": "20",
+    "city": "Karlovy Vary",
+    "type": "spa",
+    "name": {
+      "cs": "Podzemí vřídelní kolonády – místo, kde vznikají kamenné růže",
+      "en": "Hot Spring Colonnade Underground – where stone roses are formed",
+      "de": "Untergrund der Sprudelkolonnade – wo Steinerosen entstehen",
+      "uk": "Підземелля врідельної колонади – де утворюються кам'яні троянди"
+    },
+    "description": {
+      "cs": "Podzemní prohlídka míst, kde se formují minerální útvary a kamenné růže z pramenů.",
+      "en": "Underground tour of places where mineral formations and stone roses form from the springs.",
+      "de": "Unterirdische Führung durch Orte, an denen sich Mineralgebilde und Steinerosen aus den Quellen bilden.",
+      "uk": "Підземна екскурсія місцями, де з джерел утворюються мінеральні утворення та кам'яні троянди."
+    },
+    "mapsQuery": "Podzemí vřídelní kolonády"
+  },
+  {
+    "id": "21",
+    "city": "Františkovy Lázně",
+    "type": "nature",
+    "name": {
+      "cs": "Lesopark a rybník Amerika u Františkových Lázní s ptačí pozorovatelnou",
+      "en": "Amerika Forest Park and Pond near Františkovy Lázně with Bird Observatory",
+      "de": "Waldpark und Teich Amerika bei Franzensbad mit Vogelbeobachtungsturm",
+      "uk": "Лісопарк і став Америка біля Франтішкових Лазень з пташиною оглядовою вежою"
+    },
+    "description": {
+      "cs": "Klidný lesopark s rybníkem a ptačí pozorovatelnou. Ideální místo pro procházky a pozorování ptactva.",
+      "en": "Peaceful forest park with a pond and bird observatory. Ideal for walks and birdwatching.",
+      "de": "Ruhiger Waldpark mit Teich und Vogelbeobachtungsturm. Ideal für Spaziergänge und Vogelbeobachtung.",
+      "uk": "Тихий лісопарк зі ставом і пташиною оглядовою вежою. Ідеальне місце для прогулянок і спостереження за птахами."
+    },
+    "mapsQuery": "Lesopark a rybník Amerika u Františkových Lázní s ptačí pozorovatelnou"
+  },
+  {
+    "id": "22",
+    "city": "Mariánské Lázně",
+    "type": "spa",
+    "name": {
+      "cs": "Přírodní park u Prelátova pramene v Mariánských Lázních",
+      "en": "Nature Park at Prelát Spring in Mariánské Lázně",
+      "de": "Naturpark am Prelát-Quelle in Marienbad",
+      "uk": "Природний парк біля прелатового джерела в Маріанських Лазнях"
+    },
+    "description": {
+      "cs": "Krásný park s léčivým pramenem a naučnou stezkou. Klidné místo k relaxaci.",
+      "en": "Beautiful park with a healing spring and nature trail. A peaceful place to relax.",
+      "de": "Schöner Park mit Heilquelle und Lehrpfad. Ruhiger Ort zur Entspannung.",
+      "uk": "Красивий парк з цілющим джерелом і пізнавальною стежкою. Тихе місце для відпочинку."
+    },
+    "mapsQuery": "Přírodní park u Prelátova pramene v Mariánských Lázních"
+  },
+  {
+    "id": "23",
+    "city": "Kraslice",
+    "type": "nature",
+    "name": {
+      "cs": "Přírodní památka Vysoký kámen u Kraslic",
+      "en": "Vysoký Kámen Natural Monument near Kraslice",
+      "de": "Naturdenkmal Vysoký kámen bei Kraslice",
+      "uk": "Природна пам'ятка Високий камінь біля Красліце"
+    },
+    "description": {
+      "cs": "Skalní útvar s vyhlídkou a naučnou stezkou. Malebný výhled do okolní krajiny.",
+      "en": "Rock formation with a viewpoint and nature trail. Picturesque views of the surrounding landscape.",
+      "de": "Felsformation mit Aussichtspunkt und Lehrpfad. Malerischer Blick in die Umgebung.",
+      "uk": "Скельний утвір з оглядовим майданчиком і пізнавальною стежкою. Мальовничий краєвид на околицю."
+    },
+    "mapsQuery": "Přírodní památka Vysoký kámen u Kraslic"
+  },
+  {
+    "id": "24",
+    "city": "Boží Dar",
+    "type": "experience",
+    "name": {
+      "cs": "Štola Johannes u Božího Daru",
+      "en": "Johannes Adit near Boží Dar",
+      "de": "Stollen Johannes bei Boží Dar",
+      "uk": "Штольня Йоганнес біля Божого Дару"
+    },
+    "description": {
+      "cs": "Historická těžební štola s prohlídkami. Fascinující podzemní svět Krušných hor.",
+      "en": "Historic mining adit with guided tours. The fascinating underground world of the Ore Mountains.",
+      "de": "Historischer Bergbaustollen mit Führungen. Faszinierende Untergrundwelt des Erzgebirges.",
+      "uk": "Історична гірнича штольня з екскурсіями. Захоплюючий підземний світ Крушних гір."
+    },
+    "mapsQuery": "Štola Johannes u Božího Daru"
+  },
+  {
+    "id": "25",
+    "city": "Abertamy",
+    "type": "experience",
+    "name": {
+      "cs": "Mýtická krušnohorská stezka na Plešivci – stezka krušnohorských pověstí",
+      "en": "Mythical Ore Mountain Trail on Plešivec – trail of Ore Mountain legends",
+      "de": "Mythischer Erzgebirgsweg auf dem Plešivec – Pfad der Erzgebirgssagen",
+      "uk": "Міфічна крушногірська стежка на Плешивці – стежка крушногірських легенд"
+    },
+    "description": {
+      "cs": "Naučná stezka s dřevěnými sochami postav z krušnohorských legend a pověstí.",
+      "en": "Nature trail with wooden sculptures of characters from Ore Mountain legends and folklore.",
+      "de": "Lehrpfad mit Holzskulpturen von Gestalten aus Erzgebirgslegenden und Sagen.",
+      "uk": "Пізнавальна стежка з дерев'яними скульптурами постатей з крушногірських легенд і переказів."
+    },
+    "mapsQuery": "Mýtická krušnohorská stezka na Plešivci"
+  },
+  {
+    "id": "26",
+    "city": "Bečov nad Teplou",
+    "type": "nature",
+    "name": {
+      "cs": "Botanická zahrada v Bečově nad Teplou",
+      "en": "Botanical Garden in Bečov nad Teplou",
+      "de": "Botanischer Garten in Bečov nad Teplou",
+      "uk": "Ботанічний сад у Бечові над Теплою"
+    },
+    "description": {
+      "cs": "Půvabná botanická zahrada s vzácnými rostlinami a klidným prostředím k relaxaci.",
+      "en": "Charming botanical garden with rare plants and a peaceful setting for relaxation.",
+      "de": "Reizvoller botanischer Garten mit seltenen Pflanzen und ruhiger Atmosphäre zur Entspannung.",
+      "uk": "Чарівний ботанічний сад з рідкісними рослинами та спокійним середовищем для відпочинку."
+    },
+    "mapsQuery": "Botanická zahrada v Bečově nad Teplou"
+  },
+  {
+    "id": "27",
+    "city": "Jáchymov",
+    "type": "nature",
+    "name": {
+      "cs": "Medvědí stezka v Jáchymově",
+      "en": "Bear Trail in Jáchymov",
+      "de": "Bärenpfad in Joachimsthal",
+      "uk": "Ведмежа стежка в Яхимові"
+    },
+    "description": {
+      "cs": "Naučná stezka s dřevěnými sochami medvědů a informacemi o přírodě Krušných hor.",
+      "en": "Nature trail with wooden bear sculptures and information about the nature of the Ore Mountains.",
+      "de": "Lehrpfad mit Holzskulpturen von Bären und Informationen über die Natur des Erzgebirges.",
+      "uk": "Пізнавальна стежка з дерев'яними скульптурами ведмедів та інформацією про природу Крушних гір."
+    },
+    "mapsQuery": "Medvědí stezka v Jáchymově"
+  },
+  {
+    "id": "28",
+    "city": "Abertamy",
+    "type": "culture",
+    "name": {
+      "cs": "Otevřené dveře v Krušných horách",
+      "en": "Open Doors in the Ore Mountains",
+      "de": "Offene Türen im Erzgebirge",
+      "uk": "Відкриті двері в Крушних горах"
+    },
+    "description": {
+      "cs": "Symbolické umělecké dílo v krajině – otevřené dveře s výhledem do přírody.",
+      "en": "Symbolic artwork in the landscape – open doors framing a view into nature.",
+      "de": "Symbolisches Kunstwerk in der Landschaft – offene Türen mit Blick in die Natur.",
+      "uk": "Символічний художній об'єкт у ландшафті – відкриті двері з видом на природу."
+    },
+    "mapsQuery": "Otevřené dveře v Krušných horách"
+  },
+  {
+    "id": "29",
+    "city": "Rotava",
+    "type": "summer",
+    "name": {
+      "cs": "Zatopený čedičový lom v Rotavě",
+      "en": "Flooded Basalt Quarry in Rotava",
+      "de": "Überfluteter Basaltbruch in Rotava",
+      "uk": "Затоплений базальтовий кар'єр у Ротаві"
+    },
+    "description": {
+      "cs": "Krásné modrozelené jezírko v bývalém lomu. Ideální místo pro koupání a relaxaci.",
+      "en": "Beautiful blue-green lake in a former quarry. Ideal for swimming and relaxation.",
+      "de": "Wunderschöner blaugrüner See in einem ehemaligen Steinbruch. Ideal zum Schwimmen und Entspannen.",
+      "uk": "Красиве синьо-зелене озерце в колишньому кар'єрі. Ідеальне місце для купання та відпочинку."
+    },
+    "mapsQuery": "Zatopený čedičový lom v Rotavě"
+  },
+  {
+    "id": "30",
+    "city": "Karlovy Vary",
+    "type": "nature",
+    "name": {
+      "cs": "Vyhlídka Jelení skok nad Karlovými Vary – Mayerův gloriet",
+      "en": "Deer Leap Viewpoint above Karlovy Vary – Mayer's Gloriette",
+      "de": "Aussicht Jelení skok über Karlsbad – Mayers Gloriette",
+      "uk": "Оглядова точка Оленячий стрибок над Карловими Варами – глорієтта Майєра"
+    },
+    "description": {
+      "cs": "Romantická vyhlídka s glorietem a sochou kamzíka. Nádherný výhled na město.",
+      "en": "Romantic viewpoint with a gloriette and chamois statue. Magnificent views of the city.",
+      "de": "Romantischer Aussichtspunkt mit Gloriette und Gämsskulptur. Herrlicher Blick auf die Stadt.",
+      "uk": "Романтична оглядова точка з глорієттою та скульптурою серна. Чудовий вид на місто."
+    },
+    "mapsQuery": "Vyhlídka Jelení skok nad Karlovými Vary"
+  },
+  {
+    "id": "31",
+    "city": "Františkovy Lázně",
+    "type": "nature",
+    "name": {
+      "cs": "Rozhledna Salingburg ve Františkových Lázních",
+      "en": "Salingburg Lookout Tower in Františkovy Lázně",
+      "de": "Aussichtsturm Salingburg in Franzensbad",
+      "uk": "Оглядова вежа Залінгбург у Франтішкових Лазнях"
+    },
+    "description": {
+      "cs": "Romantická pseudogotická rozhledna z 19. století s výhledem na lázeňské město.",
+      "en": "Romantic pseudo-Gothic lookout tower from the 19th century with views of the spa town.",
+      "de": "Romantischer neugotischer Aussichtsturm aus dem 19. Jahrhundert mit Blick auf die Kurstadt.",
+      "uk": "Романтична псевдоготична оглядова вежа XIX століття з видом на курортне місто."
+    },
+    "mapsQuery": "Rozhledna Salingburg ve Františkových Lázních"
+  },
+  {
+    "id": "32",
+    "city": "Jáchymov",
+    "type": "nature",
+    "name": {
+      "cs": "Údolí mlýnků u Jáchymova",
+      "en": "Mill Valley near Jáchymov",
+      "de": "Mühlental bei Joachimsthal",
+      "uk": "Долина млинків біля Яхимова"
+    },
+    "description": {
+      "cs": "Romantické údolí s mlýnky a potůčky. Klidné místo pro procházky v přírodě.",
+      "en": "Romantic valley with water wheels and streams. A peaceful place for walks in nature.",
+      "de": "Romantisches Tal mit Mühlrädern und Bächen. Ruhiger Ort für Spaziergänge in der Natur.",
+      "uk": "Романтична долина з млинками та струмками. Тихе місце для прогулянок на природі."
+    },
+    "mapsQuery": "Údolí mlýnků u Jáchymova"
+  },
+  {
+    "id": "33",
+    "city": "Cheb",
+    "type": "experience",
+    "name": {
+      "cs": "Via Czechia – dálkové stezky napříč Českem",
+      "en": "Via Czechia – long-distance trails across the Czech Republic",
+      "de": "Via Czechia – Fernwanderwege quer durch Tschechien",
+      "uk": "Via Czechia – далекі стежки через усю Чехію"
+    },
+    "description": {
+      "cs": "Dálková turistická trasa vedoucí celou republikou. Ideální pro dlouhé túry a poznávání přírody.",
+      "en": "Long-distance hiking route spanning the entire country. Ideal for extended treks and exploring nature.",
+      "de": "Fernwanderweg durch die gesamte Republik. Ideal für lange Touren und Naturerlebnisse.",
+      "uk": "Далека туристична траса, що проходить усією республікою. Ідеально для довгих походів і пізнання природи."
+    },
+    "mapsQuery": "Via Czechia"
+  },
+  {
+    "id": "34",
+    "city": "Rotava",
+    "type": "nature",
+    "name": {
+      "cs": "Skalní útvar Rotavské varhany",
+      "en": "Rotava Organ Rocks",
+      "de": "Rotavské varhany – Felsformation",
+      "uk": "Ротавські органи – скельний утвір"
+    },
+    "description": {
+      "cs": "Přírodní skalní útvar připomínající varhany. Geologická zajímavost v Krušných horách.",
+      "en": "Natural rock formation resembling organ pipes. A geological curiosity in the Ore Mountains.",
+      "de": "Natürliche Felsformation, die an Orgelpfeifen erinnert. Geologische Kuriosität im Erzgebirge.",
+      "uk": "Природний скельний утвір, що нагадує органні труби. Геологічна цікавинка в Крушних горах."
+    },
+    "mapsQuery": "Skalní útvar Rotavské varhany"
+  },
+  {
+    "id": "35",
+    "city": "Karlovy Vary",
+    "type": "experience",
+    "name": {
+      "cs": "Obora svatý Linhart v Karlových Varech s visutými můstky",
+      "en": "St. Linhart Game Reserve in Karlovy Vary with Suspension Bridges",
+      "de": "Gehege St. Linhart in Karlsbad mit Hängebrücken",
+      "uk": "Огорода святого Лінхарта в Карлових Варах з підвісними містками"
+    },
+    "description": {
+      "cs": "Obora s daňky a srnci, visutými můstky a naučnou stezkou. Skvělé pro rodiny s dětmi.",
+      "en": "Game reserve with fallow deer and roe deer, suspension bridges, and a nature trail. Great for families with children.",
+      "de": "Gehege mit Dam- und Rehwild, Hängebrücken und Lehrpfad. Ideal für Familien mit Kindern.",
+      "uk": "Огорода з ланями та козулями, підвісними містками та пізнавальною стежкою. Чудово для сімей з дітьми."
+    },
+    "mapsQuery": "Obora svatý Linhart v Karlových Varech s visutými můstky"
+  },
+  {
+    "id": "36",
+    "city": "Andělská Hora",
+    "type": "monument",
+    "name": {
+      "cs": "Zřícenina hradu Andělská Hora – oblíbené karlovarské poutní místo",
+      "en": "Andělská Hora Castle Ruins – popular Karlovy Vary pilgrimage site",
+      "de": "Burgruine Andělská Hora – beliebter Karlsbader Wallfahrtsort",
+      "uk": "Руїни замку Андельська Гора – популярне карлововарське паломницьке місце"
+    },
+    "description": {
+      "cs": "Romantická zřícenina gotického hradu s krásným výhledem. Poutní místo s bohatou historií.",
+      "en": "Romantic ruins of a Gothic castle with beautiful views. A pilgrimage site with a rich history.",
+      "de": "Romantische Ruine einer gotischen Burg mit herrlichem Ausblick. Wallfahrtsort mit reicher Geschichte.",
+      "uk": "Романтичні руїни готичного замку з чудовим краєвидом. Паломницьке місце з багатою історією."
+    },
+    "mapsQuery": "Zřícenina hradu Andělská Hora"
+  },
+  {
+    "id": "37",
+    "city": "Chyše",
+    "type": "monument",
+    "name": {
+      "cs": "Zámek Chyše – sídlo rodu Lažanských",
+      "en": "Chyše Chateau – seat of the Lažanský family",
+      "de": "Schloss Chyše – Sitz der Familie Lažanský",
+      "uk": "Замок Хише – резиденція роду Лажанських"
+    },
+    "description": {
+      "cs": "Renesanční zámek s krásnými interiéry a anglickým parkem. Sídlo významného šlechtického rodu.",
+      "en": "Renaissance chateau with beautiful interiors and an English park. Seat of a prominent noble family.",
+      "de": "Renaissanceschloss mit schönen Interieurs und englischem Park. Sitz eines bedeutenden Adelsgeschlechts.",
+      "uk": "Ренесансний замок з красивими інтер'єрами та англійським парком. Резиденція видатного шляхетного роду."
+    },
+    "mapsQuery": "Zámek Chyše"
+  },
+  {
+    "id": "38",
+    "city": "Valeč",
+    "type": "monument",
+    "name": {
+      "cs": "Zámek Valeč a barokní skvosty Matyáše Bernarda Brauna",
+      "en": "Valeč Chateau and Baroque Treasures by Matyáš Bernard Braun",
+      "de": "Schloss Valeč und barocke Schätze von Matyáš Bernard Braun",
+      "uk": "Замок Валеч і барокові скарби Матяша Бернарда Брауна"
+    },
+    "description": {
+      "cs": "Barokní zámek s nádhernými sochami od M.B. Brauna. Unikátní barokní park a kašny.",
+      "en": "Baroque chateau with magnificent sculptures by M.B. Braun. Unique Baroque park and fountains.",
+      "de": "Barockschloss mit prächtigen Skulpturen von M.B. Braun. Einzigartiger barocker Park und Brunnen.",
+      "uk": "Бароковий замок з чудовими скульптурами М.Б. Брауна. Унікальний бароковий парк і фонтани."
+    },
+    "mapsQuery": "Zámek Valeč a barokní skvosty Matyáše Bernarda Brauna"
+  },
+  {
+    "id": "39",
+    "city": "Karlovy Vary",
+    "type": "experience",
+    "name": {
+      "cs": "Lanová dráha Diana v Karlových Varech",
+      "en": "Diana Cable Car in Karlovy Vary",
+      "de": "Diana-Seilbahn in Karlsbad",
+      "uk": "Канатна дорога Діана в Карлових Варах"
+    },
+    "description": {
+      "cs": "Historická lanovka z roku 1912. Vede k vyhlídkové věži Diana s krásným výhledem na město.",
+      "en": "Historic cable car from 1912. Leads to the Diana observation tower with beautiful views of the city.",
+      "de": "Historische Seilbahn aus dem Jahr 1912. Führt zum Aussichtsturm Diana mit herrlichem Blick auf die Stadt.",
+      "uk": "Історична канатна дорога 1912 року. Веде до оглядової вежі Діана з чудовим видом на місто."
+    },
+    "mapsQuery": "Lanová dráha Diana v Karlových Varech"
+  },
+  {
+    "id": "40",
+    "city": "Bečov nad Teplou",
+    "type": "culture",
+    "name": {
+      "cs": "Relikviář svatého Maura v Bečově nad Teplou",
+      "en": "Reliquary of Saint Maurus in Bečov nad Teplou",
+      "de": "Reliquiar des Heiligen Maurus in Bečov nad Teplou",
+      "uk": "Релікварій святого Мавра в Бечові над Теплою"
+    },
+    "description": {
+      "cs": "Jeden z nejcennějších pokladů České republiky. Gotický relikviář s bohatou výzdobou.",
+      "en": "One of the most precious treasures of the Czech Republic. Gothic reliquary with rich decoration.",
+      "de": "Einer der wertvollsten Schätze der Tschechischen Republik. Gotisches Reliquiar mit reicher Verzierung.",
+      "uk": "Один із найцінніших скарбів Чеської Республіки. Готичний релікварій з багатим оздобленням."
+    },
+    "mapsQuery": "Relikviář svatého Maura v Bečově nad Teplou"
+  },
+  {
+    "id": "41",
+    "city": "Františkovy Lázně",
+    "type": "monument",
+    "name": {
+      "cs": "Hrad Seeberg – Ostroh u Františkových Lázní",
+      "en": "Seeberg Castle – Ostroh near Františkovy Lázně",
+      "de": "Burg Seeberg – Ostroh bei Franzensbad",
+      "uk": "Замок Зеберг – Острох біля Франтішкових Лазень"
+    },
+    "description": {
+      "cs": "Romantický hrad z 12. století s expozicí nábytku a keramiky. Krásný výhled do okolí.",
+      "en": "Romantic 12th-century castle with furniture and ceramics exhibitions. Beautiful views of the surroundings.",
+      "de": "Romantische Burg aus dem 12. Jahrhundert mit Möbel- und Keramikausstellung. Herrlicher Blick in die Umgebung.",
+      "uk": "Романтичний замок XII століття з експозицією меблів і кераміки. Чудовий краєвид на околицю."
+    },
+    "mapsQuery": "Hrad Seeberg"
+  },
+  {
+    "id": "42",
+    "city": "Mariánské Lázně",
+    "type": "spa",
+    "name": {
+      "cs": "Lázeňská kolonáda v Mariánských Lázních",
+      "en": "Spa Colonnade in Mariánské Lázně",
+      "de": "Kurkolonnade in Marienbad",
+      "uk": "Лікувальна колонада в Маріанських Лазнях"
+    },
+    "description": {
+      "cs": "Nejkrásnější kolonáda v ČR s vývěry léčivých pramenů. Elegantní litinová stavba z 19. století.",
+      "en": "The most beautiful colonnade in the Czech Republic with healing spring outflows. Elegant cast-iron structure from the 19th century.",
+      "de": "Die schönste Kolonnade Tschechiens mit Austritten der Heilquellen. Elegante Eisenkonstruktion aus dem 19. Jahrhundert.",
+      "uk": "Найкрасивіша колонада в ЧР з виходами цілющих джерел. Елегантна чавунна споруда XIX століття."
+    },
+    "mapsQuery": "Lázeňská kolonáda v Mariánských Lázních"
+  },
+  {
+    "id": "43",
+    "city": "Teplá",
+    "type": "monument",
+    "name": {
+      "cs": "Klášter Teplá",
+      "en": "Teplá Monastery",
+      "de": "Kloster Teplá",
+      "uk": "Монастир Тепла"
+    },
+    "description": {
+      "cs": "Premonstrátský klášter s knihovnou a historickými sbírkami. Duchovní centrum regionu.",
+      "en": "Premonstratensian monastery with a library and historical collections. Spiritual centre of the region.",
+      "de": "Prämonstratenserkloster mit Bibliothek und historischen Sammlungen. Geistiges Zentrum der Region.",
+      "uk": "Премонстрантський монастир з бібліотекою та історичними збірками. Духовний центр регіону."
+    },
+    "mapsQuery": "Klášter Teplá"
+  },
+  {
+    "id": "44",
+    "city": "Skalná",
+    "type": "monument",
+    "name": {
+      "cs": "Hrad Vildštejn ve Skalné u Chebu",
+      "en": "Vildštejn Castle in Skalná near Cheb",
+      "de": "Burg Vildštejn in Skalná bei Eger",
+      "uk": "Замок Вільдштейн у Скальній біля Хебу"
+    },
+    "description": {
+      "cs": "Románský hrad s restaurací a muzeem. Nejstarší románský hrad v Čechách.",
+      "en": "Romanesque castle with a restaurant and museum. The oldest Romanesque castle in Bohemia.",
+      "de": "Romanische Burg mit Restaurant und Museum. Die älteste romanische Burg in Böhmen.",
+      "uk": "Романський замок з рестораном і музеєм. Найстаріший романський замок у Чехії."
+    },
+    "mapsQuery": "Hrad Vildštejn ve Skalné u Chebu"
+  },
+  {
+    "id": "45",
+    "city": "Žlutice",
+    "type": "monument",
+    "name": {
+      "cs": "Poutní místo Skoky u Žlutic – poutní kostel Navštívení Panny Marie ve Skocích",
+      "en": "Skoky Pilgrimage Site near Žlutice – Church of the Visitation in Skoky",
+      "de": "Wallfahrtsort Skoky bei Žlutice – Wallfahrtskirche Mariä Heimsuchung in Skoky",
+      "uk": "Паломницьке місце Скоки біля Жлутице – паломницький костел Відвідин Богородиці в Скоках"
+    },
+    "description": {
+      "cs": "Barokní poutní areál s kostelem a křížovou cestou. Místo s působivou atmosférou.",
+      "en": "Baroque pilgrimage complex with a church and Stations of the Cross. A place with a powerful atmosphere.",
+      "de": "Barocker Wallfahrtskomplex mit Kirche und Kreuzweg. Ort mit eindrucksvoller Atmosphäre.",
+      "uk": "Бароковий паломницький комплекс з костелом і хресною дорогою. Місце з вражаючою атмосферою."
+    },
+    "mapsQuery": "Poutní místo Skoky u Žlutic"
+  },
+  {
+    "id": "46",
+    "city": "Stráž nad Ohří",
+    "type": "monument",
+    "name": {
+      "cs": "Horní Hrad nedaleko Stráže nad Ohří",
+      "en": "Horní Hrad Castle near Stráž nad Ohří",
+      "de": "Burg Horní Hrad bei Stráž nad Ohří",
+      "uk": "Замок Горні Град біля Стража над Огржі"
+    },
+    "description": {
+      "cs": "Gotický hrad přestavěný na romantický zámek. Prohlídky interiérů a krásné výhledy.",
+      "en": "Gothic castle converted into a romantic chateau. Interior tours and beautiful views.",
+      "de": "Gotische Burg, umgebaut zu einem romantischen Schloss. Führungen durch die Innenräume und schöne Ausblicke.",
+      "uk": "Готичний замок, перебудований на романтичну резиденцію. Екскурсії інтер'єрами та чудові краєвиди."
+    },
+    "mapsQuery": "Horní Hrad nedaleko Stráže nad Ohří"
+  },
+  {
+    "id": "47",
+    "city": "Jáchymov",
+    "type": "monument",
+    "name": {
+      "cs": "Důl Svornost v Jáchymově",
+      "en": "Svornost Mine in Jáchymov",
+      "de": "Grube Svornost in Joachimsthal",
+      "uk": "Шахта Сворност у Яхимові"
+    },
+    "description": {
+      "cs": "Historický důl s muzeem. První radonové lázně na světě vznikly právě zde.",
+      "en": "Historic mine with a museum. The world's first radon spa was established right here.",
+      "de": "Historische Grube mit Museum. Die ersten Radonbäder der Welt entstanden genau hier.",
+      "uk": "Історична шахта з музеєм. Перші радонові лікувальні курорти у світі виникли саме тут."
+    },
+    "mapsQuery": "Důl Svornost v Jáchymově"
+  },
+  {
+    "id": "48",
+    "city": "Mariánské Lázně",
+    "type": "monument",
+    "name": {
+      "cs": "Tři Kříže v Slavkovském lese",
+      "en": "Three Crosses in Slavkov Forest",
+      "de": "Drei Kreuze im Slavkovský les",
+      "uk": "Три хрести в Славковському лісі"
+    },
+    "description": {
+      "cs": "Tři kříže na vrcholu kopce připomínající historické události. Výhled do krajiny.",
+      "en": "Three crosses on a hilltop commemorating historical events. Views of the landscape.",
+      "de": "Drei Kreuze auf einem Hügelgipfel, die an historische Ereignisse erinnern. Blick in die Landschaft.",
+      "uk": "Три хрести на вершині пагорба, що нагадують про історичні події. Краєвид на околицю."
+    },
+    "mapsQuery": "Tři Kříže v Slavkovském lese"
+  },
+  {
+    "id": "49",
+    "city": "Loket",
+    "type": "monument",
+    "name": {
+      "cs": "Hrad Loket – impozantní prostory ukrývají zábavu i poučení",
+      "en": "Loket Castle – impressive spaces offering fun and learning",
+      "de": "Burg Loket – beeindruckende Räume voller Unterhaltung und Wissen",
+      "uk": "Замок Локет – вражаючі простори, що поєднують розваги та пізнання"
+    },
+    "description": {
+      "cs": "Gotický hrad nad meandrem řeky Ohře. Muzeum a expozice porcelánu. Jeden z nejkrásnějších hradů ČR.",
+      "en": "Gothic castle above a meander of the Ohře River. Museum and porcelain exhibition. One of the most beautiful castles in the Czech Republic.",
+      "de": "Gotische Burg über einer Schleife der Eger. Museum und Porzellanausstellung. Eine der schönsten Burgen Tschechiens.",
+      "uk": "Готичний замок над меандром річки Егер. Музей і експозиція порцеляни. Один із найкрасивіших замків ЧР."
+    },
+    "mapsQuery": "Hrad Loket"
+  },
+  {
+    "id": "50",
+    "city": "Horní Blatná",
+    "type": "monument",
+    "name": {
+      "cs": "Zbytky cínových dolů v Krušných horách",
+      "en": "Remains of Tin Mines in the Ore Mountains",
+      "de": "Überreste der Zinnbergwerke im Erzgebirge",
+      "uk": "Залишки олов'яних шахт у Крушних горах"
+    },
+    "description": {
+      "cs": "Historické pozůstatky těžby cínu. Naučná stezka s informacemi o hornické minulosti.",
+      "en": "Historic remnants of tin mining. Nature trail with information about the region's mining past.",
+      "de": "Historische Überreste des Zinnbergbaus. Lehrpfad mit Informationen über die Bergbaugeschichte.",
+      "uk": "Історичні залишки видобутку олова. Пізнавальна стежка з інформацією про гірниче минуле."
+    },
+    "mapsQuery": "Zbytky cínových dolů v Krušných horách"
+  },
+  {
+    "id": "51",
+    "city": "Hroznětín",
+    "type": "culture",
+    "name": {
+      "cs": "Skanzen Doubrava – Rustlerův statek",
+      "en": "Doubrava Open-Air Museum – Rustler Farm",
+      "de": "Freilichtmuseum Doubrava – Rustlers Hof",
+      "uk": "Скансен Доубрава – ферма Рустлера"
+    },
+    "description": {
+      "cs": "Etnografický skanzen s ukázkami života v Krušných horách. Tradiční řemesla a architektura.",
+      "en": "Ethnographic open-air museum showcasing life in the Ore Mountains. Traditional crafts and architecture.",
+      "de": "Etnografisches Freilichtmuseum mit Einblicken ins Leben im Erzgebirge. Traditionelle Handwerke und Architektur.",
+      "uk": "Етнографічний скансен з показом життя в Крушних горах. Традиційні ремесла та архітектура."
+    },
+    "mapsQuery": "Skanzen Doubrava"
+  },
+  {
+    "id": "52",
+    "city": "Bečov nad Teplou",
+    "type": "monument",
+    "name": {
+      "cs": "Hrad a zámek Bečov nad Teplou – odhalte tajemství relikviáře sv. Maura",
+      "en": "Bečov nad Teplou Castle and Chateau – uncover the secret of St. Maurus reliquary",
+      "de": "Burg und Schloss Bečov nad Teplou – enthüllen Sie das Geheimnis des Reliquiars des hl. Maurus",
+      "uk": "Замок і палац Бечов над Теплою – розкрийте таємницю релікварію св. Мавра"
+    },
+    "description": {
+      "cs": "Gotický hrad a barokní zámek. Místo nálezu slavného relikviáře svatého Maura.",
+      "en": "Gothic castle and Baroque chateau. Site of the discovery of the famous reliquary of Saint Maurus.",
+      "de": "Gotische Burg und barockes Schloss. Ort der Entdeckung des berühmten Reliquiars des Heiligen Maurus.",
+      "uk": "Готичний замок і бароковий палац. Місце знахідки знаменитого релікварію святого Мавра."
+    },
+    "mapsQuery": "Hrad a zámek Bečov nad Teplou"
+  },
+  {
+    "id": "53",
+    "city": "Cheb",
+    "type": "monument",
+    "name": {
+      "cs": "Chebský Špalíček – symbol chebské architektury",
+      "en": "Cheb Špalíček – symbol of Cheb architecture",
+      "de": "Chebský Špalíček – Symbol der Egerer Architektur",
+      "uk": "Хебський Шпалічек – символ хебської архітектури"
+    },
+    "description": {
+      "cs": "Unikátní komplex 11 středověkých domů. Symbol města Cheb a jeho bohaté historie.",
+      "en": "Unique complex of 11 medieval houses. Symbol of the city of Cheb and its rich history.",
+      "de": "Einzigartiger Komplex aus 11 mittelalterlichen Häusern. Symbol der Stadt Eger und ihrer reichen Geschichte.",
+      "uk": "Унікальний комплекс із 11 середньовічних будинків. Символ міста Хеб і його багатої історії."
+    },
+    "mapsQuery": "Chebský Špalíček"
+  },
+  {
+    "id": "54",
+    "city": "Libá",
+    "type": "monument",
+    "name": {
+      "cs": "Hrad a zámek Libá u Františkových Lázní",
+      "en": "Libá Castle and Chateau near Františkovy Lázně",
+      "de": "Burg und Schloss Libá bei Franzensbad",
+      "uk": "Замок і палац Ліба біля Франтішкових Лазень"
+    },
+    "description": {
+      "cs": "Romantický hrad a zámek s parkem. Prohlídky historických interiérů.",
+      "en": "Romantic castle and chateau with a park. Tours of historic interiors.",
+      "de": "Romantische Burg und Schloss mit Park. Führungen durch historische Innenräume.",
+      "uk": "Романтичний замок і палац із парком. Екскурсії історичними інтер'єрами."
+    },
+    "mapsQuery": "Hrad a zámek Libá u Františkových Lázní"
+  },
+  {
+    "id": "55",
+    "city": "Přebuz",
+    "type": "monument",
+    "name": {
+      "cs": "Zaniklá obec Rolava",
+      "en": "Vanished Village of Rolava",
+      "de": "Verschwundenes Dorf Rolava",
+      "uk": "Занепале село Ролава"
+    },
+    "description": {
+      "cs": "Pozůstatky zaniklé obce po odsunu německého obyvatelstva. Místo připomínající historii.",
+      "en": "Remains of a vanished village after the expulsion of the German population. A place commemorating history.",
+      "de": "Überreste eines verschwundenen Dorfes nach der Vertreibung der deutschen Bevölkerung. Ort der Erinnerung an die Geschichte.",
+      "uk": "Залишки занепалого села після виселення німецького населення. Місце, що нагадує про історію."
+    },
+    "mapsQuery": "Zaniklá obec Rolava"
+  },
+  {
+    "id": "56",
+    "city": "Lázně Kynžvart",
+    "type": "monument",
+    "name": {
+      "cs": "Zámek Kynžvart – sídlo Metternichů s anglickým parkem",
+      "en": "Kynžvart Chateau – seat of the Metternichs with an English park",
+      "de": "Schloss Kynžvart – Sitz der Metternichs mit englischem Park",
+      "uk": "Замок Кинжварт – резиденція Меттерніхів з англійським парком"
+    },
+    "description": {
+      "cs": "Klasicistní zámek s bohatými sbírkami. Nádherný anglický park a zámecká knihovna.",
+      "en": "Neoclassical chateau with rich collections. Magnificent English park and castle library.",
+      "de": "Klassizistisches Schloss mit reichen Sammlungen. Prächtiger englischer Park und Schlossbibliothek.",
+      "uk": "Класицистичний замок з багатими збірками. Чудовий англійський парк і замкова бібліотека."
+    },
+    "mapsQuery": "Zámek Kynžvart"
+  },
+  {
+    "id": "57",
+    "city": "Boží Dar",
+    "type": "nature",
+    "name": {
+      "cs": "Hora Klínovec s rozhlednou",
+      "en": "Klínovec Mountain with Lookout Tower",
+      "de": "Berg Klínovec mit Aussichtsturm",
+      "uk": "Гора Кліновець з оглядовою вежею"
+    },
+    "description": {
+      "cs": "Nejvyšší hora Krušných hor s rozhlednou a hotelem. Nádherné výhledy a lyžování v zimě.",
+      "en": "Highest peak of the Ore Mountains with a lookout tower and hotel. Magnificent views and winter skiing.",
+      "de": "Höchster Berg des Erzgebirges mit Aussichtsturm und Hotel. Herrliche Ausblicke und Winterskifahren.",
+      "uk": "Найвища гора Крушних гір з оглядовою вежею та готелем. Чудові краєвиди та лижі взимку."
+    },
+    "mapsQuery": "Hora Klínovec s rozhlednou"
+  },
+  {
+    "id": "58",
+    "city": "Mariánské Lázně",
+    "type": "culture",
+    "name": {
+      "cs": "Zpívající fontána v Mariánských lázních",
+      "en": "Singing Fountain in Mariánské Lázně",
+      "de": "Singender Brunnen in Marienbad",
+      "uk": "Співомий фонтан у Маріанських Лазнях"
+    },
+    "description": {
+      "cs": "Největší zpívající fontána v ČR s večerními hudebními a světelnými představeními.",
+      "en": "The largest singing fountain in the Czech Republic with evening music and light shows.",
+      "de": "Der größte singende Brunnen Tschechiens mit abendlichen Musik- und Lichtshows.",
+      "uk": "Найбільший співомий фонтан у ЧР з вечірніми музичними та світловими виставами."
+    },
+    "mapsQuery": "Zpívající fontána v Mariánských lázních"
+  },
+  {
+    "id": "59",
+    "city": "Karlovy Vary",
+    "type": "nature",
+    "name": {
+      "cs": "Rozhledna Diana v Karlových Varech",
+      "en": "Diana Lookout Tower in Karlovy Vary",
+      "de": "Aussichtsturm Diana in Karlsbad",
+      "uk": "Оглядова вежа Діана в Карлових Варах"
+    },
+    "description": {
+      "cs": "Vyhlídková věž s restaurací a motýlím domem. Přístupná lanovkou nebo pěšky.",
+      "en": "Observation tower with a restaurant and butterfly house. Accessible by cable car or on foot.",
+      "de": "Aussichtsturm mit Restaurant und Schmetterlingshaus. Erreichbar mit der Seilbahn oder zu Fuß.",
+      "uk": "Оглядова вежа з рестораном і метеликовим домом. Доступна канатною дорогою або пішки."
+    },
+    "mapsQuery": "Rozhledna Diana v Karlových Varech"
+  },
+  {
+    "id": "60",
+    "city": "Jáchymov",
+    "type": "experience",
+    "name": {
+      "cs": "Štola č. 1 v Jáchymově",
+      "en": "Adit No. 1 in Jáchymov",
+      "de": "Stollen Nr. 1 in Joachimsthal",
+      "uk": "Штольня № 1 в Яхимові"
+    },
+    "description": {
+      "cs": "Historická těžební štola s prohlídkami. Seznámení s hornickou historií města.",
+      "en": "Historic mining adit with guided tours. Introduction to the town's mining history.",
+      "de": "Historischer Bergbaustollen mit Führungen. Einblick in die Bergbaugeschichte der Stadt.",
+      "uk": "Історична гірнича штольня з екскурсіями. Знайомство з гірничою історією міста."
+    },
+    "mapsQuery": "Štola č. 1 v Jáchymově"
+  },
+  {
+    "id": "61",
+    "city": "Ostrov",
+    "type": "monument",
+    "name": {
+      "cs": "Rudá věž smrti v závodu Škoda Ostrov",
+      "en": "Red Tower of Death at the Škoda Ostrov Plant",
+      "de": "Rote Turm des Todes im Werk Škoda Ostrov",
+      "uk": "Червона вежа смерті на заводі Шкода Остров"
+    },
+    "description": {
+      "cs": "Památník připomínající oběti nucených prací. Místo s důležitou historickou hodnotou.",
+      "en": "Memorial commemorating victims of forced labour. A place of important historical significance.",
+      "de": "Denkmal zur Erinnerung an die Opfer der Zwangsarbeit. Ort von großer historischer Bedeutung.",
+      "uk": "Пам'ятник на згадку про жертв примусових робіт. Місце важливої історичної цінності."
+    },
+    "mapsQuery": "Rudá věž smrti v závodu Škoda Ostrov"
+  },
+  {
+    "id": "62",
+    "city": "Ostrov",
+    "type": "monument",
+    "name": {
+      "cs": "Zámek Ostrov",
+      "en": "Ostrov Chateau",
+      "de": "Schloss Ostrov",
+      "uk": "Замок Остров"
+    },
+    "description": {
+      "cs": "Barokní zámek s muzeem a výstavami. Historické sídlo v centru města.",
+      "en": "Baroque chateau with a museum and exhibitions. Historic seat in the town centre.",
+      "de": "Barockschloss mit Museum und Ausstellungen. Historischer Sitz im Stadtzentrum.",
+      "uk": "Бароковий замок з музеєм і виставками. Історична резиденція в центрі міста."
+    },
+    "mapsQuery": "Zámek Ostrov"
+  },
+  {
+    "id": "63",
+    "city": "Jáchymov",
+    "type": "culture",
+    "name": {
+      "cs": "Jáchymovské peklo – naučná stezka připomínající život politických vězňů",
+      "en": "Jáchymov Hell – nature trail commemorating political prisoners",
+      "de": "Joachimsthaler Hölle – Lehrpfad zum Gedenken an politische Häftlinge",
+      "uk": "Яхимівське пекло – пізнавальна стежка на згадку про політичних в'язнів"
+    },
+    "description": {
+      "cs": "Naučná stezka věnovaná obětem komunistického režimu. Důležité místo české historie.",
+      "en": "Nature trail dedicated to victims of the communist regime. An important site of Czech history.",
+      "de": "Lehrpfad, der den Opfern des kommunistischen Regimes gewidmet ist. Wichtiger Ort der tschechischen Geschichte.",
+      "uk": "Пізнавальна стежка, присвячена жертвам комуністичного режиму. Важливе місце чеської історії."
+    },
+    "mapsQuery": "Jáchymovské peklo"
+  },
+  {
+    "id": "64",
+    "city": "Karlovy Vary",
+    "type": "spa",
+    "name": {
+      "cs": "Císařské lázně v Karlových Varech",
+      "en": "Imperial Spa in Karlovy Vary",
+      "de": "Kaiserbad in Karlsbad",
+      "uk": "Цісарські лікувальні лазні в Карлових Варах"
+    },
+    "description": {
+      "cs": "Historická lázeňská budova s nádhernou architekturou. Důležité místo lázeňské historie.",
+      "en": "Historic spa building with magnificent architecture. An important site in spa history.",
+      "de": "Historisches Kurgebäude mit prächtiger Architektur. Wichtiger Ort der Bädergeschichte.",
+      "uk": "Історична лікувальна будівля з чудовою архітектурою. Важливе місце лікувальної історії."
+    },
+    "mapsQuery": "Císařské lázně v Karlových Varech"
+  },
+  {
+    "id": "65",
+    "city": "Čistá",
+    "type": "experience",
+    "name": {
+      "cs": "Čistá – Důl Jeroným na Sokolovsku",
+      "en": "Čistá – Jeroným Mine in the Sokolov Region",
+      "de": "Čistá – Grube Jeroným im Sokolov-Gebiet",
+      "uk": "Чиста – шахта Єронім на Соколовщині"
+    },
+    "description": {
+      "cs": "Historický cínový důl s prohlídkami. Seznámení s hornickou minulostí regionu.",
+      "en": "Historic tin mine with guided tours. Introduction to the region's mining past.",
+      "de": "Historische Zinngrube mit Führungen. Einblick in die Bergbaugeschichte der Region.",
+      "uk": "Історична олов'яна шахта з екскурсіями. Знайомство з гірничим минулим регіону."
+    },
+    "mapsQuery": "Čistá"
+  },
+  {
+    "id": "66",
+    "city": "Cheb",
+    "type": "monument",
+    "name": {
+      "cs": "Chebský hrad – jedinečná ukázka falce na našem území s unikátní dvojitou kaplí",
+      "en": "Cheb Castle – unique example of a Pfalz on Czech territory with a double chapel",
+      "de": "Egerer Burg – einzigartiges Beispiel einer Pfalz auf tschechischem Gebiet mit Doppelkapelle",
+      "uk": "Хебський замок – унікальний зразок пфальцу на нашій території з подвійною каплицею"
+    },
+    "description": {
+      "cs": "Románský hrad s unikátní dvojitou kaplí. Jeden z nejvýznamnějších hradů v ČR.",
+      "en": "Romanesque castle with a unique double chapel. One of the most significant castles in the Czech Republic.",
+      "de": "Romanische Burg mit einzigartiger Doppelkapelle. Eine der bedeutendsten Burgen Tschechiens.",
+      "uk": "Романський замок з унікальною подвійною каплицею. Один із найважливіших замків у ЧР."
+    },
+    "mapsQuery": "Chebský hrad"
+  },
+  {
+    "id": "67",
+    "city": "Abertamy",
+    "type": "experience",
+    "name": {
+      "cs": "Důl Mauritius u Hřebečné",
+      "en": "Mauritius Mine near Hřebečná",
+      "de": "Grube Mauritius bei Hřebečná",
+      "uk": "Шахта Маврикій біля Гржеbečná"
+    },
+    "description": {
+      "cs": "Historický cínový důl s prohlídkami. Skvělá ukázka hornické historie Krušných hor.",
+      "en": "Historic tin mine with guided tours. Excellent showcase of Ore Mountains mining history.",
+      "de": "Historische Zinngrube mit Führungen. Hervorragendes Beispiel der Bergbaugeschichte des Erzgebirges.",
+      "uk": "Історична олов'яна шахта з екскурсіями. Чудовий приклад гірничої історії Крушних гір."
+    },
+    "mapsQuery": "Důl Mauritius u Hřebečné"
+  },
+  {
+    "id": "68",
+    "city": "Cheb",
+    "type": "monument",
+    "name": {
+      "cs": "Loreta Starý Hrozňatov – poutní areál Maria Loreto",
+      "en": "Loreta Starý Hrozňatov – Maria Loreto Pilgrimage Site",
+      "de": "Loreta Starý Hrozňatov – Wallfahrtsort Maria Loreto",
+      "uk": "Лорета Старий Грознятов – паломницький комплекс Марія Лорето"
+    },
+    "description": {
+      "cs": "Barokní poutní areál s kostelem a klášterem. Místo s působivou duchovní atmosférou.",
+      "en": "Baroque pilgrimage complex with a church and monastery. A place with a powerful spiritual atmosphere.",
+      "de": "Barocker Wallfahrtskomplex mit Kirche und Kloster. Ort mit eindrucksvoller spiritueller Atmosphäre.",
+      "uk": "Бароковий паломницький комплекс з костелом і монастирем. Місце з вражаючою духовною атмосферою."
+    },
+    "mapsQuery": "Loreta Starý Hrozňatov"
+  },
+  {
+    "id": "69",
+    "city": "Sokolov",
+    "type": "monument",
+    "name": {
+      "cs": "Zámek Sokolov – Krajské muzeum v Sokolově na zámku rodu Nosticů",
+      "en": "Sokolov Chateau – Regional Museum in Sokolov at the Nostitz family chateau",
+      "de": "Schloss Sokolov – Regionalmuseum in Falkenau auf dem Schloss der Familie Nostitz",
+      "uk": "Замок Соколов – краєзнавчий музей у Соколові в замку роду Ностіців"
+    },
+    "description": {
+      "cs": "Renesanční zámek s muzeem. Historické sídlo významného šlechtického rodu.",
+      "en": "Renaissance chateau with a museum. Historic seat of a prominent noble family.",
+      "de": "Renaissanceschloss mit Museum. Historischer Sitz eines bedeutenden Adelsgeschlechts.",
+      "uk": "Ренесансний замок з музеєм. Історична резиденція видатного шляхетного роду."
+    },
+    "mapsQuery": "Zámek Sokolov"
+  },
+  {
+    "id": "70",
+    "city": "Jáchymov",
+    "type": "spa",
+    "name": {
+      "cs": "Aquacentrum Agricola",
+      "en": "Agricola Aquacentre",
+      "de": "Aquacentrum Agricola",
+      "uk": "Аквацентр Agricola"
+    },
+    "description": {
+      "cs": "Moderní aquapark s bazény a saunami. Relaxace a zábava pro celou rodinu.",
+      "en": "Modern aquapark with pools and saunas. Relaxation and fun for the whole family.",
+      "de": "Modernes Aquapark mit Becken und Saunen. Entspannung und Spaß für die ganze Familie.",
+      "uk": "Сучасний аквапарк з басейнами та саунами. Відпочинок і розваги для всієї родини."
+    },
+    "mapsQuery": "Aquacentrum Agricola"
+  },
+  {
+    "id": "71",
+    "city": "Karlovy Vary",
+    "type": "spa",
+    "name": {
+      "cs": "Bazénový a saunový resort Saunia na střeše hotelu Thermal",
+      "en": "Saunia Pool and Sauna Resort on the Roof of Hotel Thermal",
+      "de": "Pool- und Saunaresort Saunia auf dem Dach des Hotels Thermal",
+      "uk": "Басейновий і сауновий курорт Saunia на даху готелю Thermal"
+    },
+    "description": {
+      "cs": "Luxusní wellness resort s bazénem na střeše. Nádherný výhled na město a okolí.",
+      "en": "Luxury wellness resort with a rooftop pool. Magnificent views of the city and surroundings.",
+      "de": "Luxuriöses Wellness-Resort mit Dachpool. Herrlicher Blick auf die Stadt und die Umgebung.",
+      "uk": "Розкішний велнес-курорт з басейном на даху. Чудовий вид на місто та околицю."
+    },
+    "mapsQuery": "Bazénový a saunový resort Saunia na střeše hotelu Thermal"
+  },
+  {
+    "id": "72",
+    "city": "Jáchymov",
+    "type": "spa",
+    "name": {
+      "cs": "Léčebné lázně Jáchymov – nejstarší radonové lázně na úpatí Krušných hor",
+      "en": "Jáchymov Spa – the oldest radon spa at the foot of the Ore Mountains",
+      "de": "Kurort Joachimsthal – die ältesten Radonbäder am Fuße des Erzgebirges",
+      "uk": "Лікувальні лазні Яхимова – найстаріші радонові лазні біля підніжжя Крушних гір"
+    },
+    "description": {
+      "cs": "První radonové lázně na světě. Tradiční lázeňská léčba v krásném horském prostředí.",
+      "en": "The world's first radon spa. Traditional spa treatment in a beautiful mountain setting.",
+      "de": "Die ersten Radonbäder der Welt. Traditionelle Kurbehandlung in herrlicher Berglandschaft.",
+      "uk": "Перші радонові лікувальні лазні у світі. Традиційне лікувальне лікування в чудовому гірському середовищі."
+    },
+    "mapsQuery": "Léčebné lázně Jáchymov"
+  },
+  {
+    "id": "73",
+    "city": "Františkovy Lázně",
+    "type": "spa",
+    "name": {
+      "cs": "Aquaforum Františkovy Lázně",
+      "en": "Aquaforum Františkovy Lázně",
+      "de": "Aquaforum Franzensbad",
+      "uk": "Aquaforum Франтішкові Лазні"
+    },
+    "description": {
+      "cs": "Moderní aquapark s bazény, tobogány a wellness zónou. Skvělé pro celou rodinu.",
+      "en": "Modern aquapark with pools, water slides, and a wellness zone. Great for the whole family.",
+      "de": "Modernes Aquapark mit Becken, Rutschen und Wellnessbereich. Ideal für die ganze Familie.",
+      "uk": "Сучасний аквапарк з басейнами, гірками та велнес-зоною. Чудово для всієї родини."
+    },
+    "mapsQuery": "Aquaforum Františkovy Lázně"
+  },
+  {
+    "id": "74",
+    "city": "Kyselka",
+    "type": "spa",
+    "name": {
+      "cs": "Mattoniho lázně Kyselka",
+      "en": "Mattoni Spa Kyselka",
+      "de": "Mattoni-Bad Kyselka",
+      "uk": "Маттоні лікувальні лазні Киселка"
+    },
+    "description": {
+      "cs": "Obnovené lázně s historickou atmosférou. Místo spojené se známou minerální vodou.",
+      "en": "Renovated spa with a historic atmosphere. A place connected to the famous mineral water.",
+      "de": "Renoviertes Bad mit historischer Atmosphäre. Ort verbunden mit dem berühmten Mineralwasser.",
+      "uk": "Відновлені лікувальні лазні з історичною атмосферою. Місце, пов'язане з відомою мінеральною водою."
+    },
+    "mapsQuery": "Mattoniho lázně Kyselka"
+  },
+  {
+    "id": "75",
+    "city": "Karlovy Vary",
+    "type": "spa",
+    "name": {
+      "cs": "Bazénové centrum v KV Areně v Karlových Varech",
+      "en": "Pool Centre at KV Arena in Karlovy Vary",
+      "de": "Badezentrum in der KV Arena in Karlsbad",
+      "uk": "Басейновий центр у KV Areně в Карлових Варах"
+    },
+    "description": {
+      "cs": "Moderní bazénové centrum s plaveckými drahami a rekreačním bazénem.",
+      "en": "Modern pool centre with swimming lanes and a recreational pool.",
+      "de": "Modernes Badezentrum mit Schwimmbecken und Erholungsbad.",
+      "uk": "Сучасний басейновий центр з плавальними доріжками та рекреаційним басейном."
+    },
+    "mapsQuery": "Bazénové centrum v KV Areně v Karlových Varech"
+  },
+  {
+    "id": "76",
+    "city": "Františkovy Lázně",
+    "type": "culture",
+    "name": {
+      "cs": "Chlapec s rybou – symbol Františkových Lázní",
+      "en": "Boy with a Fish – symbol of Františkovy Lázně",
+      "de": "Knabe mit Fisch – Symbol von Franzensbad",
+      "uk": "Хлопчик з рибою – символ Франтішкових Лазень"
+    },
+    "description": {
+      "cs": "Symbolický pomník mladého chlapce s rybou. Známý symbol lázeňského města.",
+      "en": "Symbolic monument of a young boy with a fish. Famous symbol of the spa town.",
+      "de": "Symbolisches Denkmal eines jungen Knaben mit Fisch. Bekanntes Symbol der Kurstadt.",
+      "uk": "Символічний пам'ятник молодому хлопчику з рибою. Відомий символ курортного міста."
+    },
+    "mapsQuery": "Chlapec s rybou"
+  },
+  {
+    "id": "77",
+    "city": "Mariánské Lázně",
+    "type": "nature",
+    "name": {
+      "cs": "Naučná stezka Kladská v Národní přírodní rezervaci Kladské rašeliny",
+      "en": "Kladská Nature Trail in Kladské Peatlands National Nature Reserve",
+      "de": "Lehrpfad Kladská im Nationalen Naturreservat Kladské rašeliny",
+      "uk": "Пізнавальна стежка Кладська в національному природному резерваті Кладські торфовища"
+    },
+    "description": {
+      "cs": "Krásná naučná stezka přes rašeliniště. Ideální pro turistiku a poznávání přírody.",
+      "en": "Beautiful nature trail across peatlands. Ideal for hiking and exploring nature.",
+      "de": "Schöner Lehrpfad durch das Moor. Ideal zum Wandern und für Naturerlebnisse.",
+      "uk": "Красива пізнавальна стежка через торфовище. Ідеально для туризму та пізнання природи."
+    },
+    "mapsQuery": "Naučná stezka Kladská v Národní přírodní rezervaci Kladské rašeliny"
+  },
+  {
+    "id": "78",
+    "city": "Mariánské Lázně",
+    "type": "experience",
+    "name": {
+      "cs": "Kabinková lanová dráha Mariánské Lázně",
+      "en": "Mariánské Lázně Chairlift",
+      "de": "Kabinenbahn Marienbad",
+      "uk": "Кабінкова канатна дорога Маріанські Лазні"
+    },
+    "description": {
+      "cs": "Lanovka vedoucí k vyhlídce. Nádherný výhled na lázeňské město a okolní krajinu.",
+      "en": "Cable car leading to a viewpoint. Magnificent views of the spa town and surrounding landscape.",
+      "de": "Seilbahn zum Aussichtspunkt. Herrlicher Blick auf die Kurstadt und die Umgebung.",
+      "uk": "Канатна дорога до оглядової точки. Чудовий вид на курортне місто та навколишній краєвид."
+    },
+    "mapsQuery": "Kabinková lanová dráha Mariánské Lázně"
+  },
+  {
+    "id": "79",
+    "city": "Jáchymov",
+    "type": "experience",
+    "name": {
+      "cs": "Lanovka z Jáchymova na Klínovec",
+      "en": "Cable Car from Jáchymov to Klínovec",
+      "de": "Seilbahn von Joachimsthal zum Klínovec",
+      "uk": "Канатна дорога з Яхимова на Кліновець"
+    },
+    "description": {
+      "cs": "Lanovka na nejvyšší horu Krušných hor. Skvělý způsob, jak se dostat na vrchol.",
+      "en": "Cable car to the highest peak of the Ore Mountains. A great way to reach the summit.",
+      "de": "Seilbahn zum höchsten Gipfel des Erzgebirges. Eine tolle Möglichkeit, den Gipfel zu erreichen.",
+      "uk": "Канатна дорога на найвищу вершину Крушних гір. Чудовий спосіб дістатися на вершину."
+    },
+    "mapsQuery": "Lanovka z Jáchymova na Klínovec"
+  },
+  {
+    "id": "80",
+    "city": "Cheb",
+    "type": "summer",
+    "name": {
+      "cs": "Vodní nádrž Jesenice u Chebu",
+      "en": "Jesenice Reservoir near Cheb",
+      "de": "Stausee Jesenice bei Eger",
+      "uk": "Водосховище Єсенице біля Хебу"
+    },
+    "description": {
+      "cs": "Přehrada ideální pro koupání, rybaření a vodní sporty. Krásné okolí s možností turistiky.",
+      "en": "Reservoir ideal for swimming, fishing, and water sports. Beautiful surroundings with hiking opportunities.",
+      "de": "Stausee ideal zum Schwimmen, Angeln und für Wassersport. Schöne Umgebung mit Wandermöglichkeiten.",
+      "uk": "Водосховище, ідеальне для купання, риболовлі та водних видів спорту. Красиве оточення з можливістю туризму."
+    },
+    "mapsQuery": "Vodní nádrž Jesenice u Chebu"
+  },
+  {
+    "id": "81",
+    "city": "Sokolov",
+    "type": "summer",
+    "name": {
+      "cs": "Přírodní koupaliště Jezero Michal – Sokolovské moře",
+      "en": "Lake Michal Natural Swimming Area – Sokolov Sea",
+      "de": "Naturbad Jezero Michal – Falkenauer Meer",
+      "uk": "Природне купальне озеро Міхал – Соколовське море"
+    },
+    "description": {
+      "cs": "Velké přírodní koupaliště s písečnými plážemi. Skvělé místo pro letní relaxaci.",
+      "en": "Large natural swimming area with sandy beaches. Great place for summer relaxation.",
+      "de": "Großes Naturbad mit Sandstränden. Wunderbarer Ort für Sommerentspannung.",
+      "uk": "Велике природне купальне з піщаними пляжами. Чудове місце для літнього відпочинку."
+    },
+    "mapsQuery": "Přírodní koupaliště Jezero Michal"
+  },
+  {
+    "id": "82",
+    "city": "Cheb",
+    "type": "summer",
+    "name": {
+      "cs": "Plovárna Dřenice u přehrady Jesenice",
+      "en": "Dřenice Swimming Area near Jesenice Reservoir",
+      "de": "Freibad Dřenice am Stausee Jesenice",
+      "uk": "Плавальня Држеніце біля водосховища Єсенице"
+    },
+    "description": {
+      "cs": "Přírodní plovárna s písečnou pláží. Ideální místo pro rodiny s dětmi.",
+      "en": "Natural swimming area with a sandy beach. Ideal for families with children.",
+      "de": "Naturbad mit Sandstrand. Ideal für Familien mit Kindern.",
+      "uk": "Природна плавальня з піщаним пляжем. Ідеальне місце для сімей з дітьми."
+    },
+    "mapsQuery": "Plovárna Dřenice u přehrady Jesenice"
+  },
+  {
+    "id": "83",
+    "city": "Sokolov",
+    "type": "summer",
+    "name": {
+      "cs": "Zatopený lom Jimlíkov",
+      "en": "Flooded Jimlíkov Quarry",
+      "de": "Überfluteter Steinbruch Jimlíkov",
+      "uk": "Затоплений кар'єр Йімликів"
+    },
+    "description": {
+      "cs": "Krásné modrozelené jezírko v bývalém lomu. Ideální pro koupání a potápění.",
+      "en": "Beautiful blue-green lake in a former quarry. Ideal for swimming and diving.",
+      "de": "Wunderschöner blaugrüner See in einem ehemaligen Steinbruch. Ideal zum Schwimmen und Tauchen.",
+      "uk": "Красиве синьо-зелене озерце в колишньому кар'єрі. Ідеально для купання та дайвінгу."
+    },
+    "mapsQuery": "Zatopený lom Jimlíkov"
+  },
+  {
+    "id": "84",
+    "city": "Hroznětín",
+    "type": "summer",
+    "name": {
+      "cs": "Velký rybník a bývalé lomy u Hroznětína",
+      "en": "Velký Pond and Former Quarries near Hroznětín",
+      "de": "Großer Teich und ehemalige Steinbrüche bei Hroznětín",
+      "uk": "Великий став і колишні кар'єри біля Грознетіна"
+    },
+    "description": {
+      "cs": "Přírodní koupaliště v bývalém lomu. Krásné místo pro letní aktivity.",
+      "en": "Natural swimming area in a former quarry. Beautiful place for summer activities.",
+      "de": "Naturbad in einem ehemaligen Steinbruch. Schöner Ort für Sommeraktivitäten.",
+      "uk": "Природне купальне в колишньому кар'єрі. Красиве місце для літньої активності."
+    },
+    "mapsQuery": "Velký rybník a bývalé lomy u Hroznětína"
+  },
+  {
+    "id": "85",
+    "city": "Mariánské Lázně",
+    "type": "summer",
+    "name": {
+      "cs": "Přírodní koupaliště Lido u Mariánských Lázní",
+      "en": "Lido Natural Swimming Area near Mariánské Lázně",
+      "de": "Naturbad Lido bei Marienbad",
+      "uk": "Природне купальне Лідо біля Маріанських Лазень"
+    },
+    "description": {
+      "cs": "Krásné přírodní koupaliště v lesoparku. Ideální místo pro letní relaxaci.",
+      "en": "Beautiful natural swimming area in a forest park. Ideal for summer relaxation.",
+      "de": "Schönes Naturbad im Waldpark. Ideal für Sommerentspannung.",
+      "uk": "Красиве природне купальне в лісопарку. Ідеальне місце для літнього відпочинку."
+    },
+    "mapsQuery": "Přírodní koupaliště Lido u Mariánských Lázní"
+  },
+  {
+    "id": "86",
+    "city": "Přebuz",
+    "type": "summer",
+    "name": {
+      "cs": "Koupaliště Rolava",
+      "en": "Rolava Swimming Pool",
+      "de": "Freibad Rolava",
+      "uk": "Купальня Ролава"
+    },
+    "description": {
+      "cs": "Moderní koupaliště s tobogány a atrakcemi. Skvělé pro rodiny s dětmi.",
+      "en": "Modern swimming pool with water slides and attractions. Great for families with children.",
+      "de": "Modernes Freibad mit Rutschen und Attraktionen. Ideal für Familien mit Kindern.",
+      "uk": "Сучасне купальне з гірками та атракціями. Чудово для сімей з дітьми."
+    },
+    "mapsQuery": "Koupaliště Rolava"
+  },
+  {
+    "id": "87",
+    "city": "Chodov",
+    "type": "summer",
+    "name": {
+      "cs": "Přírodní koupaliště Bílá voda u Chodova",
+      "en": "Bílá Voda Natural Swimming Area near Chodov",
+      "de": "Naturbad Bílá voda bei Chodov",
+      "uk": "Природне купальне Біла вода біля Ходова"
+    },
+    "description": {
+      "cs": "Krásné přírodní koupaliště s čistou vodou. Klidné místo pro letní odpočinek.",
+      "en": "Beautiful natural swimming area with clean water. A peaceful place for summer rest.",
+      "de": "Schönes Naturbad mit sauberem Wasser. Ruhiger Ort für Sommererholung.",
+      "uk": "Красиве природне купальне з чистою водою. Тихе місце для літнього відпочинку."
+    },
+    "mapsQuery": "Přírodní koupaliště Bílá voda u Chodova"
+  },
+  {
+    "id": "88",
+    "city": "Loket",
+    "type": "experience",
+    "name": {
+      "cs": "Cyklostezka po bývalé železnici mezi Loktem a Horním Slavkovem",
+      "en": "Cycle Path along the Former Railway between Loket and Horní Slavkov",
+      "de": "Radweg auf der ehemaligen Bahnstrecke zwischen Loket und Horní Slavkov",
+      "uk": "Велостежка колишньою залізницею між Локет і Горні Славков"
+    },
+    "description": {
+      "cs": "Krásná cyklostezka vedoucí po bývalé železniční trati. Ideální pro cyklisty všech úrovní.",
+      "en": "Beautiful cycle path along a former railway line. Ideal for cyclists of all levels.",
+      "de": "Schöner Radweg entlang einer ehemaligen Bahnstrecke. Ideal für Radfahrer aller Niveaus.",
+      "uk": "Красива велостежка колишньою залізничною трасою. Ідеально для велосипедистів усіх рівнів."
+    },
+    "mapsQuery": "Cyklostezka po bývalé železnici mezi Loktem a Horním Slavkovem"
+  },
+  {
+    "id": "89",
+    "city": "Nové Hamry",
+    "type": "experience",
+    "name": {
+      "cs": "Seifertova via ferrata Nové Hamry",
+      "en": "Seifert Via Ferrata, Nové Hamry",
+      "de": "Seifert-Klettersteig, Nové Hamry",
+      "uk": "Сейфертова via ferrata, Нові Гамри"
+    },
+    "description": {
+      "cs": "Via ferrata s krásnými výhledy. Náročná trasa pro zkušené horolezce.",
+      "en": "Via ferrata with beautiful views. A challenging route for experienced climbers.",
+      "de": "Klettersteig mit herrlichen Ausblicken. Anspruchsvolle Route für erfahrene Kletterer.",
+      "uk": "Via ferrata з чудовими краєвидами. Складний маршрут для досвідчених альпіністів."
+    },
+    "mapsQuery": "Seifertova via ferrata Nové Hamry"
+  },
+  {
+    "id": "90",
+    "city": "Cheb",
+    "type": "experience",
+    "name": {
+      "cs": "Národní cyklostezka Ohře – na kole z Bavorska do Čech",
+      "en": "Ohře National Cycle Route – cycling from Bavaria to Bohemia",
+      "de": "Nationale Radstrecke Eger – mit dem Rad von Bayern nach Böhmen",
+      "uk": "Національна велостежка Егер – на велосипеді з Баварії до Чехії"
+    },
+    "description": {
+      "cs": "Dálková cyklostezka podél řeky Ohře. Krásná trasa vedoucí z Německa do Čech.",
+      "en": "Long-distance cycle route along the Ohře River. A beautiful trail from Germany to Bohemia.",
+      "de": "Fernradweg entlang der Eger. Schöne Strecke von Deutschland nach Böhmen.",
+      "uk": "Далека велостежка вздовж річки Егер. Красива траса з Німеччини до Чехії."
+    },
+    "mapsQuery": "Národní cyklostezka Ohře"
+  },
+  {
+    "id": "91",
+    "city": "Ostrov",
+    "type": "summer",
+    "name": {
+      "cs": "Koupaliště Ostrov",
+      "en": "Ostrov Swimming Pool",
+      "de": "Freibad Ostrov",
+      "uk": "Купальня Остров"
+    },
+    "description": {
+      "cs": "Moderní koupaliště s atrakcemi. Skvělé místo pro letní zábavu.",
+      "en": "Modern swimming pool with attractions. Great place for summer fun.",
+      "de": "Modernes Freibad mit Attraktionen. Toller Ort für Sommerspaß.",
+      "uk": "Сучасне купальне з атракціями. Чудове місце для літніх розваг."
+    },
+    "mapsQuery": "Koupaliště Ostrov"
+  },
+  {
+    "id": "92",
+    "city": "Cheb",
+    "type": "experience",
+    "name": {
+      "cs": "Stezka Českem – jižní část 1000 kilometrů dlouhé trasy celou republikou",
+      "en": "Stezka Českem – southern section of the 1,000 km route across the republic",
+      "de": "Stezka Českem – südlicher Abschnitt der 1000 km langen Route durch die Republik",
+      "uk": "Стежка Чехією – південна частина 1000-кілометрової траси через усю республіку"
+    },
+    "description": {
+      "cs": "Dálková turistická trasa vedoucí celou republikou. Náročná, ale krásná túra.",
+      "en": "Long-distance hiking route spanning the entire country. A demanding but beautiful trek.",
+      "de": "Fernwanderweg durch die gesamte Republik. Anspruchsvolle, aber wunderschöne Tour.",
+      "uk": "Далека туристична траса, що проходить усією республікою. Складний, але красивий похід."
+    },
+    "mapsQuery": "Stezka Českem"
+  },
+  {
+    "id": "93",
+    "city": "Dasnice",
+    "type": "summer",
+    "name": {
+      "cs": "Zatopený lom Dasnice na Sokolovsku",
+      "en": "Flooded Dasnice Quarry in the Sokolov Region",
+      "de": "Überfluteter Steinbruch Dasnice im Sokolov-Gebiet",
+      "uk": "Затоплений кар'єр Дасніце на Соколовщині"
+    },
+    "description": {
+      "cs": "Krásné jezírko v bývalém lomu. Ideální pro koupání a relaxaci.",
+      "en": "Beautiful lake in a former quarry. Ideal for swimming and relaxation.",
+      "de": "Wunderschöner See in einem ehemaligen Steinbruch. Ideal zum Schwimmen und Entspannen.",
+      "uk": "Красиве озерце в колишньому кар'єрі. Ідеально для купання та відпочинку."
+    },
+    "mapsQuery": "Zatopený lom Dasnice na Sokolovsku"
+  },
+  {
+    "id": "94",
+    "city": "Cheb",
+    "type": "experience",
+    "name": {
+      "cs": "Krajinka – parkový areál pod Chebským hradem",
+      "en": "Krajinka – park area below Cheb Castle",
+      "de": "Krajinka – Parkareal unter der Egerer Burg",
+      "uk": "Крайінка – парковий комплекс під Хебським замком"
+    },
+    "description": {
+      "cs": "Park s cyklostezkami a možnostmi sportovního vyžití. Krásné místo pod hradem.",
+      "en": "Park with cycle paths and sports facilities. Beautiful place below the castle.",
+      "de": "Park mit Radwegen und Sportmöglichkeiten. Schöner Ort unter der Burg.",
+      "uk": "Парк з велостежками та можливостями для спорту. Красиве місце під замком."
+    },
+    "mapsQuery": "Krajinka"
+  },
+  {
+    "id": "95",
+    "city": "Mariánské Lázně",
+    "type": "experience",
+    "name": {
+      "cs": "Boheminium – miniatury z celého Česka v Mariánských Lázních",
+      "en": "Boheminium – miniatures from across the Czech Republic in Mariánské Lázně",
+      "de": "Boheminium – Miniaturen aus ganz Tschechien in Marienbad",
+      "uk": "Boheminium – мініатюри з усієї Чехії в Маріанських Лазнях"
+    },
+    "description": {
+      "cs": "Park s miniaturami nejznámějších českých památek. Skvělé pro rodiny s dětmi.",
+      "en": "Park with miniatures of the most famous Czech landmarks. Great for families with children.",
+      "de": "Park mit Miniaturen der bekanntesten tschechischen Sehenswürdigkeiten. Ideal für Familien mit Kindern.",
+      "uk": "Парк з мініатюрами найвідоміших чеських пам'яток. Чудово для сімей з дітьми."
+    },
+    "mapsQuery": "Boheminium"
+  },
+  {
+    "id": "96",
+    "city": "Karlovy Vary",
+    "type": "culture",
+    "name": {
+      "cs": "Návštěvnické centrum Moser v Karlových Varech",
+      "en": "Moser Visitor Centre in Karlovy Vary",
+      "de": "Besucherzentrum Moser in Karlsbad",
+      "uk": "Відвідувацький центр Moser у Карлових Варах"
+    },
+    "description": {
+      "cs": "Prohlídky sklárny Moser s možností výroby vlastního skla. Unikátní zážitek.",
+      "en": "Tours of the Moser glassworks with the option to make your own glass. A unique experience.",
+      "de": "Führungen durch die Glashütte Moser mit der Möglichkeit, eigenes Glas zu gestalten. Einzigartiges Erlebnis.",
+      "uk": "Екскурсії склозаводом Moser з можливістю виготовити власне скло. Унікальний досвід."
+    },
+    "mapsQuery": "Návštěvnické centrum Moser v Karlových Varech"
+  },
+  {
+    "id": "97",
+    "city": "Františkovy Lázně",
+    "type": "experience",
+    "name": {
+      "cs": "Malý zoopark Amerika u Františkových Lázní",
+      "en": "Little Zoopark Amerika near Františkovy Lázně",
+      "de": "Kleiner Zoopark Amerika bei Franzensbad",
+      "uk": "Малий зоопарк Америка біля Франтішкових Лазень"
+    },
+    "description": {
+      "cs": "Zoopark s domácími i exotickými zvířaty. Skvělé místo pro rodiny s dětmi.",
+      "en": "Zoopark with domestic and exotic animals. Great place for families with children.",
+      "de": "Zoopark mit heimischen und exotischen Tieren. Ideal für Familien mit Kindern.",
+      "uk": "Зоопарк з домашніми та екзотичними тваринами. Чудове місце для сімей з дітьми."
+    },
+    "mapsQuery": "Malý zoopark Amerika u Františkových Lázní"
+  },
+  {
+    "id": "98",
+    "city": "Karlovy Vary",
+    "type": "culture",
+    "name": {
+      "cs": "Návštěvnické centrum The Home of Becherovka",
+      "en": "The Home of Becherovka Visitor Centre",
+      "de": "Besucherzentrum The Home of Becherovka",
+      "uk": "Відвідувацький центр The Home of Becherovka"
+    },
+    "description": {
+      "cs": "Muzeum a prohlídky výroby známého likéru. Degustace a nákup suvenýrů.",
+      "en": "Museum and tours of the famous liqueur production. Tastings and souvenir shopping.",
+      "de": "Museum und Führungen durch die Produktion des berühmten Likörs. Verkostungen und Souvenirshop.",
+      "uk": "Музей і екскурсії виробництвом відомого лікеру. Дегустації та покупка сувенірів."
+    },
+    "mapsQuery": "Návštěvnické centrum The Home of Becherovka"
+  },
+  {
+    "id": "99",
+    "city": "Jáchymov",
+    "type": "experience",
+    "name": {
+      "cs": "Prohlídková štola Astoria v Lázních Jáchymov",
+      "en": "Astoria Show Mine in Jáchymov Spa",
+      "de": "Schauanlage Stollen Astoria in den Bädern Joachimsthal",
+      "uk": "Екскурсійна штольня Astoria в лікувальних лазнях Яхимова"
+    },
+    "description": {
+      "cs": "Prohlídka historické štoly s ukázkami těžby. Fascinující podzemní svět.",
+      "en": "Tour of a historic adit with mining demonstrations. Fascinating underground world.",
+      "de": "Führung durch einen historischen Stollen mit Bergbauvorführungen. Faszinierende Untergrundwelt.",
+      "uk": "Екскурсія історичною штольнею з показами видобутку. Захоплюючий підземний світ."
+    },
+    "mapsQuery": "Prohlídková štola Astoria v Lázních Jáchymov"
+  },
+  {
+    "id": "100",
+    "city": "Mariánské Lázně",
+    "type": "experience",
+    "name": {
+      "cs": "Zrcadlový labyrint v Mariánských Lázních",
+      "en": "Mirror Maze in Mariánské Lázně",
+      "de": "Spiegellabyrinth in Marienbad",
+      "uk": "Дзеркальний лабіринт у Маріанських Лазнях"
+    },
+    "description": {
+      "cs": "Zábavní labyrint se zrcadly. Skvělá zábava pro celou rodinu.",
+      "en": "Fun maze with mirrors. Great entertainment for the whole family.",
+      "de": "Spaßiges Labyrinth mit Spiegeln. Tolle Unterhaltung für die ganze Familie.",
+      "uk": "Розважальний лабіринт із дзеркалами. Чудова розвага для всієї родини."
+    },
+    "mapsQuery": "Zrcadlový labyrint v Mariánských Lázních"
+  },
+  {
+    "id": "101",
+    "city": "Žlutice",
+    "type": "culture",
+    "name": {
+      "cs": "Pekelné sklepy Žlutice",
+      "en": "Hell Cellars of Žlutice",
+      "de": "Höllenkeller von Žlutice",
+      "uk": "Пекельні підвали Жлутице"
+    },
+    "description": {
+      "cs": "Historické sklepy s expozicí připomínající historii města. Zajímavé místo pro návštěvu.",
+      "en": "Historic cellars with an exhibition about the town's history. Interesting place to visit.",
+      "de": "Historische Keller mit Ausstellung zur Stadtgeschichte. Interessanter Besuchsort.",
+      "uk": "Історичні підвали з експозицією, що нагадує про історію міста. Цікаве місце для відвідування."
+    },
+    "mapsQuery": "Pekelné sklepy Žlutice"
+  },
+  {
+    "id": "102",
+    "city": "Aš",
+    "type": "experience",
+    "name": {
+      "cs": "3D bludiště a dětské hřiště v Aši",
+      "en": "3D Maze and Children's Playground in Aš",
+      "de": "3D-Labyrinth und Kinderspielplatz in Asch",
+      "uk": "3D-лабіринт і дитячий майданчик в Аші"
+    },
+    "description": {
+      "cs": "Zábavní park s 3D bludištěm a hřištěm pro děti. Skvělé místo pro rodinný výlet.",
+      "en": "Amusement park with a 3D maze and playground for children. Great for a family trip.",
+      "de": "Freizeitpark mit 3D-Labyrinth und Kinderspielplatz. Ideal für einen Familienausflug.",
+      "uk": "Розважальний парк з 3D-лабіринтом і дитячим майданчиком. Чудове місце для сімейного виходу."
+    },
+    "mapsQuery": "3D bludiště a dětské hřiště v Aši"
+  },
+  {
+    "id": "103",
+    "city": "Cheb",
+    "type": "experience",
+    "name": {
+      "cs": "Kuličková dráha v Chebu",
+      "en": "Ball Track in Cheb",
+      "de": "Kugelbahn in Eger",
+      "uk": "Кульова дорога в Хебі"
+    },
+    "description": {
+      "cs": "Unikátní kuličková dráha v centru města. Zábavné místo pro děti i dospělé.",
+      "en": "Unique ball track in the town centre. Fun for children and adults alike.",
+      "de": "Einzigartige Kugelbahn im Stadtzentrum. Spaß für Kinder und Erwachsene.",
+      "uk": "Унікальна кульова дорога в центрі міста. Розважальне місце для дітей і дорослих."
+    },
+    "mapsQuery": "Kuličková dráha v Chebu"
+  },
+  {
+    "id": "104",
+    "city": "Františkovy Lázně",
+    "type": "culture",
+    "name": {
+      "cs": "Muzeum iluzí ve Františkových Lázních",
+      "en": "Museum of Illusions in Františkovy Lázně",
+      "de": "Museum der Illusionen in Franzensbad",
+      "uk": "Музей ілюзій у Франтішкових Лазнях"
+    },
+    "description": {
+      "cs": "Interaktivní muzeum s optickými iluzemi. Zábavné a poučné pro všechny věkové kategorie.",
+      "en": "Interactive museum with optical illusions. Fun and educational for all ages.",
+      "de": "Interaktives Museum mit optischen Illusionen. Unterhaltsam und lehrreich für alle Altersgruppen.",
+      "uk": "Інтерактивний музей з оптичними ілюзіями. Розважальний і пізнавальний для всіх вікових категорій."
+    },
+    "mapsQuery": "Muzeum iluzí ve Františkových Lázních"
+  },
+  {
+    "id": "105",
+    "city": "Františkovy Lázně",
+    "type": "experience",
+    "name": {
+      "cs": "Úzkorozchodná dráha Kateřina v rezervaci Soos",
+      "en": "Kateřina Narrow-Gauge Railway in Soos Reserve",
+      "de": "Schmalspurbahn Kateřina im Reservat Soos",
+      "uk": "Вузькоколійна залізниця Катерина в резерваті Soos"
+    },
+    "description": {
+      "cs": "Historická úzkorozchodná dráha s projížďkami. Romantická cesta přírodou.",
+      "en": "Historic narrow-gauge railway with rides. A romantic journey through nature.",
+      "de": "Historische Schmalspurbahn mit Fahrten. Romantische Reise durch die Natur.",
+      "uk": "Історична вузькоколійна залізниця з проїздами. Романтична подорож природою."
+    },
+    "mapsQuery": "Úzkorozchodná dráha Kateřina v rezervaci Soos"
+  },
+  {
+    "id": "106",
+    "city": "Nová Role",
+    "type": "culture",
+    "name": {
+      "cs": "Prohlídky porcelánky Thun Nová Role",
+      "en": "Thun Nová Role Porcelain Factory Tours",
+      "de": "Führungen durch die Porzellanmanufaktur Thun Nová Role",
+      "uk": "Екскурсії порцелянового заводу Thun Nová Role"
+    },
+    "description": {
+      "cs": "Prohlídky tradiční výroby porcelánu. Ukázky ruční práce a historie porcelánky.",
+      "en": "Tours of traditional porcelain production. Demonstrations of handcraft and factory history.",
+      "de": "Führungen durch die traditionelle Porzellanherstellung. Vorführungen handwerklicher Arbeit und Manufakturgeschichte.",
+      "uk": "Екскурсії традиційним виробництвом порцеляни. Покази ручної праці та історії порцелянового заводу."
+    },
+    "mapsQuery": "Prohlídky porcelánky Thun Nová Role"
+  },
+  {
+    "id": "107",
+    "city": "Karlovy Vary",
+    "type": "culture",
+    "name": {
+      "cs": "Muzeum Karlovy Vary",
+      "en": "Karlovy Vary Museum",
+      "de": "Museum Karlsbad",
+      "uk": "Музей Карлових Вар"
+    },
+    "description": {
+      "cs": "Muzeum s expozicemi o historii města, lázeňství a regionální kultuře.",
+      "en": "Museum with exhibitions on the city's history, spa culture, and regional heritage.",
+      "de": "Museum mit Ausstellungen zur Stadtgeschichte, Kurkultur und regionaler Kultur.",
+      "uk": "Музей з експозиціями про історію міста, лікувальне лікування та регіональну культуру."
+    },
+    "mapsQuery": "Muzeum Karlovy Vary"
+  },
+  {
+    "id": "108",
+    "city": "Královské Poříčí",
+    "type": "culture",
+    "name": {
+      "cs": "Statek Bernard",
+      "en": "Bernard Farm",
+      "de": "Hof Bernard",
+      "uk": "Ферма Бернард"
+    },
+    "description": {
+      "cs": "Ekofarma s prohlídkami a vzdělávacími programy. Tradiční řemesla a živá zvířata.",
+      "en": "Eco-farm with tours and educational programmes. Traditional crafts and live animals.",
+      "de": "Ökofarm mit Führungen und Bildungsprogrammen. Traditionelle Handwerke und lebende Tiere.",
+      "uk": "Екоферма з екскурсіями та освітніми програмами. Традиційні ремесла та живі тварини."
+    },
+    "mapsQuery": "Statek Bernard"
+  },
+  {
+    "id": "109",
+    "city": "Karlovy Vary",
+    "type": "gourmet",
+    "name": {
+      "cs": "Parisienne – kavárna s cukrárnou v Karlových Varech",
+      "en": "Parisienne – café and patisserie in Karlovy Vary",
+      "de": "Parisienne – Café und Konditorei in Karlsbad",
+      "uk": "Parisienne – кав'ярня з кондитерською в Карлових Варах"
+    },
+    "description": {
+      "cs": "Elegantní kavárna s výbornou kávou a domácími zákusky. Atmosféra starých časů.",
+      "en": "Elegant café with excellent coffee and homemade pastries. Atmosphere of bygone times.",
+      "de": "Elegantes Café mit ausgezeichnetem Kaffee und hausgemachten Süßigkeiten. Atmosphäre vergangener Zeiten.",
+      "uk": "Елегантна кав'ярня з чудовою кавою та домашніми десертами. Атмосфера старих часів."
+    },
+    "mapsQuery": "Parisienne"
+  },
+  {
+    "id": "110",
+    "city": "Abertamy",
+    "type": "gourmet",
+    "name": {
+      "cs": "Chaloupka U Červené jámy v Krušných Horách",
+      "en": "Cottage U Červené Jámy in the Ore Mountains",
+      "de": "Hütte U Červené jámy im Erzgebirge",
+      "uk": "Хатинка U Červené jámy в Крушних горах"
+    },
+    "description": {
+      "cs": "Tradiční horská hospůdka s výbornou kuchyní. Autentická atmosféra Krušných hor.",
+      "en": "Traditional mountain inn with excellent cuisine. Authentic Ore Mountains atmosphere.",
+      "de": "Traditionelle Berghütte mit ausgezeichneter Küche. Authentische Erzgebirgsatmosphäre.",
+      "uk": "Традиційна гірська харчеварня з чудовою кухнею. Автентична атмосфера Крушних гір."
+    },
+    "mapsQuery": "Chaloupka U Červené jámy v Krušných Horách"
+  }
+]

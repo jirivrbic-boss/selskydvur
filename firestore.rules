@@ -1,0 +1,97 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    function isEmployee() {
+      return isAuthenticated()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'employee';
+    }
+
+    function isStaff() {
+      return isAdmin() || isEmployee();
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isBootstrapAdmin() {
+      return isAuthenticated()
+        && request.auth.token.email == 'jiri@esportarena.cz';
+    }
+
+    // Uživatelé — admin spravuje; výchozí admin si může vytvořit profil při prvním přihlášení
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      allow create: if isAdmin()
+        || (isOwner(userId)
+          && !exists(/databases/$(database)/documents/users/$(userId))
+          && request.resource.data.email == request.auth.token.email
+          && request.resource.data.role == 'admin'
+          && isBootstrapAdmin());
+      allow update, delete: if isAdmin();
+    }
+
+    // Rezervace a poptávky — kdokoliv vytvoří, admin čte/upravuje
+    match /reservations/{reservationId} {
+      allow create: if request.resource.data.keys().hasAll(['type', 'name', 'email', 'phone', 'status'])
+        && request.resource.data.status == 'pending'
+        && request.resource.data.type in ['table', 'room', 'wedding', 'event'];
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Dotazy z kontaktního formuláře
+    match /inquiries/{inquiryId} {
+      allow create: if request.resource.data.keys().hasAll(['name', 'email', 'message', 'status'])
+        && request.resource.data.status == 'pending';
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Veřejné akce (svatby, oslavy, místní události)
+    match /events/{eventId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Směny — staff vidí schválené + vlastní; admin vše
+    match /shifts/{shiftId} {
+      allow read: if resource.data.status == 'approved'
+        || (isStaff() && (isAdmin() || resource.data.userId == request.auth.uid));
+      allow create: if isStaff()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.status == 'requested'
+        && request.resource.data.keys().hasAll(['userId', 'employeeName', 'date', 'status']);
+      allow update: if isAdmin()
+        || (isOwner(resource.data.userId)
+          && resource.data.status == 'requested'
+          && request.resource.data.status == 'requested');
+      allow delete: if isAdmin()
+        || (isOwner(resource.data.userId) && resource.data.status == 'requested');
+    }
+
+    // Hodiny zaměstnanců
+    match /hours/{hourId} {
+      allow read: if isStaff() && (isAdmin() || resource.data.userId == request.auth.uid);
+      allow create: if isStaff() && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if isAdmin()
+        || (isOwner(resource.data.userId) && resource.data.status != 'approved');
+    }
+
+    // CMS obsah webu
+    match /content/{documentId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+}
