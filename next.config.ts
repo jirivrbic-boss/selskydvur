@@ -10,6 +10,7 @@ const nextConfig: NextConfig = {
     "/api/menu": [
       "./node_modules/@fontsource/{podkova,commissioner}/files/*-{400,600}-normal.woff",
       "./public/Fotky/Grafika_Assets/logo_cz.png",
+      "./node_modules/pdfkit/js/standard-fonts/**",
     ],
   },
   images: {
