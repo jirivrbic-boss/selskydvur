@@ -1,134 +1,90 @@
 "use client";
 
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-  type ReactNode,
-} from "react";
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import {
   onAuthStateChanged,
+  sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signOut as firebaseSignOut,
   type User,
 } from "firebase/auth";
 import { doc, getDoc, serverTimestamp, setDoc } from "firebase/firestore";
 import { getFirebaseAuth, getFirebaseDb } from "@/lib/firebase";
-import type { AppUser, UserRole } from "@/types/firestore";
+import { permissions, type AppUser, type Permission } from "@/types/firestore";
 
 interface AuthContextValue {
   user: User | null;
   profile: AppUser | null;
-  role: UserRole | null;
   loading: boolean;
-  isAdmin: boolean;
-  isStaff: boolean;
-  signIn: (email: string, password: string) => Promise<void>;
+  profileError: boolean;
+  isOwner: boolean;
+  /** Má přístup alespoň do jedné části administrace. */
+  hasAccess: boolean;
+  can: (permission: Permission) => boolean;
+  signIn: (email: string, password: string) => Promise<unknown>;
+  resetPassword: (email: string) => Promise<void>;
   signOut: () => Promise<void>;
-  refreshProfile: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
-async function fetchProfile(uid: string): Promise<AppUser | null> {
-  const snap = await getDoc(doc(getFirebaseDb(), "users", uid));
-  if (!snap.exists()) return null;
-  const data = snap.data();
-  return {
-    uid,
-    email: (data.email as string) ?? "",
-    displayName: data.displayName as string | undefined,
-    role: data.role as UserRole,
-    createdAt: data.createdAt,
-  };
-}
+const isBootstrapOwner = (user: User | null) =>
+  Boolean(user?.email && user.email === process.env.NEXT_PUBLIC_DEFAULT_ADMIN_EMAIL);
 
-async function ensureProfile(firebaseUser: User): Promise<AppUser | null> {
-  const existing = await fetchProfile(firebaseUser.uid);
-  if (existing) return existing;
+async function loadProfile(user: User): Promise<AppUser | null> {
+  const ref = doc(getFirebaseDb(), "users", user.uid);
+  const snap = await getDoc(ref);
+  if (snap.exists()) return { uid: user.uid, ...(snap.data() as Omit<AppUser, "uid">) };
+  if (!isBootstrapOwner(user)) return null;
 
-  const defaultEmail = process.env.NEXT_PUBLIC_DEFAULT_ADMIN_EMAIL;
-  if (!defaultEmail || firebaseUser.email !== defaultEmail) {
-    return null;
-  }
-
-  const profile = {
-    email: firebaseUser.email,
-    displayName: firebaseUser.displayName || firebaseUser.email.split("@")[0],
-    role: "admin" as const,
-  };
-
-  try {
-    await setDoc(doc(getFirebaseDb(), "users", firebaseUser.uid), {
-      ...profile,
-      createdAt: serverTimestamp(),
-    });
-    return { uid: firebaseUser.uid, ...profile };
-  } catch {
-    return null;
-  }
+  const profile = { email: user.email!, displayName: user.displayName || user.email!.split("@")[0], role: "owner" };
+  await setDoc(ref, { ...profile, createdAt: serverTimestamp() }).catch(console.error);
+  return { uid: user.uid, ...profile };
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [profile, setProfile] = useState<AppUser | null>(null);
   const [loading, setLoading] = useState(true);
+  const [profileError, setProfileError] = useState(false);
 
-  const refreshProfile = useCallback(async () => {
-    if (!getFirebaseAuth().currentUser) {
-      setProfile(null);
-      return;
-    }
-    const current = getFirebaseAuth().currentUser;
-    if (!current) {
-      setProfile(null);
-      return;
-    }
-    const p = await ensureProfile(current);
-    setProfile(p);
-  }, []);
+  useEffect(
+    () =>
+      onAuthStateChanged(getFirebaseAuth(), async (next) => {
+        // Dokud není načtený profil, nesmí se po přihlášení ukázat „nemáte přístup“.
+        setLoading(true);
+        setProfileError(false);
+        setUser(next);
+        try {
+          setProfile(next ? await loadProfile(next) : null);
+        } catch (error) {
+          console.error(error);
+          setProfile(null);
+          setProfileError(true);
+        } finally {
+          setLoading(false);
+        }
+      }),
+    []
+  );
 
-  useEffect(() => {
-    const unsub = onAuthStateChanged(getFirebaseAuth(), async (firebaseUser) => {
-      setUser(firebaseUser);
-      if (firebaseUser) {
-        const p = await ensureProfile(firebaseUser);
-        setProfile(p);
-      } else {
-        setProfile(null);
-      }
-      setLoading(false);
-    });
-    return unsub;
-  }, []);
-
-  const signIn = useCallback(async (email: string, password: string) => {
-    await signInWithEmailAndPassword(getFirebaseAuth(), email, password);
-  }, []);
-
-  const signOut = useCallback(async () => {
-    await firebaseSignOut(getFirebaseAuth());
-  }, []);
-
-  const role = profile?.role ?? null;
-
-  const value = useMemo(
-    () => ({
+  const value = useMemo(() => {
+    const isOwner = Boolean(profile && (profile.role === "owner" || isBootstrapOwner(user)));
+    const granted = profile?.role === "admin" ? (profile.permissions ?? []) : [];
+    const can = (permission: Permission) => isOwner || granted.includes(permission);
+    return {
       user,
       profile,
-      role,
       loading,
-      isAdmin: role === "admin",
-      isStaff: role === "admin" || role === "employee",
-      signIn,
-      signOut,
-      refreshProfile,
-    }),
-    [user, profile, role, loading, signIn, signOut, refreshProfile]
-  );
+      profileError,
+      isOwner,
+      can,
+      hasAccess: permissions.some(can),
+      signIn: (email: string, password: string) => signInWithEmailAndPassword(getFirebaseAuth(), email, password),
+      resetPassword: (email: string) => sendPasswordResetEmail(getFirebaseAuth(), email),
+      signOut: () => firebaseSignOut(getFirebaseAuth()),
+    };
+  }, [user, profile, loading, profileError]);
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

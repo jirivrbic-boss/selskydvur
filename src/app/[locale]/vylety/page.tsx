@@ -17,7 +17,11 @@ export default async function TripsPage({ params }: Props) {
 
   return (
     <>
-      <PageHero title={t("title")} subtitle={t("subtitle")} />
+      <PageHero
+        title={t("title")}
+        subtitle={t("subtitle")}
+        image="/Fotky/Exterier_Dvur/nove-19-scaled.jpg"
+      />
       <PageSection>
         <TripsFilter />
       </PageSection>

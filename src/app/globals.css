@@ -1,19 +1,23 @@
 @import "tailwindcss";
 
+/* Barvy vycházejí ze skutečného statku: okrová omítka, bílé šambrány,
+   pálené tašky, tmavé trámy a louka za dvorem. */
 @theme {
-  --color-paper: #f5f0e6;
-  --color-paper-dark: #e8dfd0;
-  --color-wood-light: #c4a574;
-  --color-wood: #8b6914;
-  --color-wood-dark: #5c4033;
-  --color-wood-deep: #3e2723;
-  --color-brick: #8b3a2b;
-  --color-forest: #2d5016;
-  --color-cream: #faf6ef;
-  --color-ink: #2c1810;
+  --color-ochre: #f3b541;
+  --color-ochre-light: #fde7b4;
+  --color-paper: #f1f2ee;
+  --color-paper-dark: #e2e4dc;
+  --color-wood-light: #b9b3a6;
+  --color-wood: #7a5a3c;
+  --color-wood-dark: #4f3a2e;
+  --color-wood-deep: #2e1c14;
+  --color-brick: #a6321c;
+  --color-forest: #24492f;
+  --color-cream: #ffffff;
+  --color-ink: #2e1c14;
 
-  --font-serif: "Georgia", "Times New Roman", serif;
-  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: var(--font-podkova), Georgia, serif;
+  --font-sans: var(--font-commissioner), system-ui, sans-serif;
 }
 
 @layer base {
@@ -22,12 +26,9 @@
   }
 
   body {
-    @apply bg-paper text-ink antialiased;
+    @apply bg-cream text-ink antialiased;
     font-family: var(--font-sans);
-    background-image:
-      radial-gradient(ellipse at 20% 0%, rgba(196, 165, 116, 0.15) 0%, transparent 50%),
-      radial-gradient(ellipse at 80% 100%, rgba(139, 58, 43, 0.08) 0%, transparent 50%),
-      url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    line-height: 1.6;
   }
 
   h1,
@@ -35,74 +36,225 @@
   h3,
   h4 {
     font-family: var(--font-serif);
-    @apply text-wood-deep;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-brick);
+    outline-offset: 3px;
   }
 }
 
 @layer components {
   .paper-card {
-    @apply rounded-2xl border border-wood-light/30 bg-cream/80 p-6 shadow-md backdrop-blur-sm;
-    box-shadow:
-      0 4px 20px rgba(62, 39, 35, 0.08),
-      inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    @apply rounded-md border border-wood-light/50 bg-cream p-6;
   }
 
-  .wood-divider {
-    @apply my-8 h-1 rounded-full;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      var(--color-wood-light) 20%,
-      var(--color-wood-dark) 50%,
-      var(--color-wood-light) 80%,
-      transparent
-    );
+  .btn-primary,
+  .btn-secondary {
+    @apply inline-flex cursor-pointer items-center justify-center rounded-md border-2 px-6 py-3 text-center font-semibold leading-tight transition-colors;
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center rounded-lg bg-wood-dark px-6 py-3 font-medium text-cream transition hover:bg-wood-deep focus:outline-none focus:ring-2 focus:ring-wood-light focus:ring-offset-2;
+    @apply border-brick bg-brick text-cream hover:border-wood-deep hover:bg-wood-deep;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center rounded-lg border-2 border-wood-dark bg-transparent px-6 py-3 font-medium text-wood-dark transition hover:bg-wood-dark hover:text-cream focus:outline-none focus:ring-2 focus:ring-wood-light focus:ring-offset-2;
+    @apply border-wood-deep bg-transparent text-wood-deep hover:bg-wood-deep hover:text-cream;
+  }
+
+  .btn-small {
+    @apply px-4 py-2 text-[0.95rem];
+  }
+
+  .btn-delete {
+    @apply cursor-pointer py-2 font-semibold text-brick underline decoration-brick/40 underline-offset-4 hover:decoration-brick disabled:opacity-50;
+  }
+
+  .btn-light {
+    @apply border-cream text-cream hover:bg-cream hover:text-wood-deep;
   }
 
   .field-input {
-    @apply w-full rounded-lg border border-wood-light/40 bg-paper px-4 py-2 focus:border-wood-dark focus:outline-none focus:ring-1 focus:ring-wood-dark;
+    @apply w-full rounded-md border border-wood/50 bg-cream px-4 py-2.5 text-ink focus:border-wood-deep focus:outline-none focus:ring-2 focus:ring-ochre;
   }
 
-  .nav-link {
-    @apply text-wood-deep transition hover:text-brick;
+  .field-label {
+    @apply mb-1.5 block text-sm font-semibold text-wood-deep;
+  }
+
+  .chip {
+    @apply cursor-pointer rounded-md border border-wood-light bg-cream px-4 py-2 font-semibold text-wood-dark transition-colors hover:border-wood-deep;
+  }
+
+  .chip[aria-pressed="true"] {
+    @apply border-wood-deep bg-wood-deep text-cream;
+  }
+
+  /* Velká volba v rezervaci: celá plocha je tlačítko */
+  .choice {
+    @apply block w-full cursor-pointer rounded-md border-2 border-wood-light bg-cream p-5 text-left transition-[border-color,background-color,transform] hover:border-wood-deep active:scale-[0.98];
+  }
+
+  .choice[aria-pressed="true"] {
+    @apply border-brick bg-ochre-light;
+  }
+
+  /* Nový obsah po kliknutí: další krok, jiný měsíc, vybraný den */
+  .rise-in {
+    animation: rise-in 260ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+
+  .no-spin {
+    appearance: textfield;
+  }
+
+  .no-spin::-webkit-inner-spin-button,
+  .no-spin::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+  }
+
+  details.answer > summary {
+    @apply flex cursor-pointer list-none items-start justify-between gap-4 py-4 font-serif text-xl font-semibold hover:text-brick;
+  }
+
+  details.answer > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  details.answer > summary::after {
+    content: "+";
+    @apply text-3xl leading-none text-brick transition-transform;
+  }
+
+  details.answer[open] > summary::after {
+    transform: rotate(45deg);
+  }
+
+  .text-link {
+    @apply font-semibold text-brick underline decoration-brick/40 decoration-2 underline-offset-4 hover:decoration-brick;
   }
 
   .section-title {
-    @apply mb-2 text-3xl font-bold tracking-tight md:text-4xl;
+    @apply text-4xl font-semibold md:text-5xl;
+    letter-spacing: -0.015em;
   }
 
-  .section-subtitle {
-    @apply mb-8 text-lg text-wood-dark/80;
+  .section-lead {
+    @apply mt-5 max-w-[60ch] text-lg text-wood-dark;
+  }
+
+  /* Oblouk dvorní arkády s bílou šambránou */
+  .arch {
+    @apply relative overflow-hidden border-cream bg-wood-deep;
+    border-width: 10px 10px 0;
+    border-radius: 50% 50% 0 0 / 7.5rem 7.5rem 0 0;
+    perspective: 900px;
+  }
+
+  .arcade-bay {
+    flex: 1 1 0%;
+    min-width: 0;
+    transition: flex-grow 450ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .arcade-bay:hover,
+  .arcade-bay:focus-visible {
+    flex-grow: 1.3;
+  }
+
+  /* Sokl pod oblouky sahá přes celou šířku okna */
+  .arcade-plinth::before {
+    content: "";
+    @apply absolute inset-y-0 -z-10 bg-wood-deep;
+    left: -100vw;
+    right: -100vw;
+  }
+
+  /* Vrata, která se při načtení jednou otevřou */
+  .gate {
+    @apply pointer-events-none absolute inset-y-0 w-1/2;
+    background: repeating-linear-gradient(
+      90deg,
+      #5a3c2a 0 22px,
+      #3d2619 22px 24px
+    );
+    animation: gate-open 1100ms cubic-bezier(0.6, 0, 0.2, 1) both;
+    animation-delay: calc(250ms + var(--bay, 0) * 130ms);
+  }
+
+  .gate-left {
+    left: 0;
+    transform-origin: left center;
+    --gate-angle: -104deg;
+  }
+
+  .gate-right {
+    right: 0;
+    transform-origin: right center;
+    --gate-angle: 104deg;
+  }
+
+  @keyframes gate-open {
+    from {
+      transform: rotateY(0);
+    }
+    90% {
+      opacity: 1;
+    }
+    to {
+      transform: rotateY(var(--gate-angle));
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gate {
+      display: none;
+    }
+
+    .rise-in {
+      animation: none;
+    }
+
+    .arcade-bay {
+      transition: none;
+    }
+  }
+
+  /* Jídelní lístek jako kniha v kožených deskách */
+  .menu-cover {
+    @apply overflow-hidden rounded-r-md bg-[#2b1a12];
   }
 
   .menu-page {
-    @apply box-border flex h-full w-full flex-col overflow-hidden bg-cream px-6 py-5 text-wood-deep;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    background-color: #fbf8ee;
+    @apply text-wood-deep;
   }
 
-  .menu-cover-image {
-    @apply bg-black p-0;
-    background-image: none;
+  .menu-page::after {
+    content: "";
+    @apply pointer-events-none absolute inset-0;
+    background: linear-gradient(90deg, rgb(46 28 20 / 0.2), rgb(46 28 20 / 0.05) 5%, transparent 14%);
   }
 
-  .menu-book-shell {
-    @apply relative overflow-hidden rounded-lg;
+  .menu-page.--left::after {
+    transform: scaleX(-1);
   }
 
-  .menu-book {
-    @apply h-full w-full;
-  }
-
-  .menu-book.stf__parent {
-    @apply mx-auto;
+  .menu-boards {
+    @apply absolute -inset-2 rounded-md transition-opacity duration-200 md:-inset-3;
+    background: #2b1a12 url("/Fotky/Jidelni_listek/zadni.webp") center / 190%;
+    box-shadow: 0 24px 40px -18px rgb(46 28 20 / 0.6);
   }
 }
 
@@ -144,4 +296,10 @@
   position: absolute;
   left: 0;
   top: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

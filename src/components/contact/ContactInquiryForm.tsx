@@ -1,48 +1,56 @@
 "use client";
 
-import { FormEvent, useState } from "react";
-import { useTranslations } from "next-intl";
-import { addDoc, collection, serverTimestamp } from "firebase/firestore";
-import { getFirebaseDb } from "@/lib/firebase";
+import type { FormEvent } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { HoneyPot } from "@/components/ui/HoneyPot";
+import { useSend } from "@/lib/use-send";
 
 export function ContactInquiryForm() {
   const t = useTranslations("contact");
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const tCommon = useTranslations("common");
+  const locale = useLocale();
+  const { send, status, error } = useSend("/api/contact");
 
-  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setStatus("loading");
-    const fd = new FormData(e.currentTarget);
-    try {
-      await addDoc(collection(getFirebaseDb(), "inquiries"), {
-        name: fd.get("name"),
-        email: fd.get("email"),
-        phone: fd.get("phone") || "",
-        message: fd.get("message"),
-        status: "pending",
-        createdAt: serverTimestamp(),
-      });
-      e.currentTarget.reset();
-      setStatus("success");
-    } catch {
-      setStatus("error");
-    }
+    void send({ ...Object.fromEntries(new FormData(e.currentTarget)), locale });
+  }
+
+  if (status === "done") {
+    return (
+      <p role="status" className="rise-in self-start rounded-md bg-forest p-8 font-serif text-2xl font-semibold text-cream">
+        {t("formSuccess")}
+      </p>
+    );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="paper-card space-y-4">
-      <h3 className="text-center font-serif text-xl text-wood-deep">{t("formTitle")}</h3>
-      <input name="name" required placeholder={t("formName")} className="field-input" />
-      <input name="email" type="email" required placeholder={t("formEmail")} className="field-input" />
-      <input name="phone" type="tel" placeholder={t("formPhone")} className="field-input" />
-      <textarea name="message" required rows={5} placeholder={t("formMessage")} className="field-input" />
-      <div className="flex flex-col items-center gap-3 pt-1">
-        <button type="submit" disabled={status === "loading"} className="btn-primary w-full sm:w-auto disabled:opacity-60">
-          {status === "loading" ? "…" : t("formSubmit")}
-        </button>
-        {status === "success" && <p className="text-center text-sm text-forest">{t("formSuccess")}</p>}
-        {status === "error" && <p className="text-center text-sm text-brick">{t("formError")}</p>}
+    <form id="formular" onSubmit={submit} className="relative scroll-mt-28 space-y-5 self-start">
+      <h2 className="text-3xl font-semibold">{t("formTitle")}</h2>
+      <p className="text-wood-dark">{tCommon("responseTime")}</p>
+      <div>
+        <label htmlFor="inquiry-name" className="field-label">{t("formName")}</label>
+        <input id="inquiry-name" name="name" required minLength={2} maxLength={100} autoComplete="name" className="field-input" />
       </div>
+      <div className="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label htmlFor="inquiry-email" className="field-label">{t("formEmail")}</label>
+          <input id="inquiry-email" name="email" type="email" required maxLength={150} autoComplete="email" className="field-input" />
+        </div>
+        <div>
+          <label htmlFor="inquiry-phone" className="field-label">{t("formPhone")}</label>
+          <input id="inquiry-phone" name="phone" type="tel" pattern="[+0-9 \/\(\)\-]{6,30}" autoComplete="tel" className="field-input" />
+        </div>
+      </div>
+      <div>
+        <label htmlFor="inquiry-message" className="field-label">{t("formMessage")}</label>
+        <textarea id="inquiry-message" name="message" required minLength={3} maxLength={5000} rows={5} className="field-input" />
+      </div>
+      <HoneyPot />
+      {error && <p role="alert" className="font-semibold text-brick">{error}</p>}
+      <button type="submit" disabled={status === "sending"} className="btn-primary w-full disabled:opacity-60 sm:w-auto">
+        {status === "sending" ? tCommon("sending") : t("formSubmit")}
+      </button>
     </form>
   );
 }

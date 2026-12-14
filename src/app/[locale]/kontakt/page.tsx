@@ -1,6 +1,8 @@
 import { PageHero, PageSection } from "@/components/ui/PageHero";
-import { ContactInquiryFormLoader } from "@/components/contact/ContactInquiryFormLoader";
+import { ContactInquiryForm } from "@/components/contact/ContactInquiryForm";
 import { ContactMap } from "@/components/contact/ContactMap";
+import { contact } from "@/lib/contact";
+import { OpeningHours } from "@/components/ui/OpeningHours";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -19,54 +21,52 @@ export default async function ContactPage({ params }: Props) {
 
   return (
     <>
-      <PageHero title={t("title")} subtitle={t("subtitle")} />
+      <PageHero
+        title={t("title")}
+        subtitle={t("subtitle")}
+        image="/Fotky/Exterier_Dvur/DSC_7567.jpg"
+      />
       <PageSection>
-        <div className="grid gap-8 md:grid-cols-2">
-          <div className="paper-card space-y-4">
-            <div>
-              <h3 className="font-serif text-lg text-wood-deep">{t("address")}</h3>
-              <p className="text-wood-dark/90">Nový Drahov 5</p>
-              <p className="text-wood-dark/90">351 34 Skalná</p>
-              <p className="text-wood-dark/90">Czech Republic</p>
-            </div>
-            <div>
-              <h3 className="font-serif text-lg text-wood-deep">{t("phone")}</h3>
-              <a href="tel:+420354542449" className="text-brick hover:underline">
-                +420 354 542 449
-              </a>
-            </div>
-            <div>
-              <h3 className="font-serif text-lg text-wood-deep">{t("email")}</h3>
-              <a href="mailto:info@bauernhof.cz" className="text-brick hover:underline">
-                info@bauernhof.cz
-              </a>
-            </div>
-            {facebookUrl && (
-              <div>
-                <h3 className="font-serif text-lg text-wood-deep">{t("facebook")}</h3>
-                <a
-                  href={facebookUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-brick underline hover:text-wood-dark"
-                >
-                  facebook.com/selskydvurnovydrahov
+        <div className="grid gap-14 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <address className="font-serif text-2xl font-semibold not-italic leading-snug md:text-3xl">
+              <p>
+                {contact.street}
+                <br />
+                {contact.city}
+              </p>
+              <p className="mt-5">
+                <a href={contact.phoneHref} className="hover:text-brick">
+                  {contact.phone}
                 </a>
-              </div>
-            )}
-          </div>
-
-          <div className="paper-card">
-            <h3 className="mb-4 font-serif text-xl text-wood-deep">{t("directionsTitle")}</h3>
-            <p className="text-sm leading-relaxed text-wood-dark/90">{t("directionsText")}</p>
-            <div className="mt-5">
-              <ContactMap title={t("mapTitle")} openLabel={t("openMaps")} />
+              </p>
+              <p>
+                <a href={contact.emailHref} className="hover:text-brick">
+                  {contact.email}
+                </a>
+              </p>
+            </address>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <a href={contact.phoneHref} className="btn-primary">
+                {t("call")}
+              </a>
+              <a href={contact.emailHref} className="btn-secondary">
+                {t("writeUs")}
+              </a>
+              {facebookUrl && (
+                <a href={facebookUrl} target="_blank" rel="noopener noreferrer" className="text-link ml-2">
+                  {t("facebook")}
+                </a>
+              )}
             </div>
+            <OpeningHours locale={locale} className="mt-12" />
+            <h2 className="mt-12 text-3xl font-semibold">{t("directionsTitle")}</h2>
+            <p className="mt-3 max-w-[60ch] text-wood-dark">{t("directionsText")}</p>
           </div>
+          <ContactInquiryForm />
         </div>
-
-        <div className="mx-auto mt-12 max-w-lg">
-          <ContactInquiryFormLoader />
+        <div className="mt-16">
+          <ContactMap title={t("mapTitle")} openLabel={t("openMaps")} />
         </div>
       </PageSection>
     </>

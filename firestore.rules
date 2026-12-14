@@ -2,96 +2,95 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    function isAuthenticated() {
+    function signedIn() {
       return request.auth != null;
     }
 
-    function isAdmin() {
-      return isAuthenticated()
-        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
-        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    function profile() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
     }
 
-    function isEmployee() {
-      return isAuthenticated()
-        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
-        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'employee';
+    function hasProfile() {
+      return exists(/databases/$(database)/documents/users/$(request.auth.uid));
     }
 
-    function isStaff() {
-      return isAdmin() || isEmployee();
+    // Hlavní administrátor: výchozí účet, nebo kdokoliv, komu tuto roli předal.
+    function isBootstrapOwner() {
+      return signedIn() && request.auth.token.email == 'jiri@esportarena.cz';
     }
 
-    function isOwner(userId) {
-      return isAuthenticated() && request.auth.uid == userId;
+    function isOwner() {
+      return isBootstrapOwner() || (signedIn() && hasProfile() && profile().role == 'owner');
     }
 
-    function isBootstrapAdmin() {
-      return isAuthenticated()
-        && request.auth.token.email == 'jiri@esportarena.cz';
+    // Správce má jen ta oprávnění, která mu hlavní administrátor zaškrtl.
+    function can(permission) {
+      return isOwner()
+        || (signedIn() && hasProfile() && profile().role == 'admin'
+          && permission in profile().get('permissions', []));
     }
 
-    // Uživatelé — admin spravuje; výchozí admin si může vytvořit profil při prvním přihlášení
+    // Účty zakládá, mění a maže server po ověření hlavního administrátora.
     match /users/{userId} {
-      allow read: if isOwner(userId) || isAdmin();
-      allow create: if isAdmin()
-        || (isOwner(userId)
-          && !exists(/databases/$(database)/documents/users/$(userId))
-          && request.resource.data.email == request.auth.token.email
-          && request.resource.data.role == 'admin'
-          && isBootstrapAdmin());
-      allow update, delete: if isAdmin();
+      allow read: if signedIn() && (request.auth.uid == userId || isOwner());
+      allow create: if isBootstrapOwner()
+        && request.auth.uid == userId
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.role == 'owner';
     }
 
-    // Rezervace a poptávky — kdokoliv vytvoří, admin čte/upravuje
-    match /reservations/{reservationId} {
-      allow create: if request.resource.data.keys().hasAll(['type', 'name', 'email', 'phone', 'status'])
-        && request.resource.data.status == 'pending'
-        && request.resource.data.type in ['table', 'room', 'wedding', 'event'];
-      allow read, update, delete: if isAdmin();
+    // Rezervace zapisuje jen server, protože s nimi mění i kalendář a posílá e-maily.
+    match /reservations/{id} {
+      allow read: if can('reservations');
     }
 
-    // Dotazy z kontaktního formuláře
-    match /inquiries/{inquiryId} {
-      allow create: if request.resource.data.keys().hasAll(['name', 'email', 'message', 'status'])
-        && request.resource.data.status == 'pending';
-      allow read, update, delete: if isAdmin();
+    // Zprávy z formuláře a z e-mailu
+    match /inquiries/{id} {
+      allow read, update, delete: if can('messages');
     }
 
-    // Veřejné akce (svatby, oslavy, místní události)
-    match /events/{eventId} {
+    // Dotazy čekající na odpověď (mohou obsahovat e-mail tazatele)
+    match /questions/{id} {
+      allow read, delete: if can('faq');
+    }
+
+    // Zveřejněné dotazy a odpovědi
+    match /faq/{id} {
       allow read: if true;
-      allow create, update, delete: if isAdmin();
+      allow write: if can('faq');
     }
 
-    // Směny — staff vidí schválené + vlastní; admin vše
-    match /shifts/{shiftId} {
-      allow read: if resource.data.status == 'approved'
-        || (isStaff() && (isAdmin() || resource.data.userId == request.auth.uid));
-      allow create: if isStaff()
-        && request.resource.data.userId == request.auth.uid
-        && request.resource.data.status == 'requested'
-        && request.resource.data.keys().hasAll(['userId', 'employeeName', 'date', 'status']);
-      allow update: if isAdmin()
-        || (isOwner(resource.data.userId)
-          && resource.data.status == 'requested'
-          && request.resource.data.status == 'requested');
-      allow delete: if isAdmin()
-        || (isOwner(resource.data.userId) && resource.data.status == 'requested');
+    match /news/{id} {
+      allow read: if resource.data.published == true || can('news');
+      allow write: if can('news');
     }
 
-    // Hodiny zaměstnanců
-    match /hours/{hourId} {
-      allow read: if isStaff() && (isAdmin() || resource.data.userId == request.auth.uid);
-      allow create: if isStaff() && request.resource.data.userId == request.auth.uid;
-      allow update, delete: if isAdmin()
-        || (isOwner(resource.data.userId) && resource.data.status != 'approved');
-    }
-
-    // CMS obsah webu
-    match /content/{documentId} {
+    // Veřejný kalendář
+    match /events/{id} {
       allow read: if true;
-      allow write: if isAdmin();
+      allow write: if can('calendar');
     }
+
+    // Obsazenost pokojů bez osobních údajů
+    match /stays/{id} {
+      allow read: if true;
+    }
+
+    match /settings/hours {
+      allow read: if true;
+      allow write: if can('hours');
+    }
+
+    match /settings/{document} {
+      allow read: if true;
+      allow write: if document in ['menu', 'pension'] && can('prices');
+    }
+
+    match /texts/{locale} {
+      allow read: if true;
+      allow write: if can('texts');
+    }
+
+    // Vše ostatní (limity, stav pošty, zrušené směny) je zavřené.
   }
 }

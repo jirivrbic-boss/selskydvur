@@ -5,14 +5,14 @@ export interface MenuItem {
   weight?: string;
   allergens?: number[];
   price: number;
+  /** Dočasně mimo nabídku. */
+  hidden?: boolean;
 }
 
 export interface MenuSection {
   title: Record<string, string>;
   subtitle?: string;
   items: MenuItem[];
-  /** Druhá (a další) stránka stejné sekce */
-  continued?: boolean;
 }
 
 const csDe = (cs: string, de: string) => ({
@@ -83,7 +83,7 @@ export const menuSections: MenuSection[] = [
     ],
   },
   {
-    title: { cs: "Přílohy", en: "Side dishes", de: "Beilagen", uk: "Гarnіри" },
+    title: { cs: "Přílohy", en: "Side dishes", de: "Beilagen", uk: "Гарніри" },
     subtitle: "Přílohy – Beilagen",
     items: [
       { ...csDe("Vařené brambory", "Gekochte Kartoffeln"), price: 45 },
@@ -127,30 +127,16 @@ export const menuSections: MenuSection[] = [
   },
 ];
 
-/** Po kolika položkách rozseknout dlouhé sekce (index první stránky). */
-const SECTION_SPLITS: Record<string, number> = {
-  "Hlavní jídla": 4,
-  Speciality: 5,
-  Přílohy: 7,
-};
+/** Ochutnávka jídelního lístku na úvodní stránku (vždy první část názvu bez příloh). */
+export function getFeaturedDishes(sections: MenuSection[]): MenuItem[] {
+  const picks = ["Kachna pečená", "Svíčková na smetaně", "Zvěřinový guláš", "Filet z candáta", "Domácí jablečný závin"];
+  const items = sections.flatMap((section) => section.items);
+  const beforeComma = (value: string) => value.split(",")[0];
 
-/** Sekce rozložené na stránky knihy (1 kategorie může mít 2 stránky). */
-export function getMenuPages(): MenuSection[] {
-  const pages: MenuSection[] = [];
-
-  for (const section of menuSections) {
-    const splitAt = SECTION_SPLITS[section.title.cs];
-    if (splitAt != null && section.items.length > splitAt) {
-      pages.push({ ...section, items: section.items.slice(0, splitAt) });
-      pages.push({
-        ...section,
-        items: section.items.slice(splitAt),
-        continued: true,
-      });
-    } else {
-      pages.push(section);
-    }
-  }
-
-  return pages;
+  return picks.flatMap((pick) => {
+    const item = items.find((i) => i.name.cs.startsWith(pick));
+    if (!item) return [];
+    const name = Object.fromEntries(Object.entries(item.name).map(([l, n]) => [l, beforeComma(n)]));
+    return [{ ...item, name, de: item.de && beforeComma(item.de) }];
+  });
 }

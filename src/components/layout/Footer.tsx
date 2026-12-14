@@ -1,68 +1,103 @@
+import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import Image from "next/image";
+import { navItems } from "@/lib/navigation";
+import { contact } from "@/lib/contact";
+import { decorativeAssets } from "@/lib/assets";
 
-export function Footer() {
+export function Footer({ openingHours }: { openingHours?: ReactNode }) {
   const t = useTranslations("footer");
+  const tNav = useTranslations("nav");
+  const tCommon = useTranslations("common");
   const tContact = useTranslations("contact");
   const year = new Date().getFullYear();
   const facebookUrl = process.env.NEXT_PUBLIC_FACEBOOK_URL;
 
   return (
-    <footer className="mt-auto border-t-4 border-wood-dark bg-wood-deep text-cream">
-      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 md:grid-cols-3">
+    <footer className="mt-auto bg-wood-deep text-cream">
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.2fr_auto]">
         <div>
           <Image
-            src="/Fotky/Grafika_Assets/logo_cz.png"
+            src={decorativeAssets.logo}
             alt="Selský dvůr"
-            width={140}
-            height={42}
-            className="mb-4 h-10 w-auto brightness-110"
+            width={575}
+            height={88}
+            className="h-9 w-auto brightness-0 invert"
           />
-          <p className="text-sm text-cream/80">
-            Restaurace a penzion v Novém Drahově u Skalné
+          <p className="mt-5 max-w-xs text-cream/80">{t("about")}</p>
+          {openingHours && (
+            <div className="mt-5">
+              <p className="font-semibold">{tCommon("openingHours")}</p>
+              {openingHours}
+            </div>
+          )}
+        </div>
+
+        <ul className="grid grid-cols-2 content-start gap-x-6 gap-y-2 lg:grid-cols-1 xl:grid-cols-2">
+          {navItems.map((item) => (
+            <li key={item.href}>
+              <Link href={item.href} className="text-cream/85 hover:text-ochre">
+                {tNav(item.key)}
+              </Link>
+            </li>
+          ))}
+        </ul>
+
+        <address className="space-y-2 not-italic text-cream/85">
+          <p>
+            {contact.street}
+            <br />
+            {contact.city}
           </p>
-        </div>
+          <p>
+            <a href={contact.phoneHref} className="hover:text-ochre">
+              {contact.phone}
+            </a>
+          </p>
+          <p>
+            <a href={contact.emailHref} className="hover:text-ochre">
+              {contact.email}
+            </a>
+          </p>
+          {facebookUrl && (
+            <p>
+              <a href={facebookUrl} target="_blank" rel="noopener noreferrer" className="hover:text-ochre">
+                {tContact("facebook")}
+              </a>
+            </p>
+          )}
+        </address>
 
-        <div>
-          <h3 className="mb-3 font-serif text-lg text-wood-light">{tContact("title")}</h3>
-          <ul className="space-y-2 text-sm text-cream/90">
-            <li>{tContact("address")}</li>
-            {facebookUrl && (
-              <li>
-                <a
-                  href={facebookUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline decoration-wood-light/50 hover:text-wood-light"
-                >
-                  {tContact("facebook")}
-                </a>
-              </li>
-            )}
-          </ul>
-        </div>
-
-        <div className="flex flex-col items-start gap-2">
-          <Image
-            src="/Fotky/Grafika_Assets/turisticka_znamka.png"
-            alt="Turistická známka"
-            width={80}
-            height={80}
-            className="rounded-full"
-          />
-        </div>
+        <Image
+          src={decorativeAssets.stamp}
+          alt={t("stamp")}
+          width={264}
+          height={300}
+          className="h-28 w-auto"
+        />
       </div>
 
-      <div className="border-t border-wood-dark/50 px-4 py-4 text-center text-xs text-cream/60">
+      <div className="mx-auto max-w-7xl px-5 pb-10">
+        <p className="mb-2 text-sm text-cream/65">{t("partner")}</p>
+        <a
+          href="https://www.englishstay.cz/"
+          target="_blank"
+          rel="noopener sponsored"
+          className="group flex flex-wrap items-baseline gap-x-5 gap-y-1 rounded-md bg-cream px-6 py-5 text-wood-deep transition-colors hover:bg-ochre"
+        >
+          <span className="font-serif text-2xl font-semibold">English Stay</span>
+          <span className="flex-1 text-lg">{t("partnerText")}</span>
+          <span className="font-semibold underline decoration-2 underline-offset-4">englishstay.cz</span>
+        </a>
+      </div>
+
+      <div className="mx-auto flex max-w-7xl justify-between gap-4 px-5 pb-8 text-sm text-cream/65">
         <p>
           © {year} Selský dvůr Nový Drahov. {t("rights")}.
         </p>
-        <Link
-          href="/admin"
-          className="mt-1 inline-block opacity-30 transition hover:opacity-60"
-        >
-          ·
+        <Link href="/admin" locale="cs" className="hover:text-cream">
+          {t("admin")}
         </Link>
       </div>
     </footer>

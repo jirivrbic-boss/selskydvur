@@ -1,13 +1,16 @@
 "use client";
 
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { AdminGuard } from "@/components/admin/AdminGuard";
+import { ToastProvider } from "@/components/admin/Toast";
 
 export function AdminProviders({ children }: { children: ReactNode }) {
   return (
     <AuthProvider>
-      <AdminGuard>{children}</AdminGuard>
+      <ToastProvider>
+        <AdminGuard>{children}</AdminGuard>
+      </ToastProvider>
     </AuthProvider>
   );
 }

@@ -18,7 +18,11 @@ export default async function ReviewsPage({ params }: Props) {
 
   return (
     <>
-      <PageHero title={t("title")} subtitle={t("subtitle")} />
+      <PageHero
+        title={t("title")}
+        subtitle={t("subtitle")}
+        image="/Fotky/Exterier_Dvur/nove-3-scaled.jpg"
+      />
       <PageSection>
         <ReviewsSummary />
         <ReviewsList />

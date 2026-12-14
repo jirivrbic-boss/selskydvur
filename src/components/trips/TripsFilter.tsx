@@ -1,13 +1,13 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { trips, tripCities, tripTypes, getMapsUrl } from "@/lib/trips-data";
-import type { Locale } from "@/i18n/config";
 
 export function TripsFilter() {
   const t = useTranslations("trips");
-  const locale = useLocale() as Locale;
+  const tItems = useTranslations("tripItems");
+  const locale = useLocale();
   const [city, setCity] = useState<string>("all");
   const [type, setType] = useState<string>("all");
 
@@ -47,39 +47,25 @@ export function TripsFilter() {
             ...tripTypes.map((tp) => ({ value: tp, label: t(`types.${tp}`) })),
           ]}
         />
-        <button type="button" onClick={resetFilters} className="btn-secondary px-4 py-2 text-sm">
+        <button type="button" onClick={resetFilters} className="btn-secondary px-4 py-2">
           {t("reset")}
         </button>
       </div>
 
-      <p className="mb-6 text-sm text-wood-dark/70">
+      <p className="mb-8 text-wood-dark" role="status">
         {t("results", { count: filtered.length })}
       </p>
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
         {filtered.map((trip) => (
-          <article key={trip.id} className="paper-card flex flex-col">
-            <div className="mb-2 flex items-center justify-between gap-2">
-              <span className="rounded-full bg-wood-light/30 px-3 py-1 text-xs font-medium text-wood-dark">
-                {trip.city}
-              </span>
-              <span className="text-xs uppercase tracking-wide text-brick">
-                {t(`types.${trip.type}`)}
-              </span>
-            </div>
-            <h3 className="mb-2 font-serif text-lg text-wood-deep">
-              {trip.name[locale] ?? trip.name.cs}
-            </h3>
-            <p className="mb-4 flex-1 text-sm text-wood-dark/80">
-              {trip.description[locale] ?? trip.description.cs}
+          <article key={trip.id} className="flex flex-col border-t-4 border-ochre pt-4">
+            <h3 className="text-xl font-semibold leading-snug">{tItems.raw(`${trip.id}.name`)}</h3>
+            <p className="mt-1.5 text-sm font-semibold text-forest">
+              {trip.city}, {t(`types.${trip.type}`).toLocaleLowerCase(locale)}
             </p>
-            <a
-              href={getMapsUrl(trip.mapsQuery)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm font-medium text-brick underline decoration-brick/30 hover:text-wood-dark"
-            >
-              {t("openMaps")} →
+            <p className="mb-4 mt-3 flex-1 text-wood-dark">{tItems.raw(`${trip.id}.description`)}</p>
+            <a href={getMapsUrl(trip.mapsQuery)} target="_blank" rel="noopener noreferrer" className="text-link self-start">
+              {t("openMaps")}
             </a>
           </article>
         ))}
@@ -99,10 +85,13 @@ function FilterSelect({
   onChange: (v: string) => void;
   options: { value: string; label: string }[];
 }) {
+  const id = useId();
   return (
     <div className="min-w-[180px]">
-      <label className="mb-1 block text-sm font-medium text-wood-dark">{label}</label>
-      <select value={value} onChange={(e) => onChange(e.target.value)} className="field-input">
+      <label htmlFor={id} className="field-label">
+        {label}
+      </label>
+      <select id={id} value={value} onChange={(e) => onChange(e.target.value)} className="field-input">
         {options.map((opt) => (
           <option key={opt.value} value={opt.value}>
             {opt.label}

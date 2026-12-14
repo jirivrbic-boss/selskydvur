@@ -1,241 +1,304 @@
 "use client";
 
-import { forwardRef, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { forwardRef, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import Image from "next/image";
 import HTMLFlipBook from "react-pageflip";
 import { useLocale, useTranslations } from "next-intl";
-import { getMenuPages, type MenuItem, type MenuSection } from "@/lib/menu-data";
-import type { Locale } from "@/i18n/config";
+import { paginate, SECTION_GAP, type PagePart } from "@/components/restaurant/menu-pages";
+import { contact } from "@/lib/contact";
+import type { MenuItem, MenuSection } from "@/lib/menu-data";
 
-const PAGE_WIDTH = 380;
-const PAGE_HEIGHT = 700;
-const BOOK_SPREAD_WIDTH = PAGE_WIDTH * 2;
+/** Poměr stran skutečných desek; na telefonu je strana vyšší, aby se na ni vešlo víc jídel. */
+const COVER_RATIO = 1.357;
+const PHONE_RATIO = 1.55;
 
 type PageFlipApi = {
+  flip: (page: number) => void;
   flipNext: () => void;
   flipPrev: () => void;
-  turnToPage: (page: number) => void;
-  getPageCount: () => number;
   getCurrentPageIndex: () => number;
 };
 
-function MenuPageHeader({
-  section,
-  locale,
-  compact,
-  continuedLabel,
-}: {
-  section: MenuSection;
-  locale: Locale;
-  compact: boolean;
-  continuedLabel?: string;
-}) {
-  const title = section.title[locale] ?? section.title.cs;
+interface Layout {
+  width: number;
+  height: number;
+  spread: boolean;
+}
 
+/** Vnitřní okraje strany, stejné při měření i v knize. */
+const padding = (spread: boolean) => (spread ? { x: 34, y: 34 } : { x: 22, y: 24 });
+
+/** Knihovna si inline styly listu přepisuje, vzhled proto patří do tříd a dovnitř. */
+const Sheet = forwardRef<HTMLDivElement, { className: string; hard?: boolean; children: ReactNode }>(
+  function Sheet({ className, hard, children }, ref) {
+    return (
+      <div ref={ref} className={className} data-density={hard ? "hard" : "soft"}>
+        {children}
+      </div>
+    );
+  }
+);
+
+function PartTitle({ section, continued }: { section: MenuSection; continued?: boolean }) {
+  const t = useTranslations("restaurant");
+  const locale = useLocale();
   return (
-    <div className={`shrink-0 border-b border-wood-light/40 pb-2 ${compact ? "mb-2" : "mb-4 pb-3"}`}>
-      {section.subtitle ? (
-        <h3 className={`text-center font-serif italic text-wood-deep ${compact ? "text-base" : "text-lg"}`}>
-          {section.subtitle}
-          {section.continued && continuedLabel && (
-            <span className="mt-0.5 block text-sm not-italic text-wood-dark/55">{continuedLabel}</span>
-          )}
-        </h3>
-      ) : (
-        <h3 className={`font-serif text-wood-deep ${compact ? "text-lg" : "text-xl"}`}>
-          {title}
-          {section.continued && continuedLabel && (
-            <span className="mt-0.5 block text-sm font-normal not-italic text-wood-dark/55">
-              {continuedLabel}
-            </span>
-          )}
-        </h3>
-      )}
+    <div className="pb-2">
+      <p className="border-b-2 border-ochre pb-1.5 font-serif text-[22px] font-semibold leading-tight">
+        {section.title[locale] ?? section.title.cs}
+        {continued && <span className="text-sm font-normal text-wood-dark"> ({t("menuContinued")})</span>}
+      </p>
     </div>
   );
 }
 
-function MenuItemRow({ item, locale, compact }: { item: MenuItem; locale: Locale; compact: boolean }) {
-  const name = item.name[locale] ?? item.name.cs;
-
+function Dish({ item }: { item: MenuItem }) {
+  const locale = useLocale();
+  const details = [item.weight, item.allergens?.length && `(${item.allergens.join(", ")})`].filter(Boolean).join(" ");
   return (
-    <li
-      className={`grid grid-cols-[2.5rem_1fr_auto] items-start gap-x-2 border-b border-wood-light/15 last:border-0 ${
-        compact ? "py-1.5" : "py-2.5"
-      }`}
-    >
-      <span className="text-[10px] font-medium text-wood-dark/60">{item.weight ?? ""}</span>
-      <div className="min-w-0">
-        <p className={`font-semibold leading-snug text-wood-deep ${compact ? "text-xs" : "text-sm"}`}>{name}</p>
-        {item.allergens && item.allergens.length > 0 && (
-          <p className="text-[10px] text-wood-dark/50">({item.allergens.join(", ")})</p>
-        )}
+    <div className="flex items-baseline gap-3 py-[7px]">
+      <div className="min-w-0 flex-1">
+        <p className="text-[15px] font-semibold leading-[1.3]">
+          {item.name[locale] ?? item.name.cs}
+          {details && <span className="whitespace-nowrap text-xs font-normal text-wood-dark"> {details}</span>}
+        </p>
         {item.de && (
-          <p className={`mt-0.5 italic leading-snug text-wood-dark/65 ${compact ? "text-[10px]" : "text-xs"}`}>
+          <p lang="de" className="text-[13px] italic leading-[1.35] text-wood-dark">
             {item.de}
           </p>
         )}
       </div>
-      <span className={`whitespace-nowrap font-serif text-brick ${compact ? "text-xs" : "text-sm"}`}>
-        {item.price},-
-      </span>
-    </li>
+      <p className="whitespace-nowrap font-serif text-base font-semibold text-brick">{item.price} Kč</p>
+    </div>
   );
 }
 
-const MenuContentPage = forwardRef<
-  HTMLDivElement,
-  { section: MenuSection; locale: Locale; continuedLabel?: string }
->(function MenuContentPage({ section, locale, continuedLabel }, ref) {
-  const compact = section.items.length > 8;
-
+function Arrow({ flipped }: { flipped?: boolean }) {
   return (
-    <div ref={ref} className="menu-page" data-density="hard">
-      <MenuPageHeader section={section} locale={locale} compact={compact} continuedLabel={continuedLabel} />
-      <ul className="min-h-0 flex-1">
-        {section.items.map((item, ii) => (
-          <MenuItemRow key={ii} item={item} locale={locale} compact={compact} />
-        ))}
-      </ul>
-    </div>
-  );
-});
-
-function NavArrow({ direction }: { direction: "left" | "right" }) {
-  return (
-    <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden>
-      {direction === "left" ? (
-        <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
-      ) : (
-        <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-      )}
+    <svg className={`h-6 w-6 ${flipped ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
     </svg>
   );
 }
 
-export function MenuBook() {
-  const t = useTranslations("restaurant");
-  const locale = useLocale() as Locale;
-  const bookRef = useRef<{ pageFlip: () => PageFlipApi }>(null);
-  const [page, setPage] = useState(0);
-  const menuPages = useMemo(() => getMenuPages(), []);
-  const [pageCount, setPageCount] = useState(menuPages.length);
-  const [ready, setReady] = useState(false);
-
-  const pages = useMemo(
-    () =>
-      menuPages.map((section, pi) => (
-        <MenuContentPage
-          key={`page-${pi}-${section.title.cs}${section.continued ? "-c" : ""}`}
-          section={section}
-          locale={locale}
-          continuedLabel={section.continued ? t("menuContinued") : undefined}
-        />
-      )),
-    [locale, menuPages, t]
-  );
-
-  const onInit = useCallback(() => {
-    const flip = bookRef.current?.pageFlip();
-    if (flip) {
-      setPageCount(flip.getPageCount());
-      setPage(flip.getCurrentPageIndex());
-      setReady(true);
-    }
-  }, []);
+/** Kniha se roztáhne na šířku obalu: na počítači dvoustrana, na telefonu jedna strana. */
+export function MenuBook({ sections }: { sections: MenuSection[] }) {
+  const frame = useRef<HTMLDivElement>(null);
+  const ruler = useRef<HTMLDivElement>(null);
+  const [layout, setLayout] = useState<Layout | null>(null);
+  const [book, setBook] = useState<{ pages: PagePart[][]; layout: Layout } | null>(null);
 
   useEffect(() => {
-    const flip = bookRef.current?.pageFlip();
-    if (flip) {
-      setPageCount(flip.getPageCount());
-      setPage(flip.getCurrentPageIndex());
-    }
-  }, [pages, ready]);
-
-  const flipPrev = useCallback(() => {
-    const flip = bookRef.current?.pageFlip();
-    if (!flip) return;
-
-    const current = flip.getCurrentPageIndex();
-    const total = flip.getPageCount();
-
-    if (current <= 0) {
-      flip.turnToPage(total - 1);
-      setPage(total - 1);
-    } else {
-      flip.flipPrev();
-    }
+    const observer = new ResizeObserver(([entry]) => {
+      const available = Math.floor(entry.contentRect.width) - 24;
+      const spread = available >= 720;
+      const width = Math.min(470, spread ? Math.floor(available / 2) : available);
+      const height = Math.round(width * (spread ? COVER_RATIO : PHONE_RATIO));
+      setLayout((old) => (old?.width === width && old.spread === spread ? old : { width, height, spread }));
+    });
+    observer.observe(frame.current!);
+    return () => observer.disconnect();
   }, []);
 
-  const flipNext = useCallback(() => {
-    const flip = bookRef.current?.pageFlip();
-    if (!flip) return;
-
-    const current = flip.getCurrentPageIndex();
-    const total = flip.getPageCount();
-
-    if (current >= total - 1) {
-      flip.turnToPage(0);
-      setPage(0);
-    } else {
-      flip.flipNext();
-    }
-  }, []);
-
-  const onFlip = useCallback((e: { data: number }) => {
-    setPage(e.data);
-  }, []);
+  useLayoutEffect(() => {
+    if (!layout) return;
+    let cancelled = false;
+    document.fonts.ready.then(() => {
+      if (cancelled || !ruler.current) return;
+      const heights = Array.from(ruler.current.children, (section) => {
+        const [header, ...items] = Array.from(section.children, (row) => row.getBoundingClientRect().height);
+        return { header, items };
+      });
+      setBook({ pages: paginate(sections, heights, layout.height - 2 * padding(layout.spread).y - 4), layout });
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [layout, sections]);
 
   return (
-    <div className="flex w-full flex-col items-center">
-      <div className="w-full overflow-x-auto pb-2">
+    <div ref={frame} className="relative w-full overflow-x-clip">
+      {layout && (
         <div
-          className="menu-book-shell menu-book-spread mx-auto shadow-2xl"
-          style={{ width: BOOK_SPREAD_WIDTH, height: PAGE_HEIGHT }}
+          ref={ruler}
+          aria-hidden
+          className="invisible absolute left-0 top-0 h-0 overflow-hidden"
+          style={{ width: layout.width - 2 * padding(layout.spread).x }}
         >
-        {/* @ts-expect-error react-pageflip types are incomplete */}
-        <HTMLFlipBook
-          ref={bookRef}
-          width={PAGE_WIDTH}
-          height={PAGE_HEIGHT}
-          size="fixed"
-          drawShadow={true}
-          usePortrait={false}
-          showCover={false}
-          mobileScrollSupport={true}
-          className="menu-book"
-          onFlip={onFlip}
-          onInit={onInit}
-        >
-          {pages}
-        </HTMLFlipBook>
+          {sections.map((section, s) => (
+            <div key={s}>
+              <PartTitle section={section} />
+              {section.items.map((item, i) => (
+                <Dish key={i} item={item} />
+              ))}
+            </div>
+          ))}
         </div>
+      )}
+      {book ? (
+        <OpenableBook key={`${book.layout.width}-${book.layout.spread}`} {...book} sections={sections} />
+      ) : (
+        <div className="min-h-[640px]" />
+      )}
+    </div>
+  );
+}
+
+function OpenableBook({ pages, layout, sections }: { pages: PagePart[][]; layout: Layout; sections: MenuSection[] }) {
+  const t = useTranslations("restaurant");
+  const locale = useLocale();
+  const ref = useRef<{ pageFlip: () => PageFlipApi | undefined }>(null);
+  const [page, setPage] = useState(0);
+  const [turning, setTurning] = useState(false);
+  const [calm] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  const { width, height, spread } = layout;
+  // Desky, obsah, strany s jídly a případně závěrečná strana, aby zadní desky vyšly samostatně.
+  const needsEnding = spread && pages.length % 2 === 0;
+  const last = pages.length + (needsEnding ? 3 : 2);
+  const closed = page === 0;
+  const atBack = page >= last;
+
+  const api = () => ref.current?.pageFlip();
+  const goTo = (target: number) => {
+    if (!turning) api()?.flip(target);
+  };
+  const next = () => !turning && api()?.flipNext();
+  const previous = () => !turning && api()?.flipPrev();
+
+  const onKeyDown = (event: KeyboardEvent) => {
+    if (event.key === "ArrowRight") next();
+    else if (event.key === "ArrowLeft") previous();
+  };
+
+  const onState = useCallback((event: { data: string }) => {
+    if (event.data === "flipping") setTurning(true);
+    if (event.data === "read") {
+      setTurning(false);
+      setPage(ref.current?.pageFlip()?.getCurrentPageIndex() ?? 0);
+    }
+  }, []);
+
+  // Zavřená kniha leží uprostřed; při otevírání se posune, aby byl uprostřed hřbet.
+  const opening = closed && !turning;
+  const shift = !spread || turning ? 0 : opening ? -width / 2 : atBack ? width / 2 : 0;
+
+  const visible = (spread ? [page, page + 1] : [page]).flatMap((index) => pages[index - 2] ?? []);
+  const names = [...new Set(visible.map(({ section }) => section.title[locale] ?? section.title.cs))];
+
+  // Nové pole stránek by knihu uprostřed otáčení resetovalo, proto se skládá jen jednou.
+  const sheets = useMemo(() => {
+    const body = { padding: `${padding(spread).y}px ${padding(spread).x}px` };
+    const pageOf = (section: MenuSection) => pages.findIndex((parts) => parts.some((part) => part.section === section)) + 2;
+    return [
+      <Sheet key="front" hard className="menu-cover">
+        <Image src="/Fotky/Jidelni_listek/predni.webp" alt="" fill sizes="470px" priority draggable={false} />
+      </Sheet>,
+      <Sheet key="contents" className="menu-page">
+        <div className="flex h-full flex-col" style={body}>
+          <p className="font-serif text-3xl font-semibold">{t("menuContents")}</p>
+          <div className="mt-4 flex-1">
+            {sections.map((section) => (
+              <button
+                key={section.title.cs}
+                type="button"
+                tabIndex={-1}
+                onClick={() => ref.current?.pageFlip()?.flip(pageOf(section))}
+                className="flex w-full cursor-pointer items-baseline gap-2 py-[7px] text-left font-serif text-lg leading-tight hover:text-brick"
+              >
+                <span className="pointer-events-none">{section.title[locale] ?? section.title.cs}</span>
+                <span className="pointer-events-none flex-1 border-b-2 border-dotted border-wood-light" />
+                <span className="pointer-events-none tabular-nums">{pageOf(section)}</span>
+              </button>
+            ))}
+          </div>
+          <p className="text-xs leading-snug text-wood-dark">{t("allergensNote")}</p>
+        </div>
+      </Sheet>,
+      ...pages.map((parts, index) => (
+        <Sheet key={index} className="menu-page">
+          <div className="relative h-full" style={body}>
+            {parts.map((part, i) => (
+              <div key={part.section.title.cs} style={{ marginTop: i ? SECTION_GAP : 0 }}>
+                <PartTitle section={part.section} continued={part.continued} />
+                {part.items.map((item) => (
+                  <Dish key={item.name.cs} item={item} />
+                ))}
+              </div>
+            ))}
+            <p className="absolute inset-x-0 bottom-2 text-center font-serif text-xs text-wood-dark">{index + 2}</p>
+          </div>
+        </Sheet>
+      )),
+      ...(needsEnding
+        ? [
+            <Sheet key="ending" className="menu-page">
+              <div className="flex h-full flex-col items-center justify-center text-center" style={body}>
+                <p className="font-serif text-4xl font-semibold">{t("menuEnjoy")}</p>
+                <p className="mt-4 text-wood-dark">{contact.phone}</p>
+              </div>
+            </Sheet>,
+          ]
+        : []),
+      <Sheet key="back" hard className="menu-cover">
+        <Image src="/Fotky/Jidelni_listek/zadni.webp" alt="" fill sizes="470px" draggable={false} />
+      </Sheet>,
+    ];
+  }, [pages, sections, spread, needsEnding, locale, t]);
+
+  return (
+    <div onKeyDown={onKeyDown}>
+      <div
+        aria-hidden
+        className="relative mx-auto my-3 transition-transform duration-700 ease-out motion-reduce:transition-none"
+        style={{ width: spread ? width * 2 : width, height, transform: `translateX(${shift}px)` }}
+      >
+        <div className="menu-boards" style={{ opacity: turning || closed || atBack ? 0 : 1 }} />
+        {/* @ts-expect-error react-pageflip má neúplné typy */}
+        <HTMLFlipBook
+          ref={ref}
+          width={width}
+          height={height}
+          size="fixed"
+          showCover
+          usePortrait={!spread}
+          flippingTime={calm ? 10 : 850}
+          maxShadowOpacity={0.45}
+          mobileScrollSupport
+          className="menu-book cursor-pointer"
+          onChangeState={onState}
+        >
+          {sheets}
+        </HTMLFlipBook>
       </div>
 
-      <div className="mt-6 flex flex-col items-center gap-3">
-        <div className="flex items-center gap-4">
-          <button
-            type="button"
-            onClick={flipPrev}
-            disabled={!ready}
-            className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-wood-light/40 bg-paper text-wood-deep shadow-sm transition hover:border-wood-dark hover:bg-wood-light/20 disabled:opacity-40"
-            aria-label={t("menuPrev")}
-          >
-            <NavArrow direction="left" />
+      <div className="mt-8 flex flex-col items-center gap-4">
+        {closed ? (
+          <button type="button" onClick={next} className="btn-primary min-h-12">
+            {t("menuOpen")}
           </button>
-          <span className="min-w-[4rem] text-center text-sm tabular-nums text-wood-dark/60">
-            {page + 1} / {pageCount}
-          </span>
-          <button
-            type="button"
-            onClick={flipNext}
-            disabled={!ready}
-            className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-wood-light/40 bg-paper text-wood-deep shadow-sm transition hover:border-wood-dark hover:bg-wood-light/20 disabled:opacity-40"
-            aria-label={t("menuNext")}
-          >
-            <NavArrow direction="right" />
-          </button>
-        </div>
-        <p className="text-sm text-wood-dark/70">{t("menuHint")}</p>
+        ) : (
+          <div className="flex items-center gap-3">
+            <button type="button" onClick={previous} className="btn-secondary h-12 w-12 !p-0" aria-label={t("menuPrev")}>
+              <Arrow flipped />
+            </button>
+            <button type="button" onClick={() => goTo(1)} className="btn-secondary h-12 !py-0">
+              {t("menuContents")}
+            </button>
+            {atBack ? (
+              <button type="button" onClick={() => goTo(0)} className="btn-secondary h-12 !py-0">
+                {t("menuClose")}
+              </button>
+            ) : (
+              <button type="button" onClick={next} className="btn-secondary h-12 w-12 !p-0" aria-label={t("menuNext")}>
+                <Arrow />
+              </button>
+            )}
+          </div>
+        )}
+        <p className="min-h-6 text-center text-wood-dark" aria-live="polite">
+          {closed ? t("menuOpenHint") : names.join(", ") || t("menuHint")}
+        </p>
       </div>
     </div>
   );

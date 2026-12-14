@@ -1,10 +1,10 @@
-import { AdminOnly } from "@/components/admin/AdminOnly";
-import { InquiriesPanel } from "@/components/admin/InquiriesPanel";
+import { Need } from "@/components/admin/AdminUi";
+import { QuestionsPanel } from "@/components/admin/QuestionsPanel";
 
-export default function AdminInquiriesPage() {
+export default function Page() {
   return (
-    <AdminOnly>
-      <InquiriesPanel />
-    </AdminOnly>
+    <Need permission="faq">
+      <QuestionsPanel />
+    </Need>
   );
 }

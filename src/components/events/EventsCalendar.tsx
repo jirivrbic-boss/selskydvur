@@ -1,237 +1,110 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { useTranslations } from "next-intl";
-import { collection, getDocs, query, where } from "firebase/firestore";
-import { getFirebaseDb } from "@/lib/firebase";
+import { useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { Link } from "@/i18n/routing";
+import { MonthCalendar } from "@/components/calendar/MonthCalendar";
+import { formatLongDay, pragueNow } from "@/lib/dates";
+import { localize } from "@/lib/localized";
+import { freeRooms } from "@/lib/occupancy";
+import { useCalendarData } from "@/lib/use-calendar-data";
+import type { EventDoc } from "@/types/firestore";
 
-interface CalendarEvent {
-  id: string;
-  date: string;
-  title: string;
-  description?: string;
-  kind: "event" | "shift";
-  department?: string;
-  startTime?: string;
-  endTime?: string;
-  employeeName?: string;
-}
-
-function pad(n: number) {
-  return n.toString().padStart(2, "0");
-}
-
-function toDateKey(d: Date) {
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+/** Proužek pod dnem: čím plnější, tím méně volných pokojů. */
+export function OccupancyBar({ share }: { share: number }) {
+  if (share <= 0) return null;
+  return (
+    <span aria-hidden className="absolute inset-x-1.5 bottom-1 h-1.5 overflow-hidden rounded-full bg-wood-light/50">
+      <span className="block h-full rounded-full bg-forest" style={{ width: `${Math.min(100, share * 100)}%` }} />
+    </span>
+  );
 }
 
 export function EventsCalendar() {
   const t = useTranslations("events");
-  const [current, setCurrent] = useState(() => new Date());
-  const [selected, setSelected] = useState<string | null>(toDateKey(new Date()));
-  const [items, setItems] = useState<CalendarEvent[]>([]);
-  const [loading, setLoading] = useState(true);
+  const tCommon = useTranslations("common");
+  const locale = useLocale();
+  const today = pragueNow().date;
+  const [selected, setSelected] = useState(today);
+  const { data, failed } = useCalendarData();
 
-  useEffect(() => {
-    async function load() {
-      setLoading(true);
-      try {
-        const [eventsSnap, shiftsSnap] = await Promise.all([
-          getDocs(collection(getFirebaseDb(), "events")),
-          getDocs(query(collection(getFirebaseDb(), "shifts"), where("status", "==", "approved"))),
-        ]);
+  if (failed) return <p role="alert" className="text-lg font-semibold text-brick">{t("loadError")}</p>;
+  if (!data) return <p role="status" className="text-wood-dark">{tCommon("loading")}</p>;
 
-        const events: CalendarEvent[] = eventsSnap.docs.map((doc) => {
-          const d = doc.data();
-          return {
-            id: doc.id,
-            date: d.date as string,
-            title: d.title as string,
-            description: d.description as string | undefined,
-            kind: "event",
-          };
-        });
-
-        const shifts: CalendarEvent[] = shiftsSnap.docs.map((doc) => {
-          const d = doc.data();
-          return {
-            id: doc.id,
-            date: d.date as string,
-            title: d.employeeName as string,
-            description: undefined,
-            kind: "shift",
-            department: d.department as string,
-            startTime: d.startTime as string,
-            endTime: d.endTime as string,
-            employeeName: d.employeeName as string,
-          };
-        });
-
-        setItems([...events, ...shifts]);
-      } catch {
-        setItems([]);
-      } finally {
-        setLoading(false);
-      }
-    }
-    load();
-  }, []);
-
-  const year = current.getFullYear();
-  const month = current.getMonth();
-  const firstDay = new Date(year, month, 1);
-  const startOffset = (firstDay.getDay() + 6) % 7;
-  const daysInMonth = new Date(year, month + 1, 0).getDate();
-
-  const datesWithItems = useMemo(() => {
-    const set = new Set<string>();
-    items.forEach((i) => set.add(i.date));
-    return set;
-  }, [items]);
-
-  const selectedItems = useMemo(
-    () => (selected ? items.filter((i) => i.date === selected) : []),
-    [items, selected]
-  );
-
-  const monthLabel = current.toLocaleDateString("cs-CZ", { month: "long", year: "numeric" });
-
-  function prevMonth() {
-    setCurrent(new Date(year, month - 1, 1));
-  }
-
-  function nextMonth() {
-    setCurrent(new Date(year, month + 1, 1));
-  }
-
-  const departmentLabel = (dept?: string) => {
-    if (!dept) return "";
-    const map: Record<string, string> = {
-      kuchyne: t("departments.kitchen"),
-      bar: t("departments.bar"),
-      pomocni: t("departments.helper"),
-    };
-    return map[dept] ?? dept;
-  };
+  const { events, stays, rooms } = data;
+  const total = rooms.reduce((sum, r) => sum + r.count, 0);
+  const free = (key: string) => rooms.reduce((sum, r) => sum + freeRooms(r, stays, key), 0);
+  const title = (e: EventDoc) => (e.kind === "wedding" || e.kind === "private" ? t(`kinds.${e.kind}`) : e.title);
+  const dayEvents = events.filter((e) => e.date === selected);
+  const blocker = dayEvents.find((e) => e.blocks);
+  const past = selected < today;
 
   return (
-    <div className="mx-auto max-w-3xl">
-      <div className="paper-card">
-        <div className="mb-4 flex items-center justify-between">
-          <button type="button" onClick={prevMonth} className="btn-secondary px-3 py-1.5 text-sm">
-            ‹
-          </button>
-          <h2 className="font-serif text-xl capitalize text-wood-deep">{monthLabel}</h2>
-          <button type="button" onClick={nextMonth} className="btn-secondary px-3 py-1.5 text-sm">
-            ›
-          </button>
-        </div>
-
-        <div className="mb-2 grid grid-cols-7 gap-1 text-center text-xs font-medium text-wood-dark/70">
-          {["Po", "Út", "St", "Čt", "Pá", "So", "Ne"].map((d) => (
-            <div key={d}>{d}</div>
-          ))}
-        </div>
-
-        <div className="grid grid-cols-7 gap-1">
-          {Array.from({ length: startOffset }).map((_, i) => (
-            <div key={`empty-${i}`} />
-          ))}
-          {Array.from({ length: daysInMonth }).map((_, i) => {
-            const day = i + 1;
-            const key = `${year}-${pad(month + 1)}-${pad(day)}`;
-            const hasItems = datesWithItems.has(key);
-            const isSelected = selected === key;
-            const isToday = key === toDateKey(new Date());
-
-            return (
-              <button
-                key={key}
-                type="button"
-                onClick={() => setSelected(key)}
-                className={`relative aspect-square rounded-lg text-sm transition ${
-                  isSelected
-                    ? "bg-wood-dark text-cream"
-                    : isToday
-                      ? "bg-wood-light/40 font-semibold text-wood-deep"
-                      : "hover:bg-wood-light/20 text-wood-dark"
-                }`}
-              >
-                {day}
-                {hasItems && (
-                  <span
-                    className={`absolute bottom-1 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full ${
-                      isSelected ? "bg-cream" : "bg-brick"
-                    }`}
-                  />
-                )}
-              </button>
-            );
-          })}
-        </div>
+    <div className="grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
+      <div>
+        <MonthCalendar
+          onSelect={setSelected}
+          day={(key) => {
+            const list = events.filter((e) => e.date === key);
+            return {
+              tone: key === selected ? "selected" : key < today ? "muted" : list.length ? "taken" : "free",
+              hint: list.map(title).join(", ") || undefined,
+              extra: key >= today && <OccupancyBar share={1 - free(key) / Math.max(1, total)} />,
+            };
+          }}
+        />
+        <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-wood-dark">
+          <li className="flex items-center gap-2">
+            <span className="h-4 w-4 rounded bg-paper ring-1 ring-wood-light" /> {t("legendFree")}
+          </li>
+          <li className="flex items-center gap-2">
+            <span className="h-4 w-4 rounded bg-brick/25" /> {t("legendEvent")}
+          </li>
+          <li className="flex items-center gap-2">
+            <span className="h-1.5 w-6 rounded-full bg-forest" /> {t("legendRooms")}
+          </li>
+        </ul>
       </div>
 
-      <div className="mt-6">
-        <h3 className="mb-4 font-serif text-xl text-wood-deep">
-          {selected
-            ? t("dayProgram", {
-                date: new Date(selected + "T12:00:00").toLocaleDateString("cs-CZ", {
-                  weekday: "long",
-                  day: "numeric",
-                  month: "long",
-                }),
-              })
-            : t("selectDay")}
-        </h3>
+      <section key={selected} aria-live="polite" className="rise-in self-start">
+        <h2 className="text-3xl font-semibold first-letter:uppercase">{formatLongDay(selected, locale)}</h2>
 
-        {loading && <p className="text-wood-dark/60">{t("loading")}</p>}
-
-        {!loading && selectedItems.length === 0 && selected && (
-          <p className="paper-card text-center text-wood-dark/70">{t("noEvents")}</p>
+        {past ? (
+          <p className="mt-4 text-lg text-wood-dark">{t("past")}</p>
+        ) : (
+          <>
+            <p className={`mt-5 rounded-md p-4 text-lg font-semibold ${blocker ? "bg-brick/10 text-brick" : "bg-forest/10 text-forest"}`}>
+              {blocker ? t("hallTaken", { title: title(blocker) }) : t("hallFree")}
+            </p>
+            <ul className="mt-4 space-y-1 text-lg">
+              {rooms.map((room) => (
+                <li key={room.id}>
+                  {t("roomsFree", { name: localize(room.name, locale), free: freeRooms(room, stays, selected), count: room.count })}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-6 flex flex-wrap gap-3">
+              {!blocker && (
+                <Link href={`/rezervace?typ=svatba&datum=${selected}`} className="btn-primary">
+                  {t("requestWedding")}
+                </Link>
+              )}
+              <Link href={`/rezervace?typ=pokoj&datum=${selected}`} className="btn-secondary">
+                {t("requestRoom")}
+              </Link>
+            </div>
+          </>
         )}
 
-        <div className="space-y-3">
-          {selectedItems.map((item) => (
-            <div
-              key={item.id}
-              className={`paper-card border-l-4 ${
-                item.kind === "shift" ? "border-l-forest" : "border-l-brick"
-              }`}
-            >
-              <div className="flex items-start justify-between gap-2">
-                <div>
-                  <span className="text-xs font-medium uppercase tracking-wide text-wood-dark/60">
-                    {item.kind === "shift" ? t("shiftLabel") : t("eventLabel")}
-                  </span>
-                  <h4 className="font-serif text-lg text-wood-deep">
-                    {item.kind === "shift"
-                      ? `${item.employeeName} — ${departmentLabel(item.department)}`
-                      : item.title}
-                  </h4>
-                  {item.kind === "shift" && item.startTime && (
-                    <p className="text-sm text-wood-dark/80">
-                      {item.startTime}
-                      {item.endTime ? ` – ${item.endTime}` : ""}
-                    </p>
-                  )}
-                  {item.description && (
-                    <p className="mt-1 text-sm text-wood-dark/80">{item.description}</p>
-                  )}
-                </div>
-              </div>
-            </div>
+        {dayEvents
+          .filter((e) => e.kind !== "wedding" && e.kind !== "private")
+          .map((e) => (
+            <article key={e.id} className="mt-8 border-t-4 border-ochre pt-4">
+              <h3 className="text-2xl font-semibold">{e.title}</h3>
+              {e.description && <p className="mt-2 whitespace-pre-line text-wood-dark">{e.description}</p>}
+            </article>
           ))}
-        </div>
-
-        <div className="mt-6 flex flex-wrap gap-4 text-xs text-wood-dark/60">
-          <span className="flex items-center gap-2">
-            <span className="h-3 w-3 rounded-full bg-brick" /> {t("legendEvents")}
-          </span>
-          <span className="flex items-center gap-2">
-            <span className="h-3 w-3 rounded-full bg-forest" /> {t("legendShifts")}
-          </span>
-        </div>
-      </div>
+      </section>
     </div>
   );
 }

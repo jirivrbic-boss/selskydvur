@@ -7,11 +7,11 @@ type Props = {
 
 export function ContactMap({ title, openLabel }: Props) {
   return (
-    <div className="overflow-hidden rounded-lg border border-wood-light/30 bg-wood-light/10">
+    <div className="overflow-hidden rounded-md bg-paper">
       <iframe
         title={title}
         src={GOOGLE_MAPS_EMBED_URL}
-        className="h-72 w-full border-0 md:h-80"
+        className="h-80 w-full border-0 md:h-[26rem]"
         loading="lazy"
         referrerPolicy="no-referrer-when-downgrade"
         allowFullScreen
@@ -20,7 +20,7 @@ export function ContactMap({ title, openLabel }: Props) {
         href={GOOGLE_MAPS_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="block border-t border-wood-light/20 px-3 py-2 text-center text-xs text-wood-dark/60 underline hover:text-wood-dark"
+        className="text-link block px-4 py-3"
       >
         {openLabel}
       </a>

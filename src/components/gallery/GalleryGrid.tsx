@@ -28,32 +28,31 @@ export function GalleryGrid() {
               setActive(key);
               setLightboxIndex(null);
             }}
-            className={`rounded-full px-4 py-2 text-sm font-medium transition ${
-              active === key
-                ? "bg-wood-dark text-cream"
-                : "bg-wood-light/20 text-wood-dark hover:bg-wood-light/40"
-            }`}
+            aria-pressed={active === key}
+            className="chip"
           >
             {t(`categories.${key}`)}
           </button>
         ))}
       </div>
 
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+      <div className="grid grid-flow-dense grid-cols-2 gap-2 md:grid-cols-3 md:gap-3">
         {category.images.map((filename, index) => (
           <button
             key={filename}
             type="button"
             onClick={() => setLightboxIndex(index)}
-            className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-wood-light/30 shadow-sm transition hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-wood-deep focus-visible:ring-offset-2"
-            aria-label={t("openPhoto")}
+            className={`group relative aspect-[3/2] cursor-pointer overflow-hidden rounded-md ${
+              index % 7 === 0 ? "col-span-2 row-span-2" : ""
+            }`}
+            aria-label={`${t("openPhoto")} ${index + 1}`}
           >
             <Image
               src={getImagePath(category.folder, filename)}
-              alt={filename}
+              alt=""
               fill
               className="object-cover transition duration-300 group-hover:scale-105"
-              sizes="(max-width: 768px) 50vw, 25vw"
+              sizes="(max-width: 768px) 100vw, 840px"
             />
           </button>
         ))}
