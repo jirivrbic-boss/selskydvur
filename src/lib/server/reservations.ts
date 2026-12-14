@@ -3,10 +3,10 @@ import { randomBytes, timingSafeEqual } from "node:crypto";
 import { FieldValue } from "firebase-admin/firestore";
 import { revalidateTag } from "next/cache";
 import { z } from "zod";
-import { pragueNow } from "@/lib/dates";
+import { addDays, pragueNow } from "@/lib/dates";
 import { hoursForDate } from "@/lib/hours";
 import { calendarEntry, freeForStay } from "@/lib/occupancy";
-import { ApiError, db } from "@/lib/server/admin";
+import { ApiError, db, limitRecipient } from "@/lib/server/admin";
 import { PUBLIC_TAG } from "@/lib/server/firestore-rest";
 import { notifyOwner, sendMail } from "@/lib/server/mail";
 import { getHours, getPension } from "@/lib/server/public-data";
@@ -16,8 +16,13 @@ import type { MailLogEntry, ReservationDoc, ReservationTerms, ReservationType, S
 
 type Reservation = Omit<ReservationDoc, "id">;
 
-const day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
-const time = z.string().regex(/^\d{2}:\d{2}$/);
+// Jen skutečné dny: „2027-02-31“ by jinak rozbilo kalendář i administraci.
+const day = z.iso.date();
+const time = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
+
+/** Jak daleko dopředu a na jak dlouho jde žádat z webu. */
+const MAX_DAYS_AHEAD = 3 * 366;
+const MAX_NIGHTS = 60;
 
 export const termsSchema = z
   .object({
@@ -52,15 +57,20 @@ export const reservationSchema = termsSchema.extend({
 /** Povinné údaje podle druhu rezervace. */
 export function checkTerms(type: ReservationType, terms: ReservationTerms, allowPast = false) {
   const today = pragueNow().date;
+  const last = addDays(today, MAX_DAYS_AHEAD);
   if (type === "room") {
     if (!terms.checkIn || !terms.checkOut || !terms.roomTypeId || terms.checkOut <= terms.checkIn) {
       throw new ApiError(400, "invalid");
     }
-    if (!allowPast && terms.checkIn < today) throw new ApiError(400, "past");
+    if (allowPast) return;
+    if (terms.checkIn < today) throw new ApiError(400, "past");
+    if (terms.checkIn > last || terms.checkOut > addDays(terms.checkIn, MAX_NIGHTS)) throw new ApiError(400, "invalid");
     return;
   }
   if (!terms.date || (type === "table" && !terms.time)) throw new ApiError(400, "invalid");
-  if (!allowPast && terms.date < today) throw new ApiError(400, "past");
+  if (allowPast) return;
+  if (terms.date < today) throw new ApiError(400, "past");
+  if (terms.date > last) throw new ApiError(400, "invalid");
 }
 
 async function isDayBlocked(date: string, exceptId?: string) {
@@ -102,7 +112,7 @@ export async function getReservation(id: string): Promise<Reservation> {
 
 /** Pošle hostovi e-mail a poznamená ho k rezervaci, i když se odeslat nepodařilo. */
 export async function mailGuest(id: string, to: string, mail: { subject: string; body: string }, auto = false) {
-  const sent = await sendMail({ to, ...mail, auto });
+  const sent = await sendMail({ to, ...mail, auto, heading: true });
   const entry: MailLogEntry = { at: new Date().toISOString(), ...mail, sent };
   await db().collection("reservations").doc(id).update({ mails: FieldValue.arrayUnion(entry) });
   return sent;
@@ -129,6 +139,7 @@ export async function requestReservation(input: z.infer<typeof reservationSchema
     if (hours && hoursForDate(hours, input.date!).closed) throw new ApiError(409, "closed");
   }
   if (input.type === "room") await freeRoomsFor(input);
+  await limitRecipient(input.email);
 
   const reservation: Reservation = { ...input, locale, status: "pending", source: "web" };
   const ref = db().collection("reservations").doc();
@@ -189,6 +200,7 @@ export async function answerOffer(id: string, token: string, accept: boolean) {
   }
 
   const next = { ...current, ...current.offer!.terms };
+  checkTerms(next.type, next);
   const taken =
     next.type === "room"
       ? (await freeRoomsFor(next, id)) < (next.rooms ?? 1)

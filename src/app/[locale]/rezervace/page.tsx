@@ -2,14 +2,11 @@ import { PageHero, PageSection } from "@/components/ui/PageHero";
 import { ReservationWizardLoader } from "@/components/forms/ReservationWizardLoader";
 import { contact } from "@/lib/contact";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { pageMeta } from "@/lib/server/page-meta";
 
 type Props = { params: Promise<{ locale: string }> };
 
-export async function generateMetadata({ params }: Props) {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "reservation" });
-  return { title: t("title") };
-}
+export const generateMetadata = ({ params }: Props) => pageMeta(params, "reservation", "/rezervace");
 
 export default async function ReservationPage({ params }: Props) {
   const { locale } = await params;

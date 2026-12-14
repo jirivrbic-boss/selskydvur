@@ -61,3 +61,15 @@ Pravidla jdou zveřejnit i ručně: Firebase → Firestore → Rules, vložit ob
 Po dvou minutách, když máte otevřenou administraci. Jinak nejvýš po 10 minutách, když někdo otevře kalendář
 nebo rezervaci na webu, a vždy jednou denně ráno. Častější pravidelné načítání umí Vercel až v placeném tarifu
 (`vercel.json`, řádek `schedule`).
+
+## Zabezpečení: co je na vás
+
+Web hlídá přihlášení, oprávnění, počty odeslaných formulářů i to, co se smí na stránce načíst. Zbytek jde nastavit jen v účtech:
+
+1. Zapněte dvoufázové ověření u účtů Google (Firebase), GitHub, Vercel a WEDOS. Kdo se dostane do nich, dostane se i do webu.
+2. Firebase → Authentication → Settings → User actions: vypněte **Enable create (sign-up)**. Správce zakládá web sám, cizí registrace nejsou potřeba.
+3. Firebase → Authentication → Users: smažte účty, které už nikdo nepoužívá.
+4. Klíč `FIREBASE_SERVICE_ACCOUNT` otevírá celou databázi. Když ho uvidí někdo cizí, ve Firebase ho zrušte a vytvořte nový.
+5. Jednou za měsíc spusťte `npm audit fix` a web znovu nasaďte, opraví to nově nalezené chyby v knihovnách.
+
+Na stránce **Ochrana osobních údajů** doplňte jméno provozovatele a IČO (administrace → Texty webu) a dobu uchování údajů si nechte zkontrolovat.

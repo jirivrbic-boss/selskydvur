@@ -4,14 +4,11 @@ import { MenuList } from "@/components/restaurant/MenuList";
 import { OpeningHours } from "@/components/ui/OpeningHours";
 import { getMenu } from "@/lib/server/public-data";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { pageMeta } from "@/lib/server/page-meta";
 
 type Props = { params: Promise<{ locale: string }> };
 
-export async function generateMetadata({ params }: Props) {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "restaurant" });
-  return { title: t("title") };
-}
+export const generateMetadata = ({ params }: Props) => pageMeta(params, "restaurant", "/restaurace");
 
 export default async function RestaurantPage({ params }: Props) {
   const { locale } = await params;

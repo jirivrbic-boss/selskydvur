@@ -38,6 +38,12 @@
     font-family: var(--font-serif);
     line-height: 1.1;
     text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  /* Dlouhá německá slova se na telefonu dělí, jinak by stránka přetékala do strany. */
+  :lang(de) :is(h1, h2, h3, h4) {
+    hyphens: auto;
   }
 
   :focus-visible {

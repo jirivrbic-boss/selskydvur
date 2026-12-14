@@ -243,7 +243,7 @@
     "summary": "Your request",
     "fillIn": "Please fill in everything.",
     "doneTitle": "We have your request",
-    "doneText": "We sent a summary to {email}. The booking is not confirmed yet.",
+    "doneText": "We are sending a summary to {email}. The booking is not confirmed yet.",
     "doneStep": "Within 48 hours we confirm it or suggest another date.",
     "another": "Send another request",
     "less": "Less",
@@ -271,7 +271,9 @@
     "closedToday": "Closed today",
     "changedHours": "Changed opening hours",
     "tooMany": "Too many messages from this connection. Try again in an hour or call {phone}.",
-    "sendFailed": "Sending failed. Try again or call {phone}."
+    "sendFailed": "Sending failed. Try again or call {phone}.",
+    "privacyNote": "We use your details only to handle your request.",
+    "privacyLink": "Privacy"
   },
   "news": {
     "title": "News",
@@ -342,8 +344,8 @@
     },
     "signature": "Kind regards\nSelský dvůr Nový Drahov\nNový Drahov 5, 351 34 Skalná, Czech Republic",
     "received": {
-      "subject": "We have received your request: {kind}",
-      "body": "Hello,\n\nthank you, we have your booking request. It is not confirmed yet, please wait for our next e-mail. We will reply within 48 hours.\n\n{summary}\n\nIf anything changes, reply to this e-mail or call {phone}."
+      "subject": "We have received your booking, it is awaiting confirmation: {kind}",
+      "body": "Hello,\n\nthank you, we have received your booking. It is not confirmed yet, we need to approve it first. Please wait for our next e-mail, we will send it within 48 hours.\n\n{summary}\n\nThe next e-mail will bring a confirmation or a suggestion of another date.\n\nIf anything changes, reply to this e-mail or call {phone}."
     },
     "confirmed": {
       "subject": "Booking confirmed: {kind}",
@@ -365,5 +367,29 @@
       "subject": "The answer to your question",
       "body": "Hello,\n\nyou asked us: {question}\n\n{answer}\n\nIf you would like to know more, reply to this e-mail or call {phone}."
     }
+  },
+  "notFound": {
+    "title": "Nothing here",
+    "text": "The page has moved, or there is a typo in the address.",
+    "home": "Go to the home page",
+    "errorTitle": "Something went wrong",
+    "errorText": "Please try again. If it does not help, call {phone}.",
+    "retry": "Try again"
+  },
+  "privacy": {
+    "title": "Privacy",
+    "subtitle": "What details we need from you, why, and who can see them",
+    "whoTitle": "Who is responsible",
+    "who": "The operator of the Selský dvůr restaurant and guesthouse, Nový Drahov 5, 351 34 Skalná, Czech Republic. Write to info@bauernhof.cz or call +420 354 542 449.",
+    "whatTitle": "What details and why",
+    "what": "For a booking: your name, e-mail, phone, dates, number of guests and your note. We cannot handle the booking without them.\n\nFor a message or question: your contact and the text, so that we can reply. A public question is shown on the website without your e-mail.\n\nWe do not store the chat. To prevent misuse of the forms we briefly keep an unreadable fingerprint of your connection address.",
+    "sharedTitle": "Who can see them",
+    "shared": "We do not sell your details. They are processed only by the services the website runs on: Google Firebase (database), Vercel (hosting), WEDOS (e-mail) and Anthropic (chat and draft replies, which a person always checks). Some of them may process data outside the European Union.",
+    "timeTitle": "How long we keep them",
+    "time": "As long as needed to handle your booking or message, and longer only where the law requires it, for example for accounting or the register of guests.",
+    "cookiesTitle": "Cookies",
+    "cookies": "The website uses no advertising or tracking cookies. It only remembers your language. The map on the Contact page comes from Google, which may use its own cookies.",
+    "rightsTitle": "Your rights",
+    "rights": "You can ask what details we hold about you and have them corrected, deleted or restricted. Just write to info@bauernhof.cz. You can lodge a complaint with the Czech Office for Personal Data Protection, www.uoou.gov.cz."
   }
 }

@@ -5,14 +5,11 @@ import { Link } from "@/i18n/routing";
 import { localize } from "@/lib/localized";
 import { getPension } from "@/lib/server/public-data";
 import { galleryCategories, getImagePath } from "@/lib/gallery";
+import { pageMeta } from "@/lib/server/page-meta";
 
 type Props = { params: Promise<{ locale: string }> };
 
-export async function generateMetadata({ params }: Props) {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "pension" });
-  return { title: t("title") };
-}
+export const generateMetadata = ({ params }: Props) => pageMeta(params, "pension", "/penzion");
 
 export default async function PensionPage({ params }: Props) {
   const { locale } = await params;

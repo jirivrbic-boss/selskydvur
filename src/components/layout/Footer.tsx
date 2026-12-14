@@ -92,13 +92,18 @@ export function Footer({ openingHours }: { openingHours?: ReactNode }) {
         </a>
       </div>
 
-      <div className="mx-auto flex max-w-7xl justify-between gap-4 px-5 pb-8 text-sm text-cream/65">
+      <div className="mx-auto flex max-w-7xl justify-between gap-4 px-5 pb-24 text-sm text-cream/65">
         <p>
           © {year} Selský dvůr Nový Drahov. {t("rights")}.
         </p>
-        <Link href="/admin" locale="cs" className="hover:text-cream">
-          {t("admin")}
-        </Link>
+        <p className="flex flex-wrap justify-end gap-x-6 gap-y-1">
+          <Link href="/soukromi" className="hover:text-cream">
+            {tCommon("privacyLink")}
+          </Link>
+          <Link href="/admin" locale="cs" className="hover:text-cream">
+            {t("admin")}
+          </Link>
+        </p>
       </div>
     </footer>
   );

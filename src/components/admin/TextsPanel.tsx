@@ -27,6 +27,8 @@ const groups: [string, string, string?][] = [
   ["reviews", "Recenze", "/recenze"],
   ["faq", "Dotazy", "/dotazy"],
   ["contact", "Kontakt", "/kontakt"],
+  ["privacy", "Ochrana osobních údajů", "/soukromi"],
+  ["notFound", "Chybové stránky"],
   ["mail", "E-maily hostům"],
   ["offer", "Stránka s protinabídkou"],
   ["chat", "Chat"],

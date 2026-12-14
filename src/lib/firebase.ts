@@ -1,7 +1,6 @@
 import { initializeApp, getApps, getApp, type FirebaseApp } from "firebase/app";
-import { getAuth, type Auth } from "firebase/auth";
+import { browserLocalPersistence, indexedDBLocalPersistence, initializeAuth, type Auth } from "firebase/auth";
 import { getFirestore, type Firestore } from "firebase/firestore";
-import { getAnalytics, isSupported, type Analytics } from "firebase/analytics";
 
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY ?? "",
@@ -10,7 +9,6 @@ const firebaseConfig = {
   storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET ?? "",
   messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID ?? "",
   appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID ?? "",
-  measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID ?? "",
 };
 
 function hasValidConfig() {
@@ -29,7 +27,8 @@ function ensureFirebase() {
     throw new Error("Firebase není nakonfigurovaný — chybí NEXT_PUBLIC_FIREBASE_* proměnné.");
   }
   cachedApp = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
-  cachedAuth = getAuth(cachedApp);
+  // Přihlašuje se jen e-mailem a heslem, proto bez skriptů Googlu pro přihlašovací okna.
+  cachedAuth = initializeAuth(cachedApp, { persistence: [indexedDBLocalPersistence, browserLocalPersistence] });
   cachedDb = getFirestore(cachedApp);
   return { app: cachedApp, auth: cachedAuth, db: cachedDb };
 }
@@ -45,16 +44,4 @@ export function getFirebaseAuth(): Auth {
 
 export function getFirebaseDb(): Firestore {
   return ensureFirebase().db;
-}
-
-let analyticsInstance: Analytics | null = null;
-
-export async function getAnalyticsInstance(): Promise<Analytics | null> {
-  if (typeof window === "undefined") return null;
-  if (analyticsInstance) return analyticsInstance;
-  const supported = await isSupported();
-  if (supported) {
-    analyticsInstance = getAnalytics(getFirebaseApp());
-  }
-  return analyticsInstance;
 }

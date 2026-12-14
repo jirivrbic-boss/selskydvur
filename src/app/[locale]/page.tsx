@@ -10,6 +10,8 @@ import { NewsStrip } from "@/components/news/NewsStrip";
 import { getMenu } from "@/lib/server/public-data";
 import { getFeaturedDishes } from "@/lib/menu-data";
 import { googleReviews, reviewsSummary } from "@/lib/reviews-data";
+import { languageVersions } from "@/lib/pages";
+import { BusinessData } from "@/components/home/BusinessData";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -21,6 +23,7 @@ export async function generateMetadata({ params }: Props) {
   return {
     title: { absolute: t("siteName") },
     description: t("siteDescription"),
+    alternates: { canonical: `/${locale}`, languages: languageVersions("") },
   };
 }
 
@@ -35,6 +38,7 @@ export default async function HomePage({ params }: Props) {
 
   return (
     <>
+      <BusinessData description={t("heroSubtitle")} />
       <section className="isolate overflow-hidden bg-ochre">
         <div className="mx-auto grid max-w-7xl gap-6 px-5 pb-9 pt-9 md:pb-12 md:pt-12 lg:grid-cols-[1.5fr_1fr] lg:items-end lg:gap-12">
           <h1 className="text-[2.6rem] font-semibold leading-[1.02] tracking-tight sm:text-6xl xl:text-[4.4rem]">

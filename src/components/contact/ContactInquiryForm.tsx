@@ -3,6 +3,7 @@
 import type { FormEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { HoneyPot } from "@/components/ui/HoneyPot";
+import { PrivacyNote } from "@/components/ui/PrivacyNote";
 import { useSend } from "@/lib/use-send";
 
 export function ContactInquiryForm() {
@@ -47,6 +48,7 @@ export function ContactInquiryForm() {
         <textarea id="inquiry-message" name="message" required minLength={3} maxLength={5000} rows={5} className="field-input" />
       </div>
       <HoneyPot />
+      <PrivacyNote />
       {error && <p role="alert" className="font-semibold text-brick">{error}</p>}
       <button type="submit" disabled={status === "sending"} className="btn-primary w-full disabled:opacity-60 sm:w-auto">
         {status === "sending" ? tCommon("sending") : t("formSubmit")}

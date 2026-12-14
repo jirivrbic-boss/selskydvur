@@ -243,7 +243,7 @@
     "summary": "Vaše žádost",
     "fillIn": "Doplňte prosím všechny údaje.",
     "doneTitle": "Žádost je u nás",
-    "doneText": "Na {email} jsme poslali shrnutí. Rezervace zatím není potvrzená.",
+    "doneText": "Shrnutí posíláme na {email}. Rezervace zatím není potvrzená.",
     "doneStep": "Do 48 hodin ji projdeme a pošleme potvrzení, nebo návrh jiného termínu.",
     "another": "Poslat další žádost",
     "less": "Ubrat",
@@ -271,7 +271,9 @@
     "closedToday": "Dnes máme zavřeno",
     "changedHours": "Změny provozní doby",
     "tooMany": "Z tohoto připojení přišlo příliš mnoho zpráv. Zkuste to za hodinu nebo zavolejte na {phone}.",
-    "sendFailed": "Odeslání se nepodařilo. Zkuste to znovu nebo zavolejte na {phone}."
+    "sendFailed": "Odeslání se nepodařilo. Zkuste to znovu nebo zavolejte na {phone}.",
+    "privacyNote": "Údaje použijeme jen k vyřízení vaší žádosti.",
+    "privacyLink": "Ochrana osobních údajů"
   },
   "news": {
     "title": "Aktuality",
@@ -342,8 +344,8 @@
     },
     "signature": "S pozdravem\nSelský dvůr Nový Drahov\nNový Drahov 5, 351 34 Skalná",
     "received": {
-      "subject": "Přijali jsme vaši žádost: {kind}",
-      "body": "Dobrý den,\n\nděkujeme, vaši žádost o rezervaci máme. Rezervace zatím není potvrzená, prosíme vyčkejte na náš další e-mail. Odpovíme vám do 48 hodin.\n\n{summary}\n\nKdyby se cokoliv změnilo, odpovězte na tento e-mail nebo zavolejte na {phone}."
+      "subject": "Rezervaci jsme přijali, čeká na potvrzení: {kind}",
+      "body": "Dobrý den,\n\nděkujeme, vaši rezervaci jsme přijali. Zatím není potvrzená, nejdřív ji musíme schválit. Počkejte prosím na náš další e-mail, pošleme ho do 48 hodin.\n\n{summary}\n\nV dalším e-mailu najdete potvrzení, nebo návrh jiného termínu.\n\nKdyby se cokoliv změnilo, odpovězte na tento e-mail nebo zavolejte na {phone}."
     },
     "confirmed": {
       "subject": "Rezervace potvrzena: {kind}",
@@ -365,5 +367,29 @@
       "subject": "Odpověď na váš dotaz",
       "body": "Dobrý den,\n\nptali jste se nás: {question}\n\n{answer}\n\nKdybyste chtěli vědět víc, odpovězte na tento e-mail nebo zavolejte na {phone}."
     }
+  },
+  "notFound": {
+    "title": "Tady nic není",
+    "text": "Stránka se přestěhovala, nebo v adrese chybí písmenko.",
+    "home": "Na úvodní stránku",
+    "errorTitle": "Něco se nepovedlo",
+    "errorText": "Zkuste to prosím znovu. Když to nepomůže, zavolejte na {phone}.",
+    "retry": "Zkusit znovu"
+  },
+  "privacy": {
+    "title": "Ochrana osobních údajů",
+    "subtitle": "Jaké údaje od vás potřebujeme, proč a kdo se k nim dostane",
+    "whoTitle": "Kdo za údaje odpovídá",
+    "who": "Provozovatel restaurace a penzionu Selský dvůr, Nový Drahov 5, 351 34 Skalná. Napište na info@bauernhof.cz nebo zavolejte na +420 354 542 449.",
+    "whatTitle": "Jaké údaje a proč",
+    "what": "U rezervace jméno, e-mail, telefon, termín, počet osob a vaši poznámku. Bez nich ji nejde vyřídit.\n\nU zprávy nebo dotazu kontakt a text, abychom vám mohli odpovědět. Veřejný dotaz na webu ukážeme bez vašeho e-mailu.\n\nChat si na webu neukládáme. Proti zneužití formulářů si krátce pamatujeme nečitelný otisk adresy připojení.",
+    "sharedTitle": "Komu se dostanou",
+    "shared": "Údaje neprodáváme. Zpracovávají je jen služby, na kterých web běží: Google Firebase (databáze), Vercel (provoz webu), WEDOS (e-mail) a Anthropic (chat a návrhy odpovědí, které vždy kontroluje člověk). Některé z nich mohou údaje zpracovávat i mimo Evropskou unii.",
+    "timeTitle": "Jak dlouho je máme",
+    "time": "Po dobu potřebnou k vyřízení rezervace nebo zprávy a dál jen tehdy, když nám to ukládá zákon, například kvůli účetnictví nebo evidenci ubytovaných.",
+    "cookiesTitle": "Cookies",
+    "cookies": "Web nepoužívá reklamní ani sledovací cookies. Pamatuje si jen zvolený jazyk. Mapu na stránce Kontakt zobrazuje Google, který může použít vlastní cookies.",
+    "rightsTitle": "Vaše práva",
+    "rights": "Můžete se zeptat, jaké údaje o vás máme, a chtít je opravit, vymazat nebo omezit jejich zpracování. Stačí napsat na info@bauernhof.cz. Stížnost můžete podat u Úřadu pro ochranu osobních údajů, www.uoou.gov.cz."
   }
 }

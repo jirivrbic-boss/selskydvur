@@ -20,7 +20,7 @@ service cloud.firestore {
     }
 
     function isOwner() {
-      return isBootstrapOwner() || (signedIn() && hasProfile() && profile().role == 'owner');
+      return signedIn() && hasProfile() && (isBootstrapOwner() || profile().role == 'owner');
     }
 
     // Správce má jen ta oprávnění, která mu hlavní administrátor zaškrtl.
@@ -34,6 +34,7 @@ service cloud.firestore {
     match /users/{userId} {
       allow read: if signedIn() && (request.auth.uid == userId || isOwner());
       allow create: if isBootstrapOwner()
+        && request.auth.token.email_verified == true
         && request.auth.uid == userId
         && request.resource.data.email == request.auth.token.email
         && request.resource.data.role == 'owner';

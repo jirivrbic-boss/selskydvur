@@ -1,14 +1,11 @@
 import { PageHero, PageSection } from "@/components/ui/PageHero";
 import { EventsCalendarLoader } from "@/components/events/EventsCalendarLoader";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { pageMeta } from "@/lib/server/page-meta";
 
 type Props = { params: Promise<{ locale: string }> };
 
-export async function generateMetadata({ params }: Props) {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "events" });
-  return { title: t("title") };
-}
+export const generateMetadata = ({ params }: Props) => pageMeta(params, "events", "/udalosti");
 
 export default async function EventsPage({ params }: Props) {
   const { locale } = await params;

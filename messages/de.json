@@ -243,7 +243,7 @@
     "summary": "Ihre Anfrage",
     "fillIn": "Bitte alle Angaben ausfüllen.",
     "doneTitle": "Ihre Anfrage ist da",
-    "doneText": "Eine Zusammenfassung ging an {email}. Die Reservierung ist noch nicht bestätigt.",
+    "doneText": "Eine Zusammenfassung senden wir an {email}. Die Reservierung ist noch nicht bestätigt.",
     "doneStep": "Innerhalb von 48 Stunden bestätigen wir oder schlagen einen anderen Termin vor.",
     "another": "Weitere Anfrage senden",
     "less": "Weniger",
@@ -271,7 +271,9 @@
     "closedToday": "Heute geschlossen",
     "changedHours": "Geänderte Öffnungszeiten",
     "tooMany": "Zu viele Nachrichten von diesem Anschluss. Versuchen Sie es in einer Stunde oder rufen Sie {phone} an.",
-    "sendFailed": "Senden fehlgeschlagen. Versuchen Sie es erneut oder rufen Sie {phone} an."
+    "sendFailed": "Senden fehlgeschlagen. Versuchen Sie es erneut oder rufen Sie {phone} an.",
+    "privacyNote": "Wir verwenden Ihre Angaben nur zur Bearbeitung Ihrer Anfrage.",
+    "privacyLink": "Datenschutz"
   },
   "news": {
     "title": "Aktuelles",
@@ -342,8 +344,8 @@
     },
     "signature": "Mit freundlichen Grüßen\nSelský dvůr Nový Drahov\nNový Drahov 5, 351 34 Skalná, Tschechien",
     "received": {
-      "subject": "Ihre Anfrage ist eingegangen: {kind}",
-      "body": "Guten Tag,\n\nvielen Dank, Ihre Reservierungsanfrage ist bei uns. Sie ist noch nicht bestätigt, bitte warten Sie auf unsere nächste E-Mail. Wir antworten innerhalb von 48 Stunden.\n\n{summary}\n\nFalls sich etwas ändert, antworten Sie auf diese E-Mail oder rufen Sie {phone} an."
+      "subject": "Ihre Reservierung ist eingegangen und wartet auf Bestätigung: {kind}",
+      "body": "Guten Tag,\n\nvielen Dank, Ihre Reservierung ist bei uns eingegangen. Sie ist noch nicht bestätigt, wir müssen sie zuerst prüfen. Bitte warten Sie auf unsere nächste E-Mail, wir senden sie innerhalb von 48 Stunden.\n\n{summary}\n\nIn der nächsten E-Mail finden Sie die Bestätigung oder einen Vorschlag für einen anderen Termin.\n\nFalls sich etwas ändert, antworten Sie auf diese E-Mail oder rufen Sie {phone} an."
     },
     "confirmed": {
       "subject": "Reservierung bestätigt: {kind}",
@@ -365,5 +367,29 @@
       "subject": "Antwort auf Ihre Frage",
       "body": "Guten Tag,\n\nSie haben uns gefragt: {question}\n\n{answer}\n\nWenn Sie mehr wissen möchten, antworten Sie auf diese E-Mail oder rufen Sie {phone} an."
     }
+  },
+  "notFound": {
+    "title": "Hier ist nichts",
+    "text": "Die Seite ist umgezogen oder die Adresse enthält einen Tippfehler.",
+    "home": "Zur Startseite",
+    "errorTitle": "Etwas ist schiefgegangen",
+    "errorText": "Bitte versuchen Sie es noch einmal. Wenn das nicht hilft, rufen Sie {phone} an.",
+    "retry": "Noch einmal versuchen"
+  },
+  "privacy": {
+    "title": "Datenschutz",
+    "subtitle": "Welche Angaben wir von Ihnen brauchen, warum und wer sie sieht",
+    "whoTitle": "Wer verantwortlich ist",
+    "who": "Der Betreiber von Restaurant und Pension Selský dvůr, Nový Drahov 5, 351 34 Skalná, Tschechien. Schreiben Sie an info@bauernhof.cz oder rufen Sie +420 354 542 449 an.",
+    "whatTitle": "Welche Angaben und warum",
+    "what": "Bei einer Reservierung Name, E-Mail, Telefon, Termin, Personenzahl und Ihre Anmerkung. Ohne sie können wir die Reservierung nicht bearbeiten.\n\nBei einer Nachricht oder Frage Ihren Kontakt und den Text, damit wir antworten können. Eine öffentliche Frage zeigen wir ohne Ihre E-Mail-Adresse.\n\nDen Chat speichern wir nicht. Zum Schutz der Formulare merken wir uns kurzzeitig einen unlesbaren Fingerabdruck Ihrer Verbindungsadresse.",
+    "sharedTitle": "Wer sie sieht",
+    "shared": "Wir verkaufen keine Daten. Verarbeitet werden sie nur von den Diensten, auf denen die Website läuft: Google Firebase (Datenbank), Vercel (Hosting), WEDOS (E-Mail) und Anthropic (Chat und Antwortentwürfe, die immer ein Mensch prüft). Einige davon können Daten auch außerhalb der Europäischen Union verarbeiten.",
+    "timeTitle": "Wie lange wir sie behalten",
+    "time": "So lange, wie es für die Reservierung oder Nachricht nötig ist, und darüber hinaus nur, wenn es das Gesetz verlangt, zum Beispiel für die Buchhaltung oder das Gästeverzeichnis.",
+    "cookiesTitle": "Cookies",
+    "cookies": "Die Website verwendet keine Werbe- oder Tracking-Cookies. Sie merkt sich nur die gewählte Sprache. Die Karte auf der Kontaktseite stammt von Google, das eigene Cookies verwenden kann.",
+    "rightsTitle": "Ihre Rechte",
+    "rights": "Sie können fragen, welche Daten wir über Sie haben, und sie berichtigen, löschen oder einschränken lassen. Schreiben Sie einfach an info@bauernhof.cz. Beschwerden nimmt das tschechische Amt für den Schutz personenbezogener Daten entgegen, www.uoou.gov.cz."
   }
 }

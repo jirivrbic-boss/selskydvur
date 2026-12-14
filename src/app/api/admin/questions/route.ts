@@ -57,7 +57,7 @@ export const POST = handler(async (request) => {
       question: asked.question,
       answer: localize(answer, asked.locale),
     });
-    mailed = await sendMail({ to: asked.email, ...mail });
+    mailed = await sendMail({ to: asked.email, ...mail, heading: true });
   }
   return NextResponse.json({ ok: true, mailed });
 });

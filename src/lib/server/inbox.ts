@@ -127,7 +127,7 @@ export async function syncMail(minIntervalMinutes: number) {
           if (from && !isAutomated(mail, mail.from?.value[0]?.address?.toLowerCase() ?? from)) {
             const inquiry: Inquiry = {
               source: "email",
-              name: sender?.name || from,
+              name: (sender?.name || from).slice(0, 100),
               email: from,
               subject: (mail.subject ?? "").slice(0, 200),
               message: (mail.text ?? "").trim().slice(0, 8000) || "(zpráva bez textu)",

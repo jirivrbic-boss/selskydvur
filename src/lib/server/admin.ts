@@ -2,7 +2,7 @@ import "server-only";
 import { cert, getApps, initializeApp } from "firebase-admin/app";
 import { getAuth } from "firebase-admin/auth";
 import { getFirestore } from "firebase-admin/firestore";
-import { createHash } from "node:crypto";
+import { createHmac } from "node:crypto";
 import { NextResponse } from "next/server";
 import { permissions, type AppUser, type Permission } from "@/types/firestore";
 
@@ -28,7 +28,9 @@ function app() {
     console.error("Chybí FIREBASE_SERVICE_ACCOUNT, viz NASTAVENI.md");
     throw new ApiError(503, "not-configured");
   }
-  return initializeApp({ credential: cert(JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT!)) });
+  // Klíč se často vloží i s uvozovkami z návodu; kvůli nim nemá web přestat fungovat.
+  const key = process.env.FIREBASE_SERVICE_ACCOUNT!.trim().replace(/^'([\s\S]*)'$/, "$1");
+  return initializeApp({ credential: cert(JSON.parse(key)) });
 }
 
 export const db = () => getFirestore(app());
@@ -45,14 +47,17 @@ export async function requireAdmin(request: Request, permission?: Permission | "
   const token = request.headers.get("authorization")?.replace(/^Bearer /, "");
   if (!token) throw new ApiError(401, "unauthenticated");
   const identity = await auth()
-    .verifyIdToken(token)
+    // Druhý parametr odmítne i účet, který byl mezitím zablokovaný nebo změnil heslo.
+    .verifyIdToken(token, true)
     .catch(() => {
       throw new ApiError(401, "unauthenticated");
     });
 
   const profile = (await db().collection("users").doc(identity.uid).get()).data() as AppUser | undefined;
   const bootstrap = process.env.NEXT_PUBLIC_DEFAULT_ADMIN_EMAIL;
-  const isOwner = profile?.role === "owner" || Boolean(bootstrap && identity.email === bootstrap);
+  // Samotná shoda adresy nestačí: kdyby účet zanikl, mohl by si ho na stejný e-mail založit kdokoliv.
+  const isBootstrap = Boolean(bootstrap && identity.email === bootstrap && (profile || identity.email_verified));
+  const isOwner = profile?.role === "owner" || isBootstrap;
   const granted = profile?.role === "admin" ? (profile.permissions ?? []) : [];
   const can = (p: Permission) => isOwner || granted.includes(p);
 
@@ -61,10 +66,20 @@ export async function requireAdmin(request: Request, permission?: Permission | "
   return { uid: identity.uid, email: identity.email ?? "", isOwner, can };
 }
 
+const MAX_BODY = 500_000;
+
+/** Cizí stránka nesmí posílat formuláře jménem návštěvníka a nikdo nesmí server zahltit obřím požadavkem. */
+function checkRequest(request: Request) {
+  if (request.method === "GET") return;
+  if (request.headers.get("sec-fetch-site") === "cross-site") throw new ApiError(403, "forbidden");
+  if (Number(request.headers.get("content-length") ?? 0) > MAX_BODY) throw new ApiError(413, "too-large");
+}
+
 /** Společné zpracování chyb pro všechny API routy. */
 export function handler<Context = unknown>(fn: (request: Request, context: Context) => Promise<Response>) {
   return async (request: Request, context: Context) => {
     try {
+      checkRequest(request);
       return await fn(request, context);
     } catch (error) {
       if (error instanceof ApiError) return NextResponse.json({ error: error.message }, { status: error.status });
@@ -74,10 +89,28 @@ export function handler<Context = unknown>(fn: (request: Request, context: Conte
   };
 }
 
+/** Otisk s tajným klíčem, ze kterého nejde adresu zpětně dopočítat. */
+const fingerprint = (value: string) =>
+  createHmac("sha256", process.env.FIREBASE_SERVICE_ACCOUNT ?? "").update(value).digest("hex").slice(0, 24);
+
 /** Ochrana veřejných formulářů a chatu. Adresa návštěvníka se ukládá jen jako otisk. */
 export async function rateLimit(request: Request, name: string, max: number, windowMinutes: number) {
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0].trim() || "local";
-  await countLimit(`${name}-${createHash("sha256").update(ip).digest("hex").slice(0, 24)}`, max, windowMinutes);
+  // Na Vercelu tyto hlavičky nastavuje jeho síť, návštěvník je podvrhnout nemůže.
+  const ip = request.headers.get("x-real-ip") ?? request.headers.get("x-forwarded-for")?.split(",")[0];
+  await countLimit(`${name}-${fingerprint(ip?.trim() || "local")}`, max, windowMinutes);
+}
+
+/** Formulář posílá potvrzení na zadanou adresu; nikdo s ním nesmí zaplavit cizí schránku. */
+export async function limitRecipient(email: string) {
+  await countLimit(`mail-${fingerprint(email.toLowerCase())}`, 8, 24 * 60);
+}
+
+/** Smaže prošlá počítadla, aby se otisky adres nehromadily. */
+export async function cleanLimits() {
+  const old = await db().collection("limits").where("until", "<", Date.now()).limit(400).get();
+  const batch = db().batch();
+  old.docs.forEach((doc) => batch.delete(doc.ref));
+  await batch.commit();
 }
 
 /** Pevný strop, aby se náklady na AI nedaly vyhnat nahoru z mnoha adres. */

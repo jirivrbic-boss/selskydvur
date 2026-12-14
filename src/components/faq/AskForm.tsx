@@ -3,6 +3,7 @@
 import type { FormEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { HoneyPot } from "@/components/ui/HoneyPot";
+import { PrivacyNote } from "@/components/ui/PrivacyNote";
 import { useSend } from "@/lib/use-send";
 import { faqCategories } from "@/types/firestore";
 
@@ -45,6 +46,7 @@ export function AskForm() {
             <input id="ask-email" name="email" type="email" maxLength={150} autoComplete="email" className="field-input" />
           </div>
           <HoneyPot />
+          <PrivacyNote />
           {error && <p role="alert" className="font-semibold text-brick">{error}</p>}
           <button type="submit" disabled={status === "sending"} className="btn-primary w-full disabled:opacity-60">
             {status === "sending" ? tCommon("sending") : t("submit")}

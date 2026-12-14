@@ -4,14 +4,11 @@ import { ContactMap } from "@/components/contact/ContactMap";
 import { contact } from "@/lib/contact";
 import { OpeningHours } from "@/components/ui/OpeningHours";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { pageMeta } from "@/lib/server/page-meta";
 
 type Props = { params: Promise<{ locale: string }> };
 
-export async function generateMetadata({ params }: Props) {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "contact" });
-  return { title: t("title") };
-}
+export const generateMetadata = ({ params }: Props) => pageMeta(params, "contact", "/kontakt");
 
 export default async function ContactPage({ params }: Props) {
   const { locale } = await params;

@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { MonthCalendar } from "@/components/calendar/MonthCalendar";
 import { Stepper } from "@/components/ui/Stepper";
 import { HoneyPot } from "@/components/ui/HoneyPot";
+import { PrivacyNote } from "@/components/ui/PrivacyNote";
 import { addDays, formatDay, nightsBetween, pragueNow } from "@/lib/dates";
 import { hoursForDate, tableTimes } from "@/lib/hours";
 import { localize } from "@/lib/localized";
@@ -349,6 +350,7 @@ export function ReservationWizard() {
             </div>
             <HoneyPot />
             <p className="text-wood-dark">{tCommon("responseTime")}</p>
+            <PrivacyNote />
             {error && <p role="alert" className="rounded-md bg-brick/10 p-4 font-semibold text-brick">{error}</p>}
             <div className="flex flex-wrap gap-3">
               <button type="button" onClick={back} className="btn-secondary">{t("back")}</button>
