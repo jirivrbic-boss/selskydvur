@@ -210,6 +210,22 @@
 
   .farm-mass path {
     fill: var(--color-paper);
+    fill-opacity: 0.72;
+  }
+
+  .farm-photo {
+    @apply pointer-events-none absolute inset-0 -z-10;
+    opacity: 0.22;
+    filter: sepia(0.4) saturate(0.7);
+    mask-image: linear-gradient(to bottom, transparent 2%, #000 55%, #000 80%, transparent),
+      linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
+    mask-composite: intersect;
+  }
+
+  /* Tichá silueta statku v záhlaví podstránek */
+  .farm-sketch {
+    @apply pointer-events-none absolute bottom-0 left-0 h-auto w-[min(62rem,95%)];
+    opacity: 0.16;
   }
 
   .farm-sign {
