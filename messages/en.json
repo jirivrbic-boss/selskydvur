@@ -20,43 +20,81 @@
     "faq": "Questions"
   },
   "home": {
-    "heroEyebrow": "Restaurant and guesthouse",
-    "heroName": "Selský dvůr Nový Drahov",
     "heroSubtitle": "Home-style Czech cooking, 16 rooms and a yard full of animals in Nový Drahov near Skalná.",
     "ctaReserve": "Book a table",
-    "ctaTrips": "Trips in the area",
-    "ctaGallery": "View gallery",
-    "aboutTitle": "Stop for lunch, stay for the night",
-    "aboutText": "Selský dvůr is a family guesthouse with a restaurant in the peaceful Ore Mountains. We offer traditional Czech cuisine, cozy rooms and space for weddings, celebrations and corporate events.",
-    "aboutText2": "We are on cycling route 2133, just 1 km from the SOOS nature reserve. Cyclists and families will find peace, good food and an authentic farmhouse atmosphere.",
-    "natureTitle": "Mud volcanoes, spas and a cycle route outside the gate",
-    "natureDesc": "The Soos reserve is a kilometre away on foot. Cycle route 2133 passes by, and Františkovy Lázně and Cheb are close.",
     "ctaFinalTitle": "Come and see us",
     "ctaFinalDesc": "Weekends get busy. It is best to book a table or room ahead.",
     "ctaRoom": "Book a room",
-    "ctaWedding": "Enquire about an event",
     "ctaMenu": "See the full menu",
-    "ctaRooms": "Rooms and prices",
     "ctaReviews": "Read more reviews",
-    "archRestaurant": "Restaurant",
-    "archRestaurantDesc": "Czech classics and venison",
-    "archPension": "Guesthouse",
-    "archPensionDesc": "16 rooms, 45 beds",
-    "archWedding": "Weddings and parties",
-    "archWeddingDesc": "Timbered hall and terrace",
-    "archTrips": "Day trips",
-    "archTripsDesc": "Soos is 1 km away",
     "menuTitle": "What we cook",
     "menuDesc": "Roast duck, sirloin in cream sauce, fallow deer medallions. Generous portions with yeast dumplings.",
-    "roomsTitle": "Rooms under the timber roof",
-    "roomsDesc": "Eleven double and five four-bed rooms, each with its own bathroom, fridge, TV and Wi-Fi.",
-    "roomsPrice": "from CZK 850",
-    "roomsPriceNote": "per person and night with breakfast, for stays of 3 nights or more",
-    "weddingTitle": "Weddings, parties and company events",
-    "weddingDesc": "We serve your guests in the timbered hall or outside in the yard. They can stay the night in the guesthouse.",
-    "weddingSeason": "We are often fully booked from 1 May to 14 September, so get in touch early.",
     "reviewsTitle": "Guests on Google rate us {rating} out of 5",
-    "reviewsCount": "{count} ratings in total"
+    "reviewsCount": "{count} ratings in total",
+    "nextDays": "Opening hours for the next 14 days",
+    "reviewPrev": "Previous review",
+    "reviewNext": "Next review",
+    "ctaRoute": "How to get here",
+    "farm": {
+      "hint": "Click any building to look inside.",
+      "drawingLabel": "Drawing of the farmstead, every building can be opened",
+      "deer": {
+        "name": "Fallow deer",
+        "title": "Deer behind the fence",
+        "text": "Our herd of fallow deer grazes on the meadow behind the farm. Their meat goes into venison dishes you won't easily find anywhere else.",
+        "fact": "Venison specialties are on the menu",
+        "cta": "See the menu",
+        "alt": "Fallow deer on the meadow behind the farm"
+      },
+      "pension": {
+        "name": "Guesthouse",
+        "title": "Sixteen rooms under the roof beams",
+        "text": "Eleven double and five four-bed rooms, each with its own bathroom. Breakfast in the morning, and in the evening the kind of quiet you won't find in town.",
+        "fact": "From 850 CZK per person and night with breakfast for stays of 3+ nights",
+        "cta": "Book a room",
+        "alt": "Guesthouse room"
+      },
+      "yard": {
+        "name": "Yard",
+        "title": "A yard full of animals",
+        "text": "Geese and goats wander the yard and children can see them up close. While you eat, they have plenty to watch.",
+        "fact": "You can see the animals from the garden seating",
+        "cta": "Photos of the farm",
+        "alt": "Geese in the farmyard"
+      },
+      "restaurant": {
+        "name": "Restaurant",
+        "title": "A restaurant under timber beams",
+        "text": "Home-style Czech cooking: svíčková, roast duck, fluffy dumplings and honest portions. We cook for guesthouse guests and for anyone passing by.",
+        "fact": "Book a table online in a minute",
+        "cta": "Book a table",
+        "alt": "Restaurant with wooden beams"
+      },
+      "terrace": {
+        "name": "Terrace",
+        "title": "Lunch under the pergola",
+        "text": "On warm days you sit outside under the wooden pergola, looking out over the yard and the flower boxes.",
+        "fact": "A good stop on a cycling trip",
+        "cta": "Book a table",
+        "alt": "Terrace with a wooden pergola"
+      },
+      "hall": {
+        "name": "Hall & weddings",
+        "title": "Weddings and celebrations",
+        "text": "We serve the feast in the beamed hall or outside in the yard. Your guests can stay overnight in the guesthouse.",
+        "fact": "From 1 May to 14 September dates fill up early",
+        "cta": "Ask about a wedding or party",
+        "alt": "Hall set for a feast"
+      },
+      "trips": {
+        "name": "Trips",
+        "title": "Soos is a kilometre from the gate",
+        "text": "Cycle route no. 2133 passes the farm. Walk to the mud volcanoes of the Soos reserve, or drive to Františkovy Lázně or Cheb in minutes.",
+        "fact": "Ideas for walkers, cyclists and families",
+        "cta": "Trips nearby",
+        "alt": "Signpost to the Soos reserve"
+      }
+    }
   },
   "pension": {
     "title": "Guesthouse",

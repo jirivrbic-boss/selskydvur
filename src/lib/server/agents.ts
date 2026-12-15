@@ -49,6 +49,17 @@ async function siteFacts() {
     const tree = messages[namespace];
     return keys.map((key) => (typeof tree === "object" ? tree[key] : "")).join("\n");
   };
+  /** Texty z kresleného statku na úvodu: popis a doplňující věta. */
+  const farm = (...spots: string[]) => {
+    const home = messages.home;
+    const tree = typeof home === "object" ? home.farm : undefined;
+    return spots
+      .map((spot) => {
+        const node = typeof tree === "object" ? tree[spot] : undefined;
+        return typeof node === "object" ? `${node.text} ${node.fact}.` : "";
+      })
+      .join("\n");
+  };
 
   return [
     `KONTAKT\n${contact.street}, ${contact.city}\nPevná linka: ${contact.phone}\nE-mail: ${contact.email}`,
@@ -63,8 +74,9 @@ async function siteFacts() {
     `PENZION\n${text("pension", "capacityText", "checkInOut", "amenitiesList", "bikes", "commonRoom")}\n${pension.rooms
       .map((r) => `${r.name.cs}: ${r.beds} lůžka, celkem ${r.count} pokojů`)
       .join("\n")}\nCeník:\n${pension.prices.map((p) => `${p.label.cs}: ${p.price.cs}`).join("\n")}`,
-    `SVATBY A AKCE\n${text("home", "weddingDesc", "weddingSeason")}\n${text("reservation", "weddingNote")}`,
-    `OKOLÍ A CESTA\n${text("home", "aboutText2", "natureDesc")}\n${text("contact", "directionsText")}`,
+    `STATEK\n${farm("deer", "yard", "terrace")}`,
+    `SVATBY A AKCE\n${farm("hall")}\n${text("reservation", "weddingNote")}`,
+    `OKOLÍ A CESTA\n${farm("trips")}\n${text("contact", "directionsText")}`,
     `JÍDELNÍ LÍSTEK (Kč, čísla v závorce jsou alergeny)\n${menu
       .map((s) => `${s.title.cs}: ${s.items.map((i) => `${i.name.cs} ${i.price}${i.allergens?.length ? ` (${i.allergens.join(",")})` : ""}`).join("; ")}`)
       .join("\n")}`,

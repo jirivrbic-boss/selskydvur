@@ -20,43 +20,81 @@
     "faq": "Fragen"
   },
   "home": {
-    "heroEyebrow": "Restaurant und Pension",
-    "heroName": "Selský dvůr Nový Drahov",
     "heroSubtitle": "Böhmische Hausmannskost, 16 Zimmer und ein Hof mit Tieren in Nový Drahov bei Skalná.",
     "ctaReserve": "Tisch reservieren",
-    "ctaTrips": "Ausflüge in der Umgebung",
-    "ctaGallery": "Galerie ansehen",
-    "aboutText2": "Wir liegen an der Radstrecke 2133, nur 1 km vom Naturschutzgebiet SOOS. Radfahrer und Familien finden bei uns Ruhe, gutes Essen und authentische Atmosphäre.",
-    "natureTitle": "Schlammvulkane, Kurorte und ein Radweg vor dem Tor",
-    "natureDesc": "Das Naturreservat Soos liegt einen Kilometer entfernt. Der Radweg Nr. 2133 führt vorbei, Franzensbad und Eger sind nah.",
     "ctaFinalTitle": "Besuchen Sie uns",
     "ctaFinalDesc": "Am Wochenende ist es oft voll. Reservieren Sie Tisch oder Zimmer am besten im Voraus.",
-    "aboutTitle": "Zum Mittagessen kommen, über Nacht bleiben",
-    "aboutText": "Selský dvůr ist eine Familienpension mit Restaurant in der ruhigen Umgebung der Erzgebirge. Wir bieten traditionelle tschechische Küche, gemütliche Zimmer und Räume für Hochzeiten, Feiern und Firmenveranstaltungen.",
     "ctaRoom": "Zimmer reservieren",
-    "ctaWedding": "Feier anfragen",
     "ctaMenu": "Ganze Speisekarte",
-    "ctaRooms": "Zimmer und Preise",
     "ctaReviews": "Weitere Bewertungen lesen",
-    "archRestaurant": "Restaurant",
-    "archRestaurantDesc": "Böhmische Küche und Wild",
-    "archPension": "Pension",
-    "archPensionDesc": "16 Zimmer, 45 Betten",
-    "archWedding": "Hochzeiten und Feiern",
-    "archWeddingDesc": "Balkensaal und Terrasse",
-    "archTrips": "Ausflüge",
-    "archTripsDesc": "1 km bis zum Soos",
     "menuTitle": "Was bei uns gekocht wird",
     "menuDesc": "Entenbraten, Lendenbraten in Sahnesauce, Dammhirschmedaillons. Große Portionen mit Hefeknödeln.",
-    "roomsTitle": "Zimmer unter dem Holzgebälk",
-    "roomsDesc": "Elf Doppelzimmer und fünf Vierbettzimmer mit eigenem Bad, Kühlschrank, Fernseher und WLAN.",
-    "roomsPrice": "ab 850 CZK",
-    "roomsPriceNote": "pro Person und Nacht mit Frühstück, ab 3 Nächten",
-    "weddingTitle": "Hochzeiten, Feiern und Firmenveranstaltungen",
-    "weddingDesc": "Wir bewirten Ihre Gäste im Saal mit Holzbalken oder draußen im Hof. Übernachten können sie gleich in der Pension.",
-    "weddingSeason": "Vom 1. 5. bis 14. 9. sind wir oft ausgebucht. Melden Sie sich bitte frühzeitig.",
     "reviewsTitle": "Gäste bewerten uns auf Google mit {rating} von 5",
-    "reviewsCount": "Insgesamt {count} Bewertungen"
+    "reviewsCount": "Insgesamt {count} Bewertungen",
+    "nextDays": "Öffnungszeiten der nächsten 14 Tage",
+    "reviewPrev": "Vorherige Bewertung",
+    "reviewNext": "Nächste Bewertung",
+    "ctaRoute": "Anfahrt",
+    "farm": {
+      "hint": "Klicken Sie auf ein Gebäude und schauen Sie hinein.",
+      "drawingLabel": "Zeichnung des Bauernhofs, jedes Gebäude lässt sich öffnen",
+      "deer": {
+        "name": "Damwild",
+        "title": "Damhirsche hinter dem Zaun",
+        "text": "Auf der Wiese hinter dem Hof weidet unsere Damwildherde. Aus ihrem Fleisch kochen wir Wildspezialitäten, die Sie anderswo kaum bekommen.",
+        "fact": "Damwildspezialitäten stehen auf der Speisekarte",
+        "cta": "Speisekarte ansehen",
+        "alt": "Damwild auf der Wiese hinter dem Hof"
+      },
+      "pension": {
+        "name": "Pension",
+        "title": "Sechzehn Zimmer unter dem Dach",
+        "text": "Elf Doppel- und fünf Vierbettzimmer, alle mit eigenem Bad. Morgens Frühstück, abends eine Ruhe, die man in der Stadt nicht findet.",
+        "fact": "Ab 850 CZK pro Person und Nacht mit Frühstück ab 3 Nächten",
+        "cta": "Zimmer buchen",
+        "alt": "Zimmer in der Pension"
+      },
+      "yard": {
+        "name": "Hof",
+        "title": "Ein Hof voller Tiere",
+        "text": "Gänse und Ziegen laufen über den Hof, Kinder können sie aus der Nähe sehen. Während Sie essen, ist für Unterhaltung gesorgt.",
+        "fact": "Die Tiere sehen Sie auch vom Gartenplatz aus",
+        "cta": "Fotos vom Hof",
+        "alt": "Gänse auf dem Bauernhof"
+      },
+      "restaurant": {
+        "name": "Restaurant",
+        "title": "Restaurant unter Holzbalken",
+        "text": "Böhmische Hausmannskost: Lendenbraten, Ente, Hefeknödel und ehrliche Portionen. Wir kochen für Pensionsgäste und für alle, die vorbeikommen.",
+        "fact": "Tisch online in einer Minute reservieren",
+        "cta": "Tisch reservieren",
+        "alt": "Restaurant mit Holzbalken"
+      },
+      "terrace": {
+        "name": "Terrasse",
+        "title": "Mittagessen unter der Pergola",
+        "text": "An warmen Tagen sitzen Sie draußen unter der Holzpergola mit Blick auf den Hof und die Blumenkästen.",
+        "fact": "Ein guter Halt auf der Radtour",
+        "cta": "Tisch reservieren",
+        "alt": "Terrasse mit Holzpergola"
+      },
+      "hall": {
+        "name": "Saal & Hochzeiten",
+        "title": "Hochzeiten und Feiern",
+        "text": "Das Festessen richten wir im Saal mit Holzbalken oder draußen im Hof aus. Ihre Gäste können gleich in der Pension übernachten.",
+        "fact": "Vom 1. 5. bis 14. 9. sind Termine früh vergeben",
+        "cta": "Hochzeit oder Feier anfragen",
+        "alt": "Für ein Festessen gedeckter Saal"
+      },
+      "trips": {
+        "name": "Ausflüge",
+        "title": "Soos liegt einen Kilometer vom Tor",
+        "text": "Am Hof führt der Radweg Nr. 2133 vorbei. Zu Fuß erreichen Sie die Schlammvulkane im Naturreservat Soos, mit dem Auto sind Sie gleich in Franzensbad oder Cheb.",
+        "fact": "Tipps für Wanderer, Radfahrer und Familien",
+        "cta": "Ausflüge in der Umgebung",
+        "alt": "Wegweiser zum Naturreservat Soos"
+      }
+    }
   },
   "pension": {
     "title": "Pension",

@@ -1,21 +1,20 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { hasLocale } from "next-intl";
 import { notFound } from "next/navigation";
-import Image from "next/image";
 import { Link, routing } from "@/i18n/routing";
-import { HomeHero } from "@/components/home/HomeHero";
-import { PageSection } from "@/components/ui/PageHero";
 import { contact } from "@/lib/contact";
-import { NewsStrip } from "@/components/news/NewsStrip";
-import { getMenu } from "@/lib/server/public-data";
-import { getFeaturedDishes } from "@/lib/menu-data";
+import { formatDay, pragueNow } from "@/lib/dates";
+import { localize } from "@/lib/localized";
+import { getHours, getMenu, getNews } from "@/lib/server/public-data";
 import { googleReviews, reviewsSummary } from "@/lib/reviews-data";
 import { languageVersions } from "@/lib/pages";
 import { BusinessData } from "@/components/home/BusinessData";
+import { FarmPanorama } from "@/components/home/FarmPanorama";
+import { DaysStrip } from "@/components/home/DaysStrip";
+import { MenuTabs } from "@/components/home/MenuTabs";
+import { ReviewQuotes } from "@/components/home/ReviewQuotes";
 
 type Props = { params: Promise<{ locale: string }> };
-
-const quotedReviews = ["dita-kolouchova", "martin-noha", "muzeum-techniky"];
 
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
@@ -32,183 +31,122 @@ export default async function HomePage({ params }: Props) {
   // Adresy jako /favicon.ico sem spadnou místo jazyka a patří na 404.
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
-  const t = await getTranslations("home");
-  const menu = await getMenu();
-  const reviews = googleReviews.filter((r) => quotedReviews.includes(r.id));
+  const [t, tNews, tRestaurant, menu, hours, news] = await Promise.all([
+    getTranslations("home"),
+    getTranslations("news"),
+    getTranslations("restaurant"),
+    getMenu(),
+    getHours(),
+    getNews(),
+  ]);
+  const reviews = googleReviews.filter((r) => r.rating === 5 && r.text.length < 230);
+  const latest = [...news].sort((a, b) => Number(b.pinned) - Number(a.pinned)).slice(0, 3);
 
   return (
     <>
       <BusinessData description={t("heroSubtitle")} />
-      <HomeHero />
 
-      <NewsStrip locale={locale} />
-
-      <PageSection className="md:py-28">
-        <div className="grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
-          <h2 className="section-title">{t("aboutTitle")}</h2>
-          <div className="space-y-5 text-lg text-wood-dark">
-            <p>{t("aboutText")}</p>
-            <p>{t("aboutText2")}</p>
-          </div>
-        </div>
-      </PageSection>
-
-      <div className="relative h-64 sm:h-80 md:h-[34rem]">
-        <Image
-          src="/Fotky/Exterier_Dvur/nove-7-scaled.jpg"
-          alt=""
-          fill
-          className="object-cover object-[50%_62%]"
-          sizes="100vw"
-        />
-      </div>
-
-      <PageSection className="md:py-28">
-        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
-          <div>
-            <h2 className="section-title">{t("menuTitle")}</h2>
-            <p className="section-lead">{t("menuDesc")}</p>
-            <ul className="mt-8">
-              {getFeaturedDishes(menu).map((dish) => (
-                <li key={dish.name.cs} className="flex items-baseline gap-3 py-2.5 font-serif text-lg sm:text-xl">
-                  <span>{locale === "de" ? dish.de : (dish.name[locale] ?? dish.name.cs)}</span>
-                  <span className="min-w-6 flex-1 border-b-2 border-dotted border-wood-light" aria-hidden />
-                  <span className="whitespace-nowrap font-semibold text-olive">{dish.price} Kč</span>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/restaurace" className="btn-primary">
-                {t("ctaMenu")}
-              </Link>
-              <Link href="/rezervace" className="btn-secondary">
-                {t("ctaReserve")}
-              </Link>
-            </div>
-          </div>
-          <div className="relative aspect-[4/3] lg:aspect-[4/5]">
-            <Image
-              src="/Fotky/Interier_Restaurace/nove-23-scaled-2.jpg"
-              alt=""
-              fill
-              className="rounded-md object-cover"
-              sizes="(max-width: 1024px) 100vw, 600px"
-            />
-          </div>
-        </div>
-      </PageSection>
-
-      <section className="bg-paper">
-        <PageSection className="md:py-28">
-          <div className="grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
-            <div className="grid grid-cols-2 gap-3 sm:gap-4">
-              <div className="relative col-span-2 aspect-[16/10]">
-                <Image
-                  src="/Fotky/Penzion_Pokoje/aDSC_0919.jpg"
-                  alt=""
-                  fill
-                  className="rounded-md object-cover"
-                  sizes="(max-width: 1024px) 100vw, 720px"
-                />
-              </div>
-              {["aDSC_0936.jpg", "aDSC_0908.jpg"].map((file) => (
-                <div key={file} className="relative aspect-[3/2]">
-                  <Image
-                    src={`/Fotky/Penzion_Pokoje/${file}`}
-                    alt=""
-                    fill
-                    className="rounded-md object-cover"
-                    sizes="(max-width: 1024px) 50vw, 360px"
-                  />
-                </div>
-              ))}
-            </div>
-            <div className="self-center">
-              <h2 className="section-title">{t("roomsTitle")}</h2>
-              <p className="section-lead">{t("roomsDesc")}</p>
-              <p className="mt-8 font-serif text-4xl font-semibold text-olive">{t("roomsPrice")}</p>
-              <p className="mt-1 max-w-[34ch] text-wood-dark">{t("roomsPriceNote")}</p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Link href="/rezervace?typ=pokoj" className="btn-primary">
+      <FarmPanorama
+        intro={
+          <div className="mx-auto grid max-w-7xl gap-8 px-5 pb-4 pt-12 md:pt-16 lg:grid-cols-[auto_1fr] lg:items-end lg:gap-16">
+            <h1 className="text-[3.3rem] font-semibold leading-[0.92] tracking-[-0.025em] text-wood-deep sm:text-8xl xl:text-[8.4rem]">
+              Selský dvůr
+              <br />
+              Nový Drahov
+            </h1>
+            <div className="max-w-md lg:justify-self-end lg:pb-3">
+              <p className="font-serif text-xl italic leading-relaxed text-wood-dark">{t("heroSubtitle")}</p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Link href="/rezervace" className="btn-primary">
+                  {t("ctaReserve")}
+                </Link>
+                <Link href="/rezervace?typ=pokoj" className="btn-secondary">
                   {t("ctaRoom")}
                 </Link>
-                <Link href="/penzion" className="btn-secondary">
-                  {t("ctaRooms")}
-                </Link>
               </div>
+              <p className="mt-6 text-wood-dark">{t("farm.hint")}</p>
             </div>
           </div>
-        </PageSection>
+        }
+      />
+
+      <section id="oteviraci-doba" className="scroll-mt-24 border-t border-ochre bg-cream">
+        <div className="mx-auto max-w-7xl px-5 py-16 md:py-24">
+          <DaysStrip hours={hours} serverDate={pragueNow().date} />
+
+          <div className="mt-16 grid gap-8 lg:grid-cols-[16rem_1fr] lg:gap-14">
+            <div>
+              <h2 className="text-3xl font-semibold md:text-4xl">{tNews("title")}</h2>
+              <Link href="/aktuality" className="text-link mt-3 inline-block">
+                {tNews("all")}
+              </Link>
+            </div>
+            {latest.length > 0 ? (
+              <ul className="grid gap-8 md:grid-cols-3">
+                {latest.map((item) => (
+                  <li key={item.id}>
+                    <Link href={`/aktuality#${item.id}`} className="group block border-t-2 border-wood-deep pt-4">
+                      <time dateTime={item.date} className="text-sm text-wood-dark">
+                        {formatDay(item.date, locale)}
+                      </time>
+                      <span className="mt-1 block font-serif text-2xl font-semibold leading-tight group-hover:text-olive">
+                        {localize(item.title, locale)}
+                      </span>
+                      <span className="mt-2 line-clamp-4 block whitespace-pre-line text-wood-dark">{localize(item.body, locale)}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="border-t-2 border-wood-deep pt-4 text-lg text-wood-dark">{tNews("empty")}</p>
+            )}
+          </div>
+        </div>
       </section>
 
-      <PageSection className="md:py-28">
-        <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
+      <section className="bg-paper">
+        <div className="mx-auto max-w-7xl px-5 py-16 md:py-24">
+          <div className="grid gap-4 lg:grid-cols-[16rem_1fr] lg:gap-14">
+            <span aria-hidden className="hidden lg:block" />
+            <div>
+              <h2 className="section-title">{t("menuTitle")}</h2>
+              <p className="section-lead">{t("menuDesc")}</p>
+            </div>
+          </div>
+          <div className="mt-10">
+            <MenuTabs sections={menu} label={t("menuTitle")} />
+          </div>
+          <div className="mt-10 flex flex-wrap gap-3 lg:pl-[17.5rem]">
+            <Link href="/restaurace" className="btn-primary">
+              {t("ctaMenu")}
+            </Link>
+            <a href={`/api/menu?lang=${locale}`} download className="btn-secondary">
+              {tRestaurant("menuDownload")}
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-cream">
+        <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 md:py-24 lg:grid-cols-[16rem_1fr] lg:gap-14">
           <div>
-            <h2 className="section-title">{t("weddingTitle")}</h2>
-            <p className="section-lead">{t("weddingDesc")}</p>
-            <p className="mt-4 max-w-[60ch] text-wood-dark">{t("weddingSeason")}</p>
-            <Link href="/rezervace?typ=svatba" className="btn-primary mt-8">
-              {t("ctaWedding")}
+            <p className="font-serif text-7xl font-semibold leading-none text-olive">
+              {reviewsSummary.average.toLocaleString(locale)}
+            </p>
+            <p className="mt-3 text-lg text-wood-dark">
+              {t("reviewsTitle", { rating: reviewsSummary.average.toLocaleString(locale) })}.{" "}
+              {t("reviewsCount", { count: reviewsSummary.total.toLocaleString(locale) })}.
+            </p>
+            <Link href="/recenze" className="text-link mt-4 inline-block">
+              {t("ctaReviews")}
             </Link>
           </div>
-          <div className="relative aspect-[3/2] max-lg:order-first">
-            <Image
-              src="/Fotky/Akce/aDSC_0844-2.jpg"
-              alt=""
-              fill
-              className="rounded-md object-cover"
-              sizes="(max-width: 1024px) 100vw, 720px"
-            />
-          </div>
-        </div>
-      </PageSection>
-
-      <section className="grid bg-forest text-cream lg:grid-cols-2">
-        <div className="relative min-h-72 lg:min-h-[34rem]">
-          <Image
-            src="/Fotky/Exterier_Dvur/nove-17-scaled.jpg"
-            alt=""
-            fill
-            className="object-cover"
-            sizes="(max-width: 1024px) 100vw, 50vw"
-          />
-        </div>
-        <div className="self-center px-5 py-14 lg:max-w-[40rem] lg:px-16">
-          <h2 className="section-title">{t("natureTitle")}</h2>
-          <p className="section-lead text-cream/90">{t("natureDesc")}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/vylety" className="btn-secondary btn-light">
-              {t("ctaTrips")}
-            </Link>
-            <Link href="/galerie" className="btn-secondary btn-light">
-              {t("ctaGallery")}
-            </Link>
-          </div>
+          <ReviewQuotes reviews={reviews} />
         </div>
       </section>
-
-      <PageSection className="md:py-28">
-        <h2 className="section-title max-w-3xl">
-          {t("reviewsTitle", { rating: reviewsSummary.average.toLocaleString(locale) })}
-        </h2>
-        <p className="section-lead">{t("reviewsCount", { count: reviewsSummary.total.toLocaleString(locale) })}</p>
-        <div className="mt-12 grid gap-10 md:grid-cols-3 md:gap-12">
-          {reviews.map((review) => (
-            <figure key={review.id}>
-              <blockquote lang="cs" className="font-serif text-xl leading-snug sm:text-2xl sm:leading-snug">
-                „{review.text}“
-              </blockquote>
-              <figcaption className="mt-4 text-wood-dark">{review.author}</figcaption>
-            </figure>
-          ))}
-        </div>
-        <Link href="/recenze" className="text-link mt-10 inline-block">
-          {t("ctaReviews")}
-        </Link>
-      </PageSection>
 
       <section className="bg-paper-dark">
-        <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 md:grid-cols-2 md:items-center md:py-24">
+        <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 md:grid-cols-2 md:items-end md:py-24">
           <div>
             <h2 className="section-title">{t("ctaFinalTitle")}</h2>
             <p className="mt-4 max-w-[45ch] text-xl">{t("ctaFinalDesc")}</p>
@@ -216,8 +154,8 @@ export default async function HomePage({ params }: Props) {
               <Link href="/rezervace" className="btn-primary">
                 {t("ctaReserve")}
               </Link>
-              <Link href="/rezervace?typ=pokoj" className="btn-secondary">
-                {t("ctaRoom")}
+              <Link href="/kontakt" className="btn-secondary">
+                {t("ctaRoute")}
               </Link>
             </div>
           </div>

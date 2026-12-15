@@ -20,43 +20,81 @@
     "faq": "Dotazy"
   },
   "home": {
-    "heroEyebrow": "Restaurace a penzion",
-    "heroName": "Selský dvůr Nový Drahov",
     "heroSubtitle": "Domácí česká kuchyně, 16 pokojů a dvůr se zvířaty v Novém Drahově u Skalné.",
     "ctaReserve": "Rezervovat stůl",
-    "ctaTrips": "Výlety do okolí",
-    "ctaGallery": "Prohlédnout galerii",
-    "aboutTitle": "Statek, kde se zastavíte na oběd a zůstanete přes noc",
-    "aboutText": "Selský dvůr je rodinný penzion s restaurací v klidném prostředí Krušných hor. Nabízíme tradiční českou kuchyni, útulné pokoje a prostor pro svatby, oslavy i firemní akce.",
-    "aboutText2": "Nacházíme se na cyklostezce č. 2133, jen 1 km od přírodní rezervace SOOS. Cyklisté i rodiny s dětmi u nás najdou klid, dobré jídlo a autentickou atmosféru franckých statků.",
-    "natureTitle": "Bahenní sopky, lázně a cyklostezka za vraty",
-    "natureDesc": "Rezervace Soos je kilometr pěšky. Kolem vede cyklostezka č. 2133 a do Františkových Lázní i Chebu je to kousek.",
     "ctaFinalTitle": "Zastavte se u nás",
     "ctaFinalDesc": "O víkendech bývá plno. Stůl nebo pokoj si raději rezervujte předem.",
     "ctaRoom": "Rezervovat pokoj",
-    "ctaWedding": "Poptat svatbu nebo oslavu",
     "ctaMenu": "Celý jídelní lístek",
-    "ctaRooms": "Pokoje a ceník",
     "ctaReviews": "Číst další recenze",
-    "archRestaurant": "Restaurace",
-    "archRestaurantDesc": "Česká klasika a zvěřina",
-    "archPension": "Penzion",
-    "archPensionDesc": "16 pokojů, 45 lůžek",
-    "archWedding": "Svatby a oslavy",
-    "archWeddingDesc": "Trámový sál i terasa",
-    "archTrips": "Výlety",
-    "archTripsDesc": "Soos je 1 km odtud",
     "menuTitle": "Co se u nás vaří",
     "menuDesc": "Kachna, svíčková, dančí medailonky. Porce jsou poctivé a knedlík kynutý.",
-    "roomsTitle": "Pokoje pod dřevěným krovem",
-    "roomsDesc": "Jedenáct dvoulůžkových a pět čtyřlůžkových pokojů s vlastní koupelnou, ledničkou, televizí a Wi-Fi.",
-    "roomsPrice": "od 850 Kč",
-    "roomsPriceNote": "za osobu a noc se snídaní při pobytu na 3 a více nocí",
-    "weddingTitle": "Svatby, oslavy a firemní akce",
-    "weddingDesc": "Hostinu připravíme v sále s dřevěnými trámy nebo venku na dvoře. Hosté mohou rovnou přespat v penzionu.",
-    "weddingSeason": "V sezóně od 1. 5. do 14. 9. bývá obsazeno, ozvěte se proto s předstihem.",
     "reviewsTitle": "Hosté nám na Googlu dávají {rating} z 5",
-    "reviewsCount": "Celkem {count} hodnocení"
+    "reviewsCount": "Celkem {count} hodnocení",
+    "nextDays": "Otevírací doba na příštích 14 dní",
+    "reviewPrev": "Předchozí recenze",
+    "reviewNext": "Další recenze",
+    "ctaRoute": "Jak k nám dojet",
+    "farm": {
+      "hint": "Klikněte na kteroukoli budovu a podívejte se dovnitř.",
+      "drawingLabel": "Kreslený statek, každá budova se dá otevřít",
+      "deer": {
+        "name": "Daňci",
+        "title": "Daňci za plotem",
+        "text": "Na louce za statkem se pase naše stádo daňků. Z jejich masa vaříme dančí speciality, které jinde jen tak neochutnáte.",
+        "fact": "Dančí speciality najdete na jídelním lístku",
+        "cta": "Prohlédnout jídelní lístek",
+        "alt": "Daňci na louce za statkem"
+      },
+      "pension": {
+        "name": "Penzion",
+        "title": "Šestnáct pokojů pod krovem",
+        "text": "Jedenáct dvoulůžkových a pět čtyřlůžkových pokojů s vlastní koupelnou. Ráno snídaně, večer ticho, jaké ve městě nenajdete.",
+        "fact": "Od 850 Kč za osobu a noc se snídaní při pobytu na 3 a více nocí",
+        "cta": "Rezervovat pokoj",
+        "alt": "Pokoj v penzionu"
+      },
+      "yard": {
+        "name": "Dvůr",
+        "title": "Dvůr plný zvířat",
+        "text": "Po dvoře chodí husy a kozy a děti si je můžou prohlédnout zblízka. Zatímco vy obědváte, mají o zábavu postaráno.",
+        "fact": "Zvířata uvidíte i ze zahrádky",
+        "cta": "Fotky ze statku",
+        "alt": "Husy na dvoře statku"
+      },
+      "restaurant": {
+        "name": "Restaurace",
+        "title": "Restaurace pod trámy",
+        "text": "Domácí česká kuchyně: svíčková, kachna, kynuté knedlíky a poctivé porce. Vaříme pro hosty penzionu i pro každého, kdo jede kolem.",
+        "fact": "Stůl si zarezervujete online za minutu",
+        "cta": "Rezervovat stůl",
+        "alt": "Restaurace s dřevěnými trámy"
+      },
+      "terrace": {
+        "name": "Terasa",
+        "title": "Oběd pod pergolou",
+        "text": "V teplých dnech se sedí venku pod dřevěnou pergolou, s výhledem na dvůr a kytky v truhlících.",
+        "fact": "Dobrá zastávka na cyklovýletu",
+        "cta": "Rezervovat stůl",
+        "alt": "Terasa s dřevěnou pergolou"
+      },
+      "hall": {
+        "name": "Sál a svatby",
+        "title": "Svatby a oslavy",
+        "text": "Hostinu připravíme v sále s dřevěnými trámy nebo venku na dvoře. Hosté mohou rovnou přespat v penzionu.",
+        "fact": "V sezóně od 1. 5. do 14. 9. bývá brzy obsazeno",
+        "cta": "Poptat svatbu nebo oslavu",
+        "alt": "Sál připravený na hostinu"
+      },
+      "trips": {
+        "name": "Výlety",
+        "title": "Soos je kilometr od vrat",
+        "text": "Kolem statku vede cyklostezka č. 2133. Pěšky dojdete k bahenním sopkám v rezervaci Soos, autem jste hned ve Františkových Lázních nebo v Chebu.",
+        "fact": "Tipy pro pěší, cyklisty i rodiny s dětmi",
+        "cta": "Výlety do okolí",
+        "alt": "Rozcestník k rezervaci Soos"
+      }
+    }
   },
   "pension": {
     "title": "Penzion",
