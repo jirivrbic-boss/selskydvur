@@ -210,15 +210,15 @@
 
   .farm-mass path {
     fill: var(--color-paper);
-    fill-opacity: 0.72;
   }
 
+  /* Fotka dvora jen jako vzdálená krajina za statkem: rozostřená, tlumená, končí nad zemí */
   .farm-photo {
     @apply pointer-events-none absolute inset-0 -z-10;
-    opacity: 0.22;
-    filter: sepia(0.4) saturate(0.7);
-    mask-image: linear-gradient(to bottom, transparent 2%, #000 55%, #000 80%, transparent),
-      linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
+    opacity: 0.14;
+    filter: sepia(0.5) saturate(0.6) blur(2px);
+    mask-image: linear-gradient(to bottom, transparent 4%, #000 38%, #000 60%, transparent 88%),
+      linear-gradient(to right, transparent, #000 15%, #000 85%, transparent);
     mask-composite: intersect;
   }
 
