@@ -12,6 +12,8 @@ import { faqCategories, type Draft, type FaqCategory, type Localized } from "@/t
 import type { Locale } from "@/i18n/config";
 
 const MODEL = "claude-opus-5-5";
+/** Chat pro hosty: krátké odpovědi z podkladů webu zvládne levný a rychlý model. */
+const CHAT_MODEL = "claude-haiku-5-5";
 /** Když bezpečnostní filtr modelu odmítne běžný dotaz, API ho samo předá náhradnímu modelu. */
 const FALLBACK = { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" } as const;
 
@@ -232,11 +234,10 @@ export type ChatTurn = { role: "user" | "assistant"; content: string };
 
 /** Průvodce v živém chatu na webu. */
 export async function chatStream(turns: ChatTurn[], locale: Locale) {
+  // Haiku nemá náhradní model při odmítnutí; odmítnutí chat pozná a nabídne telefon.
   return ai().beta.messages.stream({
-    model: MODEL,
+    model: CHAT_MODEL,
     max_tokens: 4000,
-    ...FALLBACK,
-    betas: [...FALLBACK.betas],
     system: [
       { type: "text", text: `${houseRules}\n\n${await siteFacts()}`, cache_control: { type: "ephemeral" } },
       {
