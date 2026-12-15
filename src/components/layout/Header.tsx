@@ -47,7 +47,7 @@ export function Header() {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   className={`border-b-[3px] py-1 text-[0.95rem] font-medium transition-colors hover:border-ochre ${
-                    active ? "border-brick" : "border-transparent"
+                    active ? "border-olive" : "border-transparent"
                   }`}
                 >
                   {t(item.key)}
@@ -93,7 +93,7 @@ export function Header() {
                   onClick={() => setMobileOpen(false)}
                   aria-current={pathname === item.href ? "page" : undefined}
                   className={`block py-3 font-serif text-2xl font-semibold ${
-                    pathname === item.href ? "text-brick" : ""
+                    pathname === item.href ? "text-olive" : ""
                   }`}
                 >
                   {t(item.key)}
@@ -145,7 +145,7 @@ function LanguageDropdown() {
         aria-expanded={open}
         aria-label={`${t("language")}: ${localeNames[current]}`}
       >
-        {current === "uk" ? "UA" : current.toUpperCase()}
+        {current.toUpperCase()}
         <svg className={`h-4 w-4 transition ${open ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden>
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
         </svg>

@@ -24,7 +24,7 @@ export function ReviewsSummary() {
                 <span className="text-sm text-wood-dark">{stars}</span>
                 <div className="h-2.5 overflow-hidden rounded-full bg-paper-dark">
                   <div
-                    className="h-full rounded-full bg-ochre transition-all"
+                    className="h-full rounded-full bg-olive transition-all"
                     style={{ width }}
                   />
                 </div>

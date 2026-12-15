@@ -16,7 +16,6 @@ const localized = z.object({
   cs: z.string().trim().min(1).max(3000),
   en: z.string().trim().max(3000).optional(),
   de: z.string().trim().max(3000).optional(),
-  uk: z.string().trim().max(3000).optional(),
 });
 const id = z.string().min(1).max(60);
 const schema = z.discriminatedUnion("action", [

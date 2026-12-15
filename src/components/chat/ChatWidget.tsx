@@ -99,7 +99,7 @@ export function ChatWidget() {
           aria-label={t("title")}
           className="rise-in fixed inset-x-0 bottom-0 z-50 flex h-[85dvh] flex-col overflow-hidden rounded-t-xl border-2 border-wood-deep bg-cream shadow-2xl sm:inset-x-auto sm:bottom-20 sm:right-4 sm:h-[34rem] sm:max-h-[calc(100dvh-7rem)] sm:w-[25rem] sm:rounded-xl"
         >
-          <header className="flex items-start justify-between gap-3 bg-ochre px-5 py-4">
+          <header className="flex items-start justify-between gap-3 bg-paper-dark px-5 py-4">
             <div>
               <h2 className="text-2xl font-semibold">{t("title")}</h2>
               <p className="text-sm">{t("ai")}</p>

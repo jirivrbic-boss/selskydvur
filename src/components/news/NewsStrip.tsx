@@ -1,12 +1,12 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/routing";
 import { TodayHours } from "@/components/news/TodayHours";
-import { addDays, formatDay, pragueNow } from "@/lib/dates";
-import { upcomingExceptions } from "@/lib/hours";
+import { HoursTable } from "@/components/ui/OpeningHours";
+import { formatDay, pragueNow } from "@/lib/dates";
 import { localize } from "@/lib/localized";
 import { getHours, getNews } from "@/lib/server/public-data";
 
-/** Hned pod úvodem: jestli je dnes otevřeno, co se mění a poslední aktuality. */
+/** Hned pod úvodem: otevírací doba (i se svátky) a poslední aktuality. */
 export async function NewsStrip({ locale }: { locale: string }) {
   const [t, tCommon, hours, news] = await Promise.all([
     getTranslations("news"),
@@ -14,57 +14,48 @@ export async function NewsStrip({ locale }: { locale: string }) {
     getHours(),
     getNews(),
   ]);
-  if (!hours && news.length === 0) return null;
 
   const today = pragueNow().date;
-  const changes = hours ? upcomingExceptions(hours, today).filter((e) => e.from > today && e.from <= addDays(today, 45)) : [];
   const latest = [...news].sort((a, b) => Number(b.pinned) - Number(a.pinned)).slice(0, 3);
 
   return (
-    <section className="bg-paper">
-      <div className={`mx-auto grid max-w-7xl gap-10 px-5 py-12 md:py-16 ${hours && latest.length ? "lg:grid-cols-[1fr_1.6fr] lg:gap-20" : ""}`}>
-        {hours && (
-          <div>
+    <section id="oteviraci-doba" className="scroll-mt-24 bg-cream">
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 md:py-20 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
+        <div className="rounded-md border border-ochre bg-paper p-6 md:p-8">
+          <h2 className="text-3xl font-semibold md:text-4xl">{tCommon("openingHours")}</h2>
+          <div className="mt-3 text-olive">
             <TodayHours hours={hours} serverDate={today} />
-            {changes.length > 0 && (
-              <div className="mt-5 border-l-8 border-ochre pl-4">
-                <p className="font-semibold">{tCommon("changedHours")}</p>
-                <ul className="mt-1 space-y-1">
-                  {changes.slice(0, 4).map((e) => (
-                    <li key={e.id}>
-                      {e.from === e.to ? formatDay(e.from, locale) : `${formatDay(e.from, locale)} – ${formatDay(e.to, locale)}`}:{" "}
-                      {e.closed ? tCommon("closed") : `${e.open}–${e.close}`}
-                      {e.note && `, ${e.note}`}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
           </div>
-        )}
-        {latest.length > 0 && (
-          <div>
-            <h2 className="text-3xl font-semibold md:text-4xl">{t("title")}</h2>
+          <div className="mt-6">
+            <HoursTable hours={hours} locale={locale} />
+          </div>
+        </div>
+
+        <div>
+          <h2 className="text-3xl font-semibold md:text-4xl">{t("title")}</h2>
+          {latest.length > 0 ? (
             <ul className="mt-4">
               {latest.map((item) => (
-                <li key={item.id} className="border-t border-wood-light py-4">
+                <li key={item.id} className="border-t border-ochre py-5">
                   <Link href={`/aktuality#${item.id}`} className="group block">
-                    <span className="block font-serif text-xl font-semibold group-hover:text-brick md:text-2xl">
-                      {localize(item.title, locale)}
-                    </span>
-                    <span className="mt-1 line-clamp-2 block text-wood-dark">{localize(item.body, locale)}</span>
-                    <time dateTime={item.date} className="mt-1 block text-sm text-wood-dark">
+                    <time dateTime={item.date} className="block text-sm font-semibold uppercase tracking-wider text-olive">
                       {formatDay(item.date, locale)}
                     </time>
+                    <span className="mt-1 block font-serif text-xl font-semibold group-hover:text-olive md:text-2xl">
+                      {localize(item.title, locale)}
+                    </span>
+                    <span className="mt-1 line-clamp-3 block whitespace-pre-line text-wood-dark">{localize(item.body, locale)}</span>
                   </Link>
                 </li>
               ))}
             </ul>
-            <Link href="/aktuality" className="text-link mt-2 inline-block">
-              {t("all")}
-            </Link>
-          </div>
-        )}
+          ) : (
+            <p className="mt-4 border-t border-ochre pt-5 text-lg text-wood-dark">{t("empty")}</p>
+          )}
+          <Link href="/aktuality" className="text-link mt-3 inline-block">
+            {t("all")}
+          </Link>
+        </div>
       </div>
     </section>
   );

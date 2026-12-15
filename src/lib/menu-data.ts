@@ -16,13 +16,13 @@ export interface MenuSection {
 }
 
 const csDe = (cs: string, de: string) => ({
-  name: { cs, en: cs, de: cs, uk: cs },
+  name: { cs, en: cs, de: cs },
   de,
 });
 
 export const menuSections: MenuSection[] = [
   {
-    title: { cs: "Předkrmy", en: "Appetizers", de: "Vorspeisen", uk: "Закуски" },
+    title: { cs: "Předkrmy", en: "Appetizers", de: "Vorspeisen" },
     subtitle: "Předkrmy – Vorspeisen",
     items: [
       { ...csDe("Tlačenka, cibule, ocet, chléb", "Presswurst, Zwiebel, Essig, Brot"), weight: "100g", allergens: [1, 3, 7], price: 75 },
@@ -31,14 +31,14 @@ export const menuSections: MenuSection[] = [
     ],
   },
   {
-    title: { cs: "Polévka", en: "Soup", de: "Suppe", uk: "Суп" },
+    title: { cs: "Polévka", en: "Soup", de: "Suppe" },
     subtitle: "Polévka – Suppe",
     items: [
       { ...csDe("Dle denní nabídky", "Nach Tagesangebot"), allergens: [1], price: 55 },
     ],
   },
   {
-    title: { cs: "Hlavní jídla", en: "Main courses", de: "Hauptgerichte", uk: "Основні страви" },
+    title: { cs: "Hlavní jídla", en: "Main courses", de: "Hauptgerichte" },
     items: [
       { ...csDe("Kachna pečená, červené, bílé zelí, knedlík", "Entenbraten, Rot und Weisskraut, Knödel"), weight: "1/4", allergens: [1, 3, 7], price: 265 },
       { ...csDe("Talíř „Selský dvůr“, červené a bílé zelí, knedlík (kachna, vepřová krkovička, uzené)", "„Bauernhof“ – Teller, (Entenbraten, Schweinekamm, Rauchfleisch) Weiss, Rot Kraut, Knödel"), weight: "350g", allergens: [1, 3, 7], price: 295 },
@@ -50,7 +50,7 @@ export const menuSections: MenuSection[] = [
     ],
   },
   {
-    title: { cs: "Dančí speciality", en: "Fallow deer specialties", de: "Dammhirschspezialitäten", uk: "Спеціалітети з лани" },
+    title: { cs: "Dančí speciality", en: "Fallow deer specialties", de: "Dammhirschspezialitäten" },
     subtitle: "Dančí speciality – Dammhirschspezialitäten",
     items: [
       { ...csDe("Zvěřinový guláš, knedlík", "Hirschgulasch, Knödel"), weight: "200g", allergens: [1, 3, 7], price: 210 },
@@ -60,7 +60,7 @@ export const menuSections: MenuSection[] = [
     ],
   },
   {
-    title: { cs: "Speciality", en: "Specialties", de: "Spezialitäten", uk: "Спеціалітети" },
+    title: { cs: "Speciality", en: "Specialties", de: "Spezialitäten" },
     items: [
       { ...csDe("Smažený vepřový řízek, brambor", "Panierte Schweineschnitzel, Kartoffeln"), weight: "200g", allergens: [1, 3], price: 195 },
       { ...csDe("Vepřové medailonky z panenky, fazolkové lusky, brambor", "Schweinemedaillons, grüne Bohnen mit Speck, Kartoffeln"), weight: "200g", price: 245 },
@@ -74,7 +74,7 @@ export const menuSections: MenuSection[] = [
     ],
   },
   {
-    title: { cs: "Zeleninové saláty", en: "Vegetable salads", de: "Gemüsesalate", uk: "Овочеві салати" },
+    title: { cs: "Zeleninové saláty", en: "Vegetable salads", de: "Gemüsesalate" },
     subtitle: "Zeleninové saláty – Gemüsesalate",
     items: [
       { ...csDe("Zeleninový salát s kuřecím masem, toast", "Gemüsesalat mit Hähnchenfleisch, Toast"), weight: "350g", allergens: [1, 7, 10], price: 145 },
@@ -83,7 +83,7 @@ export const menuSections: MenuSection[] = [
     ],
   },
   {
-    title: { cs: "Přílohy", en: "Side dishes", de: "Beilagen", uk: "Гарніри" },
+    title: { cs: "Přílohy", en: "Side dishes", de: "Beilagen" },
     subtitle: "Přílohy – Beilagen",
     items: [
       { ...csDe("Vařené brambory", "Gekochte Kartoffeln"), price: 45 },
@@ -103,7 +103,7 @@ export const menuSections: MenuSection[] = [
     ],
   },
   {
-    title: { cs: "Dětská jídla", en: "Children's meals", de: "Kinderspeisen", uk: "Дитяче меню" },
+    title: { cs: "Dětská jídla", en: "Children's meals", de: "Kinderspeisen" },
     subtitle: "Dětská jídla – Kinderspeisen",
     items: [
       { ...csDe("Kuřecí řízek, brambor", "Paniertes Hähnchenschnitzel, Kartoffeln"), weight: "100g", allergens: [1, 3], price: 114 },
@@ -114,7 +114,7 @@ export const menuSections: MenuSection[] = [
     ],
   },
   {
-    title: { cs: "Moučníky", en: "Desserts", de: "Nachtisch", uk: "Десерти" },
+    title: { cs: "Moučníky", en: "Desserts", de: "Nachtisch" },
     subtitle: "Moučníky – Nachtisch",
     items: [
       { ...csDe("Domácí jablečný závin", "Hausgemachte Apfelstrudel"), allergens: [1, 3, 8, 7], price: 60 },

@@ -17,7 +17,7 @@ Databáze, pošta a AI se zapojují podle [NASTAVENI.md](NASTAVENI.md).
 
 - **Next.js 15** (App Router), **Tailwind CSS 4**
 - **Firebase** – přihlášení správců a Firestore; server používá `firebase-admin`
-- **next-intl** – čeština, angličtina, němčina, ukrajinština
+- **next-intl** – čeština, angličtina, němčina
 - **nodemailer / imapflow** – odesílání a čtení pošty info@bauernhof.cz
 - **Claude API** – návrhy odpovědí, překlady a chat
 

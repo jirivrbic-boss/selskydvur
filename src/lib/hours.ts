@@ -20,10 +20,15 @@ export interface Hours {
   exceptions: HoursException[];
 }
 
-export const emptyHours: Hours = {
-  week: Array.from({ length: 7 }, () => ({ closed: false, open: "11:00", close: "21:00" })),
-  exceptions: [],
+/** Provozní doba od majitelky. Platí, dokud ji někdo neuloží v administraci. */
+export const defaultHours: Hours = {
+  week: Array.from({ length: 7 }, (_, i) => ({ closed: i === 0, open: "11:00", close: "20:00" })),
+  exceptions: [
+    { id: "vanoce-2026", from: "2026-12-21", to: "2026-12-25", closed: true, open: "11:00", close: "20:00", note: "Vánoce" },
+  ],
 };
+
+export const emptyHours = defaultHours;
 
 export function hoursForDate(hours: Hours, dateKey: string): DayHours & { exception?: HoursException } {
   // Nejkratší výjimka vyhrává, aby šlo uvnitř dovolené upravit jeden den.

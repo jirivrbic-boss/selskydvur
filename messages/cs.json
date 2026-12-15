@@ -20,7 +20,8 @@
     "faq": "Dotazy"
   },
   "home": {
-    "heroTitle": "Restaurace a penzion na selském statku u Soosu",
+    "heroEyebrow": "Restaurace a penzion",
+    "heroName": "Selský dvůr Nový Drahov",
     "heroSubtitle": "Domácí česká kuchyně, 16 pokojů a dvůr se zvířaty v Novém Drahově u Skalné.",
     "ctaReserve": "Rezervovat stůl",
     "ctaTrips": "Výlety do okolí",
@@ -80,7 +81,7 @@
     "menuContinued": "pokračování",
     "menuPrev": "Předchozí stránka",
     "menuNext": "Další stránka",
-    "menuOpenHint": "Klikněte pro otevření kuchařky",
+    "menuOpenHint": "Klikněte pro otevření menu",
     "allergensNote": "Čísla v závorce označují alergeny.",
     "menuOpen": "Otevřít jídelní lístek",
     "menuClose": "Zavřít",

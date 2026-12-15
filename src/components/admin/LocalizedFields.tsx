@@ -7,7 +7,7 @@ import { localeNames, type Locale } from "@/i18n/config";
 import type { Localized } from "@/types/firestore";
 
 type Values<K extends string> = Record<K, Localized>;
-const foreign: Locale[] = ["en", "de", "uk"];
+const foreign: Locale[] = ["en", "de"];
 
 /** Česká pole nahoře, překlady pod rozklikem. Bez překladu web ukáže češtinu. */
 export function LocalizedFields<K extends string>({ fields, value, onChange }: {

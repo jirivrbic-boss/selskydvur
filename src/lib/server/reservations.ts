@@ -40,7 +40,7 @@ export const termsSchema = z
   })
   .partial();
 
-export const localeSchema = z.enum(["cs", "en", "de", "uk"]);
+export const localeSchema = z.enum(["cs", "en", "de"]);
 
 export const contactSchema = {
   name: z.string().trim().min(2).max(100),

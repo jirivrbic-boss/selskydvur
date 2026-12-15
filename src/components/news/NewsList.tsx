@@ -27,7 +27,7 @@ export function NewsList({ news }: { news: NewsDoc[] }) {
       </div>
       <div key={String(oldestFirst)} className="rise-in">
         {sorted.map((item) => (
-          <article key={item.id} id={item.id} className="scroll-mt-28 border-t-4 border-ochre pb-10 pt-5 target:border-brick">
+          <article key={item.id} id={item.id} className="scroll-mt-28 border-t-4 border-ochre pb-10 pt-5 target:border-olive">
             <time dateTime={item.date} className="text-wood-dark">
               {formatDay(item.date, locale)}
             </time>

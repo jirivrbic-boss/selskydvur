@@ -3,7 +3,7 @@ import { hasLocale } from "next-intl";
 import { routing } from "@/i18n/routing";
 import { menuPdf } from "@/lib/server/menu-pdf";
 
-const names = { cs: "jidelni-listek", en: "menu", de: "speisekarte", uk: "menu-uk" } as const;
+const names = { cs: "jidelni-listek", en: "menu", de: "speisekarte" } as const;
 
 /** Jídelní lístek ke stažení: /api/menu?lang=cs */
 export async function GET(request: NextRequest) {

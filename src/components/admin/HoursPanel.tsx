@@ -43,7 +43,7 @@ function HoursEditor({ saved }: { saved: Hours | null }) {
 
   async function saveWeek() {
     if (week.some((d) => !d.closed && d.close <= d.open)) return toast("Zavírací čas musí být později než otevírací.", "error");
-    if (await write({ week, exceptions: saved?.exceptions ?? [] }, "Provozní doba je na webu.")) setEdited(null);
+    if (await write({ week, exceptions: saved?.exceptions ?? emptyHours.exceptions }, "Provozní doba je na webu.")) setEdited(null);
   }
 
   return (

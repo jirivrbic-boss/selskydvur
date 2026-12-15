@@ -27,7 +27,7 @@ function transport() {
 const escapeHtml = (text: string) =>
   text.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 
-const link = (url: string, label = url) => `<a href="${url}" style="color:#a6321c;font-weight:bold">${label}</a>`;
+const link = (url: string, label = url) => `<a href="${url}" style="color:#59612e;font-weight:bold">${label}</a>`;
 
 /** Řádky „Datum: 1. 5.“ pod sebou (shrnutí rezervace) se ukážou jako přehledná tabulka. */
 function factsTable(lines: string[]) {
@@ -53,7 +53,7 @@ export function mailHtml(body: string, heading?: string) {
   const title = heading && `<h1 style="margin:0 0 20px;font:bold 26px/1.25 Georgia,serif">${escapeHtml(heading)}</h1>`;
   return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head><body style="margin:0;background:#f1f2ee;padding:24px 12px">
 <div style="max-width:600px;margin:0 auto;background:#fff;color:#2e1c14;font:16px/1.6 Arial,sans-serif">
-<div style="background:#f3b541;border-bottom:8px solid #2e1c14;padding:18px 28px;font:bold 20px Georgia,serif">Selský dvůr Nový Drahov</div>
+<div style="background:#efe7d6;border-bottom:6px solid #59612e;padding:18px 28px;font:bold 20px Georgia,serif">Selský dvůr Nový Drahov</div>
 <div style="padding:28px">${title ?? ""}${blocks}</div></div>
 <p style="max-width:600px;margin:16px auto 0;text-align:center;font:13px/1.5 Arial,sans-serif;color:#6b5547">${contact.street}, ${contact.city}<br>${link(contact.phoneHref, contact.phone)} &nbsp; ${link(contact.emailHref, contact.email)}</p></body></html>`;
 }

@@ -37,6 +37,11 @@ const nextConfig: NextConfig = {
     { source: "/api/admin/:path*", headers: noStore },
     { source: "/api/offer", headers: noStore },
   ],
+  // Ukrajinská verze webu skončila, staré odkazy vedou na češtinu.
+  redirects: async () => [
+    { source: "/uk", destination: "/cs", permanent: true },
+    { source: "/uk/:path*", destination: "/cs/:path*", permanent: true },
+  ],
   serverExternalPackages: ["firebase-admin", "imapflow", "mailparser", "nodemailer"],
   // Písma a logo pro PDF jídelního lístku čte server z disku, proto musí být součástí nasazení.
   outputFileTracingIncludes: {

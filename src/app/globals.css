@@ -1,19 +1,21 @@
 @import "tailwindcss";
 
-/* Barvy vycházejí ze skutečného statku: okrová omítka, bílé šambrány,
-   pálené tašky, tmavé trámy a louka za dvorem. */
+/* Tón v tónu: slonová kost a béžová, olivová zeleň a tmavé dřevo trámů.
+   „ochre“ je dnes jemná béžová, jméno zůstalo kvůli třídám v komponentách. */
 @theme {
-  --color-ochre: #f3b541;
-  --color-ochre-light: #fde7b4;
-  --color-paper: #f1f2ee;
-  --color-paper-dark: #e2e4dc;
+  --color-ochre: #ddd0b4;
+  --color-ochre-light: #efe7d6;
+  --color-paper: #f4eee2;
+  --color-paper-dark: #e7dfcd;
   --color-wood-light: #b9b3a6;
   --color-wood: #7a5a3c;
   --color-wood-dark: #4f3a2e;
   --color-wood-deep: #2e1c14;
-  --color-brick: #a6321c;
-  --color-forest: #24492f;
-  --color-cream: #ffffff;
+  --color-brick: #8e3b26;
+  --color-olive: #59612e;
+  --color-olive-dark: #434a22;
+  --color-forest: #4a5228;
+  --color-cream: #fbf8f1;
   --color-ink: #2e1c14;
 
   --font-serif: var(--font-podkova), Georgia, serif;
@@ -47,7 +49,7 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-brick);
+    outline: 3px solid var(--color-olive);
     outline-offset: 3px;
   }
 }
@@ -63,7 +65,7 @@
   }
 
   .btn-primary {
-    @apply border-brick bg-brick text-cream hover:border-wood-deep hover:bg-wood-deep;
+    @apply border-olive bg-olive text-cream hover:border-olive-dark hover:bg-olive-dark;
   }
 
   .btn-secondary {
@@ -83,7 +85,7 @@
   }
 
   .field-input {
-    @apply w-full rounded-md border border-wood/50 bg-cream px-4 py-2.5 text-ink focus:border-wood-deep focus:outline-none focus:ring-2 focus:ring-ochre;
+    @apply w-full rounded-md border border-wood/50 bg-cream px-4 py-2.5 text-ink focus:border-wood-deep focus:outline-none focus:ring-2 focus:ring-olive/40;
   }
 
   .field-label {
@@ -104,7 +106,7 @@
   }
 
   .choice[aria-pressed="true"] {
-    @apply border-brick bg-ochre-light;
+    @apply border-olive bg-ochre-light;
   }
 
   /* Nový obsah po kliknutí: další krok, jiný měsíc, vybraný den */
@@ -130,7 +132,7 @@
   }
 
   details.answer > summary {
-    @apply flex cursor-pointer list-none items-start justify-between gap-4 py-4 font-serif text-xl font-semibold hover:text-brick;
+    @apply flex cursor-pointer list-none items-start justify-between gap-4 py-4 font-serif text-xl font-semibold hover:text-olive;
   }
 
   details.answer > summary::-webkit-details-marker {
@@ -139,7 +141,7 @@
 
   details.answer > summary::after {
     content: "+";
-    @apply text-3xl leading-none text-brick transition-transform;
+    @apply text-3xl leading-none text-olive transition-transform;
   }
 
   details.answer[open] > summary::after {
@@ -147,7 +149,7 @@
   }
 
   .text-link {
-    @apply font-semibold text-brick underline decoration-brick/40 decoration-2 underline-offset-4 hover:decoration-brick;
+    @apply font-semibold text-olive underline decoration-olive/40 decoration-2 underline-offset-4 hover:decoration-olive;
   }
 
   .section-title {
@@ -159,87 +161,24 @@
     @apply mt-5 max-w-[60ch] text-lg text-wood-dark;
   }
 
-  /* Oblouk dvorní arkády s bílou šambránou */
+  /* Fotka v oblouku s tenkým rámem, jako okno statku */
   .arch {
-    @apply relative overflow-hidden border-cream bg-wood-deep;
-    border-width: 10px 10px 0;
+    @apply relative overflow-hidden border-cream bg-paper-dark;
+    border-width: 6px 6px 0;
     border-radius: 50% 50% 0 0 / 7.5rem 7.5rem 0 0;
-    perspective: 900px;
-  }
-
-  .arcade-bay {
-    flex: 1 1 0%;
-    min-width: 0;
-    transition: flex-grow 450ms cubic-bezier(0.2, 0.7, 0.2, 1);
-  }
-
-  .arcade-bay:hover,
-  .arcade-bay:focus-visible {
-    flex-grow: 1.3;
-  }
-
-  /* Sokl pod oblouky sahá přes celou šířku okna */
-  .arcade-plinth::before {
-    content: "";
-    @apply absolute inset-y-0 -z-10 bg-wood-deep;
-    left: -100vw;
-    right: -100vw;
-  }
-
-  /* Vrata, která se při načtení jednou otevřou */
-  .gate {
-    @apply pointer-events-none absolute inset-y-0 w-1/2;
-    background: repeating-linear-gradient(
-      90deg,
-      #5a3c2a 0 22px,
-      #3d2619 22px 24px
-    );
-    animation: gate-open 1100ms cubic-bezier(0.6, 0, 0.2, 1) both;
-    animation-delay: calc(250ms + var(--bay, 0) * 130ms);
-  }
-
-  .gate-left {
-    left: 0;
-    transform-origin: left center;
-    --gate-angle: -104deg;
-  }
-
-  .gate-right {
-    right: 0;
-    transform-origin: right center;
-    --gate-angle: 104deg;
-  }
-
-  @keyframes gate-open {
-    from {
-      transform: rotateY(0);
-    }
-    90% {
-      opacity: 1;
-    }
-    to {
-      transform: rotateY(var(--gate-angle));
-      opacity: 0;
-    }
+    box-shadow: 0 0 0 1px var(--color-ochre);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .gate {
-      display: none;
-    }
-
     .rise-in {
       animation: none;
     }
-
-    .arcade-bay {
-      transition: none;
-    }
   }
 
-  /* Jídelní lístek jako kniha v kožených deskách */
+  /* Jídelní lístek: desky ve slonové kosti s olivovým rámem */
   .menu-cover {
-    @apply overflow-hidden rounded-r-md bg-[#2b1a12];
+    @apply overflow-hidden rounded-r-md bg-paper;
+    box-shadow: inset 0 0 0 1px var(--color-ochre), 0 22px 40px -18px rgb(46 28 20 / 0.45);
   }
 
   .menu-page {
@@ -259,7 +198,7 @@
 
   .menu-boards {
     @apply absolute -inset-2 rounded-md transition-opacity duration-200 md:-inset-3;
-    background: #2b1a12 url("/Fotky/Jidelni_listek/zadni.webp") center / 190%;
+    background: var(--color-olive-dark);
     box-shadow: 0 24px 40px -18px rgb(46 28 20 / 0.6);
   }
 }

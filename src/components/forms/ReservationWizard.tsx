@@ -175,7 +175,7 @@ export function ReservationWizard() {
                 aria-current={s === step ? "step" : undefined}
                 className="w-full cursor-pointer text-left disabled:cursor-default"
               >
-                <span className={`block h-2 rounded-full transition-colors duration-300 ${i <= current ? "bg-brick" : "bg-paper-dark"}`} />
+                <span className={`block h-2 rounded-full transition-colors duration-300 ${i <= current ? "bg-olive" : "bg-paper-dark"}`} />
                 <span className={`mt-2 block text-sm sm:text-base ${s === step ? "font-semibold" : "text-wood-dark max-sm:sr-only"}`}>
                   {t(`steps.${s}`)}
                 </span>

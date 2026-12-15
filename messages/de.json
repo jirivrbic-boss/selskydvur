@@ -20,7 +20,8 @@
     "faq": "Fragen"
   },
   "home": {
-    "heroTitle": "Restaurant und Pension auf dem Bauernhof am Soos",
+    "heroEyebrow": "Restaurant und Pension",
+    "heroName": "Selský dvůr Nový Drahov",
     "heroSubtitle": "Böhmische Hausmannskost, 16 Zimmer und ein Hof mit Tieren in Nový Drahov bei Skalná.",
     "ctaReserve": "Tisch reservieren",
     "ctaTrips": "Ausflüge in der Umgebung",
@@ -80,7 +81,7 @@
     "menuContinued": "Fortsetzung",
     "menuPrev": "Vorherige Seite",
     "menuNext": "Nächste Seite",
-    "menuOpenHint": "Klicken Sie, um das Kochbuch zu öffnen",
+    "menuOpenHint": "Klicken Sie, um die Speisekarte zu öffnen",
     "allergensNote": "Die Zahlen in Klammern bezeichnen Allergene.",
     "menuOpen": "Speisekarte öffnen",
     "menuClose": "Schließen",

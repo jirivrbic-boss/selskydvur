@@ -3,7 +3,7 @@ import { hasLocale } from "next-intl";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { Link, routing } from "@/i18n/routing";
-import { Arcade } from "@/components/home/Arcade";
+import { HomeHero } from "@/components/home/HomeHero";
 import { PageSection } from "@/components/ui/PageHero";
 import { contact } from "@/lib/contact";
 import { NewsStrip } from "@/components/news/NewsStrip";
@@ -39,25 +39,7 @@ export default async function HomePage({ params }: Props) {
   return (
     <>
       <BusinessData description={t("heroSubtitle")} />
-      <section className="isolate overflow-hidden bg-ochre">
-        <div className="mx-auto grid max-w-7xl gap-6 px-5 pb-9 pt-9 md:pb-12 md:pt-12 lg:grid-cols-[1.5fr_1fr] lg:items-end lg:gap-12">
-          <h1 className="text-[2.6rem] font-semibold leading-[1.02] tracking-tight sm:text-6xl xl:text-[4.4rem]">
-            {t("heroTitle")}
-          </h1>
-          <div>
-            <p className="max-w-[42ch] text-lg leading-relaxed md:text-xl">{t("heroSubtitle")}</p>
-            <div className="mt-5 flex flex-wrap gap-3">
-              <Link href="/rezervace" className="btn-primary border-wood-deep bg-wood-deep hover:border-brick hover:bg-brick">
-                {t("ctaReserve")}
-              </Link>
-              <Link href="/rezervace?typ=pokoj" className="btn-secondary">
-                {t("ctaRoom")}
-              </Link>
-            </div>
-          </div>
-        </div>
-        <Arcade />
-      </section>
+      <HomeHero />
 
       <NewsStrip locale={locale} />
 
@@ -91,7 +73,7 @@ export default async function HomePage({ params }: Props) {
                 <li key={dish.name.cs} className="flex items-baseline gap-3 py-2.5 font-serif text-lg sm:text-xl">
                   <span>{locale === "de" ? dish.de : (dish.name[locale] ?? dish.name.cs)}</span>
                   <span className="min-w-6 flex-1 border-b-2 border-dotted border-wood-light" aria-hidden />
-                  <span className="whitespace-nowrap font-semibold text-brick">{dish.price} Kč</span>
+                  <span className="whitespace-nowrap font-semibold text-olive">{dish.price} Kč</span>
                 </li>
               ))}
             </ul>
@@ -144,7 +126,7 @@ export default async function HomePage({ params }: Props) {
             <div className="self-center">
               <h2 className="section-title">{t("roomsTitle")}</h2>
               <p className="section-lead">{t("roomsDesc")}</p>
-              <p className="mt-8 font-serif text-4xl font-semibold text-brick">{t("roomsPrice")}</p>
+              <p className="mt-8 font-serif text-4xl font-semibold text-olive">{t("roomsPrice")}</p>
               <p className="mt-1 max-w-[34ch] text-wood-dark">{t("roomsPriceNote")}</p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link href="/rezervace?typ=pokoj" className="btn-primary">
@@ -225,13 +207,13 @@ export default async function HomePage({ params }: Props) {
         </Link>
       </PageSection>
 
-      <section className="bg-ochre">
+      <section className="bg-paper-dark">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 md:grid-cols-2 md:items-center md:py-24">
           <div>
             <h2 className="section-title">{t("ctaFinalTitle")}</h2>
             <p className="mt-4 max-w-[45ch] text-xl">{t("ctaFinalDesc")}</p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="/rezervace" className="btn-primary border-wood-deep bg-wood-deep hover:border-brick hover:bg-brick">
+              <Link href="/rezervace" className="btn-primary">
                 {t("ctaReserve")}
               </Link>
               <Link href="/rezervace?typ=pokoj" className="btn-secondary">
@@ -246,12 +228,12 @@ export default async function HomePage({ params }: Props) {
               {contact.city}
             </p>
             <p className="pt-4">
-              <a href={contact.phoneHref} className="hover:text-brick">
+              <a href={contact.phoneHref} className="hover:text-olive">
                 {contact.phone}
               </a>
             </p>
             <p>
-              <a href={contact.emailHref} className="hover:text-brick">
+              <a href={contact.emailHref} className="hover:text-olive">
                 {contact.email}
               </a>
             </p>

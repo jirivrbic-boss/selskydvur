@@ -33,12 +33,12 @@ export default async function ContactPage({ params }: Props) {
                 {contact.city}
               </p>
               <p className="mt-5">
-                <a href={contact.phoneHref} className="hover:text-brick">
+                <a href={contact.phoneHref} className="hover:text-olive">
                   {contact.phone}
                 </a>
               </p>
               <p>
-                <a href={contact.emailHref} className="hover:text-brick">
+                <a href={contact.emailHref} className="hover:text-olive">
                   {contact.email}
                 </a>
               </p>

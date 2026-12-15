@@ -1,16 +1,16 @@
 import "server-only";
 import { cache } from "react";
 import { addDays, pragueNow } from "@/lib/dates";
-import type { Hours } from "@/lib/hours";
+import { defaultHours, type Hours } from "@/lib/hours";
 import { menuSections, type MenuSection } from "@/lib/menu-data";
 import { defaultPension, type Pension } from "@/lib/pension-data";
 import type { EventDoc, FaqDoc, NewsDoc, StayDoc } from "@/types/firestore";
 import { fetchDoc, fetchList } from "@/lib/server/firestore-rest";
 
-/** Null, dokud provozní dobu nikdo nevyplnil: web ji pak raději neukazuje, než aby si vymýšlel. */
-export const getHours = cache(async (): Promise<Hours | null> => {
+/** Uložená provozní doba z administrace, jinak ta, kterou poslala majitelka. */
+export const getHours = cache(async (): Promise<Hours> => {
   const hours = await fetchDoc<Hours>("settings/hours");
-  return hours?.week?.length === 7 ? { week: hours.week, exceptions: hours.exceptions ?? [] } : null;
+  return hours?.week?.length === 7 ? { week: hours.week, exceptions: hours.exceptions ?? [] } : defaultHours;
 });
 
 export const getPension = cache(async (): Promise<Pension> => {

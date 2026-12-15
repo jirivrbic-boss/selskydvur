@@ -110,7 +110,7 @@ function LocaleTexts({ locale, defaults }: { locale: Locale; defaults: Record<Lo
 
     await run(async () => {
       const { texts } = await adminPost<{ texts: Record<string, Localized> }>("ai", { task: "translate", texts: toTranslate });
-      for (const target of ["en", "de", "uk"] as const) {
+      for (const target of ["en", "de"] as const) {
         const usable = Object.entries(texts).flatMap(([key, text]) => {
           const value = text[target];
           return value && !textProblem(flat[target][key], value) ? [[key, value]] : [];

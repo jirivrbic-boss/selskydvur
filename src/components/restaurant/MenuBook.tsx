@@ -1,7 +1,6 @@
 "use client";
 
 import { forwardRef, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
-import Image from "next/image";
 import HTMLFlipBook from "react-pageflip";
 import { useLocale, useTranslations } from "next-intl";
 import { paginate, SECTION_GAP, type PagePart } from "@/components/restaurant/menu-pages";
@@ -68,7 +67,52 @@ function Dish({ item }: { item: MenuItem }) {
           </p>
         )}
       </div>
-      <p className="whitespace-nowrap font-serif text-base font-semibold text-brick">{item.price} Kč</p>
+      <p className="whitespace-nowrap font-serif text-base font-semibold text-olive">{item.price} Kč</p>
+    </div>
+  );
+}
+
+function Sprig({ flipped }: { flipped?: boolean }) {
+  return (
+    <svg viewBox="0 0 120 16" className={`h-4 w-28 text-olive ${flipped ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth={1.3} strokeLinecap="round" aria-hidden>
+      <path d="M4 8h44M72 8h44" />
+      <path d="M50 8c4-5 8-5 10 0-2 5-6 5-10 0Z" fill="currentColor" />
+      <path d="M60 8c4-5 8-5 10 0-2 5-6 5-10 0Z" />
+    </svg>
+  );
+}
+
+/** Desky ve stylu webu: slonová kost, olivový rám, příbor a název. */
+function Cover({ back }: { back?: boolean }) {
+  return (
+    <div className="absolute inset-0 p-4">
+      <div className="flex h-full flex-col items-center justify-center border-2 border-olive/70 p-2 text-center outline outline-1 outline-offset-[5px] outline-olive/40">
+        {back ? (
+          <>
+            <Sprig />
+            <p className="mt-5 font-serif text-xl font-semibold text-wood-deep">Selský dvůr</p>
+            <p className="mt-1 text-xs font-semibold uppercase tracking-[0.35em] text-olive">Nový Drahov</p>
+            <p className="mt-5 text-sm text-wood-dark">{contact.phone}</p>
+          </>
+        ) : (
+          <>
+            <svg viewBox="0 0 48 48" className="h-14 w-14 text-wood-deep" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden>
+              <path d="M14 6v11a4 4 0 0 0 8 0V6M18 6v36M34 42V6c-4 3-6 8-6 15h6" />
+            </svg>
+            <div className="mt-4 flex w-full items-center gap-3 px-4" aria-hidden>
+              <span className="h-px flex-1 bg-wood-deep/50" />
+              <span className="h-1.5 w-1.5 rotate-45 bg-olive" />
+              <span className="h-px flex-1 bg-wood-deep/50" />
+            </div>
+            <p className="mt-3 font-serif text-6xl sm:text-7xl font-semibold leading-none tracking-tight text-wood-deep">Menu</p>
+            <div className="mt-4">
+              <Sprig />
+            </div>
+            <p className="mt-8 font-serif text-2xl font-semibold text-wood-deep">Selský dvůr</p>
+            <p className="mt-1 text-xs font-semibold uppercase tracking-[0.35em] text-olive">Nový Drahov</p>
+          </>
+        )}
+      </div>
     </div>
   );
 }
@@ -192,7 +236,7 @@ function OpenableBook({ pages, layout, sections }: { pages: PagePart[][]; layout
     const pageOf = (section: MenuSection) => pages.findIndex((parts) => parts.some((part) => part.section === section)) + 2;
     return [
       <Sheet key="front" hard className="menu-cover">
-        <Image src="/Fotky/Jidelni_listek/predni.webp" alt="" fill sizes="470px" priority draggable={false} />
+        <Cover />
       </Sheet>,
       <Sheet key="contents" className="menu-page">
         <div className="flex h-full flex-col" style={body}>
@@ -204,7 +248,7 @@ function OpenableBook({ pages, layout, sections }: { pages: PagePart[][]; layout
                 type="button"
                 tabIndex={-1}
                 onClick={() => ref.current?.pageFlip()?.flip(pageOf(section))}
-                className="flex w-full cursor-pointer items-baseline gap-2 py-[7px] text-left font-serif text-lg leading-tight hover:text-brick"
+                className="flex w-full cursor-pointer items-baseline gap-2 py-[7px] text-left font-serif text-lg leading-tight hover:text-olive"
               >
                 <span className="pointer-events-none">{section.title[locale] ?? section.title.cs}</span>
                 <span className="pointer-events-none flex-1 border-b-2 border-dotted border-wood-light" />
@@ -241,7 +285,7 @@ function OpenableBook({ pages, layout, sections }: { pages: PagePart[][]; layout
           ]
         : []),
       <Sheet key="back" hard className="menu-cover">
-        <Image src="/Fotky/Jidelni_listek/zadni.webp" alt="" fill sizes="470px" draggable={false} />
+        <Cover back />
       </Sheet>,
     ];
   }, [pages, sections, spread, needsEnding, locale, t]);

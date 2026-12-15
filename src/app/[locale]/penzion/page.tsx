@@ -51,7 +51,7 @@ export default async function PensionPage({ params }: Props) {
                     <th scope="row" className="py-3 pr-4 text-left font-normal">
                       {localize(row.label, locale)}
                     </th>
-                    <td className="whitespace-nowrap py-3 text-right font-serif text-xl font-semibold text-brick">
+                    <td className="whitespace-nowrap py-3 text-right font-serif text-xl font-semibold text-olive">
                       {localize(row.price, locale)}
                     </td>
                   </tr>

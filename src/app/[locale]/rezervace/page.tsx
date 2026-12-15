@@ -28,7 +28,7 @@ export default async function ReservationPage({ params }: Props) {
             <p className="mt-2 text-wood-dark">{t("helpText")}</p>
             <p className="mt-3 font-semibold">{tCommon("responseTime")}</p>
             <p className="mt-5 font-serif text-2xl font-semibold">
-              <a href={contact.phoneHref} className="hover:text-brick">
+              <a href={contact.phoneHref} className="hover:text-olive">
                 {contact.phone}
               </a>
             </p>

@@ -20,7 +20,8 @@
     "faq": "Questions"
   },
   "home": {
-    "heroTitle": "Restaurant and guesthouse on a farmstead by Soos",
+    "heroEyebrow": "Restaurant and guesthouse",
+    "heroName": "Selský dvůr Nový Drahov",
     "heroSubtitle": "Home-style Czech cooking, 16 rooms and a yard full of animals in Nový Drahov near Skalná.",
     "ctaReserve": "Book a table",
     "ctaTrips": "Trips in the area",
@@ -80,7 +81,7 @@
     "menuContinued": "continued",
     "menuPrev": "Previous page",
     "menuNext": "Next page",
-    "menuOpenHint": "Click to open the menu book",
+    "menuOpenHint": "Click to open the menu",
     "allergensNote": "Numbers in brackets indicate allergens.",
     "menuOpen": "Open the menu",
     "menuClose": "Close",
