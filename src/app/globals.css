@@ -213,6 +213,23 @@
   }
 
   /* Fotka dvora jen jako vzdálená krajina za statkem: rozostřená, tlumená, končí nad zemí */
+  /* Úprava textů přímo na webu: co jde přepsat, má čárkovaný rámeček */
+  .live-editing [data-edit-text] {
+    outline: 2px dashed color-mix(in srgb, var(--color-olive) 55%, transparent);
+    outline-offset: 2px;
+    cursor: text;
+  }
+  .live-editing [data-edit-text]:hover {
+    outline-color: var(--color-olive);
+    background-color: color-mix(in srgb, var(--color-olive) 10%, transparent);
+  }
+  .live-editing body {
+    padding-top: 3.25rem;
+  }
+  .live-editing header.sticky {
+    top: 3.25rem;
+  }
+
   /* Zavřený den v kalendáři: šrafování, aby se nepletl s obsazeným */
   .closed-day {
     background: repeating-linear-gradient(135deg, var(--color-paper-dark) 0 6px, var(--color-paper) 6px 12px);

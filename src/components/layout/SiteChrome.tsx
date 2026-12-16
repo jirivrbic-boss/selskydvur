@@ -5,6 +5,7 @@ import { Link, usePathname } from "@/i18n/routing";
 import { Header } from "@/components/layout/Header";
 import { ChatWidget } from "@/components/chat/ChatWidget";
 import { Footer } from "@/components/layout/Footer";
+import { LiveEditGate } from "@/components/layout/LiveEditGate";
 
 type Props = {
   children: ReactNode;
@@ -34,6 +35,7 @@ export function SiteChrome({ children, announcement, openingHours }: Props) {
       <main className="flex-1">{children}</main>
       <Footer openingHours={openingHours} />
       <ChatWidget />
+      <LiveEditGate />
     </>
   );
 }
