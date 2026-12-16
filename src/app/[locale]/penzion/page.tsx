@@ -1,6 +1,6 @@
 import { PageHero, PageSection } from "@/components/ui/PageHero";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import Image from "next/image";
+import Image from "@/components/ui/SiteImage";
 import { Link } from "@/i18n/routing";
 import { localize } from "@/lib/localized";
 import { getPension } from "@/lib/server/public-data";

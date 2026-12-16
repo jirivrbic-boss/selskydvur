@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Image from "next/image";
+import Image from "@/components/ui/SiteImage";
 import { useTranslations } from "next-intl";
 import { GalleryLightbox } from "@/components/gallery/GalleryLightbox";
 import { galleryCategories, getImagePath, type GalleryCategory } from "@/lib/gallery";

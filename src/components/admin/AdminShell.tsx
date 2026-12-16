@@ -71,6 +71,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
         { href: "/admin/aktuality", label: "Aktuality", need: "news" },
         { href: "/admin/cenik", label: "Ceníky", need: "prices" },
         { href: "/admin/oprava-stranek", label: "Oprava stránek", need: "texts" },
+        { href: "/admin/fotky", label: "Fotky", need: "texts" },
         { href: "/admin/texty", label: "Texty webu", need: "texts" },
         { href: "/admin/spravci", label: "Správci", need: "owner" },
       ],

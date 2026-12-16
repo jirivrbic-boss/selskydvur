@@ -4,8 +4,13 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { onAuthStateChanged, type User } from "firebase/auth";
 import { deleteField, doc, setDoc } from "firebase/firestore";
 import { useLocale, useMessages } from "next-intl";
+import Image from "next/image";
+import { useImageSwaps } from "@/components/ui/ImageSwaps";
 import { Link } from "@/i18n/routing";
-import { refreshWeb } from "@/lib/admin-api";
+import { adminGet, adminPost, errorText, refreshWeb } from "@/lib/admin-api";
+import { uploadPhoto } from "@/lib/photo-upload";
+import { sitePhotos, type Photo } from "@/lib/photos";
+import { SendError } from "@/lib/post";
 import { getFirebaseAuth, getFirebaseDb } from "@/lib/firebase";
 import { textProblem } from "@/lib/text-check";
 
@@ -43,6 +48,9 @@ export default function LiveTextEditor() {
   const [state, setState] = useState<"idle" | "saving" | "saved" | "failed">("idle");
   const [problem, setProblem] = useState<string | null>(null);
   const nodes = useRef(new Map<Text, string[]>());
+  const { swaps, preview, setPreview } = useImageSwaps();
+  const [savedImages, setSavedImages] = useState<Flat>({});
+  const [picking, setPicking] = useState<string | null>(null);
 
   useEffect(() => onAuthStateChanged(getFirebaseAuth(), setUser), []);
   useEffect(() => {
@@ -106,15 +114,26 @@ export default function LiveTextEditor() {
       const target = event.target as Element | null;
       if (!target || target.closest("[data-live-editor]")) return;
       const element = target.closest("[data-edit-text]");
-      if (!element) return;
-      const node = [...element.childNodes].find((child): child is Text => child instanceof Text && nodes.current.has(child));
-      if (!node) return;
+      const node = element && [...element.childNodes].find((child): child is Text => child instanceof Text && nodes.current.has(child));
+      if (node) {
+        event.preventDefault();
+        event.stopPropagation();
+        const keys = nodes.current.get(node)!;
+        setPicking(null);
+        setEditing(keys);
+        setDraft(valueOf(keys[0]));
+        setProblem(null);
+        return;
+      }
+      // Fotku často překrývá přechod nebo odkaz, proto hledáme obrázek ve všech vrstvách pod kurzorem.
+      const image = document
+        .elementsFromPoint(event.clientX, event.clientY)
+        .find((el): el is HTMLImageElement => el instanceof HTMLImageElement && Boolean(el.dataset.imgSrc));
+      if (!image) return;
       event.preventDefault();
       event.stopPropagation();
-      const keys = nodes.current.get(node)!;
-      setEditing(keys);
-      setDraft(valueOf(keys[0]));
-      setProblem(null);
+      setEditing(null);
+      setPicking(image.dataset.imgSrc!);
     }
     document.addEventListener("click", onClick, true);
     return () => {
@@ -140,11 +159,16 @@ export default function LiveTextEditor() {
   }, [draft, editing]);
 
   const changed = Object.keys(changes).filter((key) => norm(changes[key]) !== norm(current[key]));
+  const liveImage = (src: string) => savedImages[src] ?? swaps[src] ?? src;
+  const changedImages = Object.keys(preview).filter((src) => preview[src] !== liveImage(src));
+  const changeCount = changed.length + changedImages.length;
 
   function discard() {
     for (const [node, keys] of nodes.current) node.nodeValue = current[keys[0]];
     setChanges({});
+    setPreview({});
     setEditing(null);
+    setPicking(null);
     setProblem(null);
   }
 
@@ -159,13 +183,21 @@ export default function LiveTextEditor() {
     }
     setState("saving");
     try {
-      const values = Object.fromEntries(
-        changed.map((key) => [key, norm(changes[key]) === norm(defaults[key]) ? deleteField() : changes[key].trim()])
-      );
-      await setDoc(doc(getFirebaseDb(), "texts", locale), { values }, { merge: true });
+      if (changed.length) {
+        const values = Object.fromEntries(
+          changed.map((key) => [key, norm(changes[key]) === norm(defaults[key]) ? deleteField() : changes[key].trim()])
+        );
+        await setDoc(doc(getFirebaseDb(), "texts", locale), { values }, { merge: true });
+      }
+      if (changedImages.length) {
+        const imageChanges = Object.fromEntries(changedImages.map((src) => [src, preview[src] === src ? null : preview[src]]));
+        await adminPost("photos", { action: "swap", changes: imageChanges });
+        setSavedImages((all) => ({ ...all, ...Object.fromEntries(changedImages.map((src) => [src, preview[src]])) }));
+      }
       await refreshWeb();
       setState("saved");
       setEditing(null);
+      setPicking(null);
     } catch (error) {
       console.error(error);
       setState("failed");
@@ -194,20 +226,20 @@ export default function LiveTextEditor() {
               </button>
             </div>
             <p className="text-cream/80">
-              {mode === "edit" ? "Klikněte na text, který chcete změnit." : "Odkazy fungují, úpravy zůstávají rozpracované."}
+              {mode === "edit" ? "Klikněte na text nebo fotku, kterou chcete změnit." : "Odkazy fungují, úpravy zůstávají rozpracované."}
             </p>
             <div className="ml-auto flex items-center gap-2">
               <span aria-live="polite" className="text-cream/80">
-                {state === "saving" ? "Ukládám…" : state === "saved" ? "Uloženo na web" : state === "failed" ? "Uložit se nepodařilo" : changed.length ? `Změny: ${changed.length}` : ""}
+                {state === "saving" ? "Ukládám…" : state === "saved" ? "Uloženo na web" : state === "failed" ? "Uložit se nepodařilo" : changeCount ? `Změny: ${changeCount}` : ""}
               </span>
-              {changed.length > 0 && (
+              {changeCount > 0 && (
                 <button type="button" onClick={discard} className="rounded-md px-3 py-1.5 ring-1 ring-cream/40 hover:bg-cream/10">
                   Zahodit
                 </button>
               )}
               <button
                 type="button"
-                disabled={!changed.length || state === "saving"}
+                disabled={!changeCount || state === "saving"}
                 onClick={save}
                 className="rounded-md bg-olive px-4 py-1.5 font-semibold text-cream disabled:opacity-50"
               >
@@ -226,6 +258,18 @@ export default function LiveTextEditor() {
           </p>
         )}
       </div>
+
+      {picking && (
+        <ImagePicker
+          original={picking}
+          shown={preview[picking] ?? liveImage(picking)}
+          onPick={(src) => {
+            setPreview({ ...preview, [picking]: src });
+            setState("idle");
+          }}
+          onClose={() => setPicking(null)}
+        />
+      )}
 
       {editing && (
         <div className="ml-auto mt-2 mr-2 w-[min(28rem,calc(100%-1rem))] rounded-md bg-cream p-4 text-wood-deep shadow-xl ring-1 ring-wood-light">
@@ -250,6 +294,96 @@ export default function LiveTextEditor() {
           </div>
         </div>
       )}
+    </div>
+  );
+}
+
+/** Výběr fotky místo té, na kterou správce klikl. Novou fotku jde nahrát rovnou tady. */
+function ImagePicker({ original, shown, onPick, onClose }: {
+  original: string;
+  shown: string;
+  onPick: (src: string) => void;
+  onClose: () => void;
+}) {
+  const [photos, setPhotos] = useState<Photo[] | null>(null);
+  const [uploading, setUploading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    adminGet<{ photos: Photo[] }>("photos")
+      .then((data) => setPhotos(data.photos))
+      .catch((cause) => {
+        setPhotos([]);
+        setError(errorText(cause));
+      });
+  }, []);
+
+  async function upload(files: FileList | null) {
+    if (!files?.length) return;
+    setUploading(true);
+    setError(null);
+    try {
+      let last: Photo | null = null;
+      for (const file of files) {
+        last = await uploadPhoto(file);
+        setPhotos((all) => [last!, ...(all ?? [])]);
+      }
+      if (last) onPick(last.url);
+    } catch (cause) {
+      setError(cause instanceof SendError ? errorText(cause) : (cause as Error).message);
+    } finally {
+      setUploading(false);
+    }
+  }
+
+  const tile = (src: string, label: string) => (
+    <li key={src}>
+      <button
+        type="button"
+        onClick={() => onPick(src)}
+        aria-pressed={src === shown}
+        aria-label={label}
+        className={`relative block aspect-[4/3] w-full overflow-hidden rounded ring-offset-2 ${src === shown ? "ring-4 ring-olive" : "hover:ring-2 hover:ring-wood-light"}`}
+      >
+        <Image src={src} alt="" fill sizes="120px" className="object-cover" />
+      </button>
+    </li>
+  );
+
+  return (
+    <div className="ml-auto mt-2 mr-2 flex max-h-[calc(100vh-5rem)] w-[min(32rem,calc(100%-1rem))] flex-col rounded-md bg-cream text-wood-deep shadow-xl ring-1 ring-wood-light">
+      <div className="flex items-start gap-4 border-b border-wood-light/40 p-4">
+        <div className="relative h-20 w-28 shrink-0 overflow-hidden rounded bg-paper-dark">
+          <Image src={shown} alt="" fill sizes="112px" className="object-cover" />
+        </div>
+        <div className="min-w-0 flex-1">
+          <p className="font-semibold">Vyměnit fotku</p>
+          <p className="text-sm text-wood-dark">Vyberte jinou fotku, na stránce se hned ukáže. Pak dejte Uložit.</p>
+          <div className="mt-2 flex flex-wrap items-center gap-3">
+            <label className="btn-primary btn-small cursor-pointer">
+              {uploading ? "Nahrávám…" : "Nahrát novou fotku"}
+              <input type="file" accept="image/*" multiple disabled={uploading} onChange={(e) => upload(e.target.files)} className="sr-only" />
+            </label>
+            {shown !== original && (
+              <button type="button" onClick={() => onPick(original)} className="text-link cursor-pointer">Vrátit původní fotku</button>
+            )}
+          </div>
+        </div>
+        <button type="button" onClick={onClose} aria-label="Zavřít" className="text-2xl leading-none">×</button>
+      </div>
+      {error && <p role="alert" className="px-4 pt-3 font-semibold text-brick">{error}</p>}
+      <div className="overflow-y-auto p-4">
+        <p className="field-label">Nahrané fotky</p>
+        {photos === null ? (
+          <p className="text-wood-dark">Načítám…</p>
+        ) : photos.length === 0 ? (
+          <p className="text-wood-dark">Zatím žádné. Nahrajte je tlačítkem nahoře nebo v administraci v části Fotky.</p>
+        ) : (
+          <ul className="grid grid-cols-3 gap-2 sm:grid-cols-4">{photos.map((photo) => tile(photo.url, photo.name))}</ul>
+        )}
+        <p className="field-label mt-5">Fotky webu</p>
+        <ul className="grid grid-cols-3 gap-2 sm:grid-cols-4">{sitePhotos.map((src) => tile(src, src.split("/").pop()!))}</ul>
+      </div>
     </div>
   );
 }

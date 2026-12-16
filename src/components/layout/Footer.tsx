@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
-import Image from "next/image";
+import Image from "@/components/ui/SiteImage";
 import { navItems } from "@/lib/navigation";
 import { contact } from "@/lib/contact";
 import { decorativeAssets } from "@/lib/assets";

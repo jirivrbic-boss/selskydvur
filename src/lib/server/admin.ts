@@ -69,17 +69,20 @@ export async function requireAdmin(request: Request, permission?: Permission | "
 const MAX_BODY = 500_000;
 
 /** Cizí stránka nesmí posílat formuláře jménem návštěvníka a nikdo nesmí server zahltit obřím požadavkem. */
-function checkRequest(request: Request) {
+function checkRequest(request: Request, maxBody: number) {
   if (request.method === "GET") return;
   if (request.headers.get("sec-fetch-site") === "cross-site") throw new ApiError(403, "forbidden");
-  if (Number(request.headers.get("content-length") ?? 0) > MAX_BODY) throw new ApiError(413, "too-large");
+  if (Number(request.headers.get("content-length") ?? 0) > maxBody) throw new ApiError(413, "too-large");
 }
 
 /** Společné zpracování chyb pro všechny API routy. */
-export function handler<Context = unknown>(fn: (request: Request, context: Context) => Promise<Response>) {
+export function handler<Context = unknown>(
+  fn: (request: Request, context: Context) => Promise<Response>,
+  { maxBody = MAX_BODY }: { maxBody?: number } = {}
+) {
   return async (request: Request, context: Context) => {
     try {
-      checkRequest(request);
+      checkRequest(request, maxBody);
       return await fn(request, context);
     } catch (error) {
       if (error instanceof ApiError) return NextResponse.json({ error: error.message }, { status: error.status });

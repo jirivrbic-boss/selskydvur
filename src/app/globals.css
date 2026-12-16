@@ -223,6 +223,14 @@
     outline-color: var(--color-olive);
     background-color: color-mix(in srgb, var(--color-olive) 10%, transparent);
   }
+  .live-editing img[data-img-src] {
+    outline: 4px dashed var(--color-olive);
+    outline-offset: -4px;
+    cursor: pointer;
+  }
+  .live-editing img[data-img-src]:hover {
+    filter: brightness(0.8) sepia(0.3);
+  }
   .live-editing body {
     padding-top: 3.25rem;
   }

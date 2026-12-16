@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
-import Image from "next/image";
+import Image from "@/components/ui/SiteImage";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { FarmScene, farmAreas, farmViewBox, type SpotId } from "@/components/home/FarmScene";

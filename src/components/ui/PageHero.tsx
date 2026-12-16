@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import Image from "next/image";
+import Image from "@/components/ui/SiteImage";
 import { ArchGarland } from "@/components/ui/Botanical";
 import { FarmScene, farmViewBox } from "@/components/home/FarmScene";
 

@@ -6,14 +6,16 @@ import { Header } from "@/components/layout/Header";
 import { ChatWidget } from "@/components/chat/ChatWidget";
 import { Footer } from "@/components/layout/Footer";
 import { LiveEditGate } from "@/components/layout/LiveEditGate";
+import { ImageSwapProvider } from "@/components/ui/ImageSwaps";
 
 type Props = {
   children: ReactNode;
   announcement?: string;
   openingHours?: ReactNode;
+  imageSwaps?: Record<string, string>;
 };
 
-export function SiteChrome({ children, announcement, openingHours }: Props) {
+export function SiteChrome({ children, announcement, openingHours, imageSwaps = {} }: Props) {
   const pathname = usePathname();
   const isAdmin = pathname.startsWith("/admin");
 
@@ -22,7 +24,7 @@ export function SiteChrome({ children, announcement, openingHours }: Props) {
   }
 
   return (
-    <>
+    <ImageSwapProvider swaps={imageSwaps}>
       {announcement && (
         <Link
           href="/aktuality"
@@ -36,6 +38,6 @@ export function SiteChrome({ children, announcement, openingHours }: Props) {
       <Footer openingHours={openingHours} />
       <ChatWidget />
       <LiveEditGate />
-    </>
+    </ImageSwapProvider>
   );
 }
