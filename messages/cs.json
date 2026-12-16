@@ -331,7 +331,8 @@
     "oldest": "Od nejstarších",
     "sort": "Řazení",
     "empty": "Zatím tu žádná aktualita není.",
-    "all": "Všechny aktuality"
+    "all": "Všechny aktuality",
+    "readMore": "Číst dál"
   },
   "faq": {
     "title": "Dotazy a odpovědi",
@@ -445,7 +446,7 @@
     "timeTitle": "Jak dlouho je máme",
     "time": "Po dobu potřebnou k vyřízení rezervace nebo zprávy a dál jen tehdy, když nám to ukládá zákon, například kvůli účetnictví nebo evidenci ubytovaných.",
     "cookiesTitle": "Cookies",
-    "cookies": "Web nepoužívá reklamní ani sledovací cookies. Pamatuje si jen zvolený jazyk a vaši volbu v liště cookies. Mapu na stránce Kontakt zobrazuje Google, který může použít vlastní cookies, proto ji načteme jen s vaším souhlasem. Volbu změníte odkazem Nastavení cookies v patičce webu.",
+    "cookies": "Web nepoužívá reklamní ani sledovací cookies. Pamatuje si jen zvolený jazyk a vaši volbu v liště cookies. Mapu na stránce Kontakt zobrazuje Google, který může použít vlastní cookies, proto ji načteme jen s vaším souhlasem. Volbu změníte odkazem Nastavení cookies v patičce webu. Návštěvnost webu počítáme bez cookies: ukládáme jen denní součty (kolik lidí přišlo, na které stránky, zda z vyhledávače nebo z jiného webu a zda z mobilu), nikdy adresu připojení ani nic, podle čeho by šlo poznat konkrétního člověka.",
     "rightsTitle": "Vaše práva",
     "rights": "Můžete se zeptat, jaké údaje o vás máme, a chtít je opravit, vymazat nebo omezit jejich zpracování. Stačí napsat na info@bauernhof.cz. Stížnost můžete podat u Úřadu pro ochranu osobních údajů, www.uoou.gov.cz.",
     "newsletterTitle": "Newsletter",

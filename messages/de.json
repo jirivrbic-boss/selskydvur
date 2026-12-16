@@ -331,7 +331,8 @@
     "oldest": "Älteste zuerst",
     "sort": "Sortierung",
     "empty": "Noch keine Neuigkeiten.",
-    "all": "Alle Neuigkeiten"
+    "all": "Alle Neuigkeiten",
+    "readMore": "Weiterlesen"
   },
   "faq": {
     "title": "Fragen und Antworten",
@@ -445,7 +446,7 @@
     "timeTitle": "Wie lange wir sie behalten",
     "time": "So lange, wie es für die Reservierung oder Nachricht nötig ist, und darüber hinaus nur, wenn es das Gesetz verlangt, zum Beispiel für die Buchhaltung oder das Gästeverzeichnis.",
     "cookiesTitle": "Cookies",
-    "cookies": "Die Website verwendet keine Werbe- oder Tracking-Cookies. Sie merkt sich nur Ihre Sprache und Ihre Wahl in der Cookie-Leiste. Die Karte auf der Kontaktseite stammt von Google, das eigene Cookies verwenden kann, deshalb laden wir sie nur mit Ihrer Zustimmung. Ihre Wahl ändern Sie über den Link Cookie-Einstellungen in der Fußzeile.",
+    "cookies": "Die Website verwendet keine Werbe- oder Tracking-Cookies. Sie merkt sich nur Ihre Sprache und Ihre Wahl in der Cookie-Leiste. Die Karte auf der Kontaktseite stammt von Google, das eigene Cookies verwenden kann, deshalb laden wir sie nur mit Ihrer Zustimmung. Ihre Wahl ändern Sie über den Link Cookie-Einstellungen in der Fußzeile. Die Besucherzahlen zählen wir ohne Cookies: Wir speichern nur Tagessummen (wie viele Leute kamen, welche Seiten, ob über eine Suchmaschine oder eine andere Seite und ob vom Handy), nie Ihre Verbindungsadresse oder etwas, woran man Sie erkennen könnte.",
     "rightsTitle": "Ihre Rechte",
     "rights": "Sie können fragen, welche Daten wir über Sie haben, und sie berichtigen, löschen oder einschränken lassen. Schreiben Sie einfach an info@bauernhof.cz. Beschwerden nimmt das tschechische Amt für den Schutz personenbezogener Daten entgegen, www.uoou.gov.cz.",
     "newsletterTitle": "Newsletter",

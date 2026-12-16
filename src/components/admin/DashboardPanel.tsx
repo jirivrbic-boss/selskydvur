@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "@/i18n/routing";
 import { StatusBadge } from "@/components/admin/AdminUi";
+import { StatsSection } from "@/components/admin/StatsSection";
 import { useInbox } from "@/components/admin/InboxContext";
 import { useAuth } from "@/contexts/AuthContext";
 import { fetchStatus, type ServerStatus } from "@/lib/admin-api";
@@ -88,6 +89,8 @@ export function DashboardPanel() {
         {can("texts") && <Link href="/admin/texty" className="btn-secondary btn-small">Upravit texty webu</Link>}
         {can("calendar") && <Link href="/admin/kalendar" className="btn-secondary btn-small">Zabrat den v kalendáři</Link>}
       </div>
+
+      <StatsSection />
     </div>
   );
 }

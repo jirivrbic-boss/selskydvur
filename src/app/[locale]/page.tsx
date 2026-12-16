@@ -26,6 +26,13 @@ export async function generateMetadata({ params }: Props) {
   };
 }
 
+/** Začátek textu do dvou tří řádků, celý text je na stránce Aktuality. */
+function excerpt(text: string, max = 160) {
+  const flat = text.replace(/\s+/g, " ").trim();
+  if (flat.length <= max) return flat;
+  return `${flat.slice(0, flat.lastIndexOf(" ", max)).replace(/[,.;:–-]+$/, "")}…`;
+}
+
 export default async function HomePage({ params }: Props) {
   const { locale } = await params;
   // Adresy jako /favicon.ico sem spadnou místo jazyka a patří na 404.
@@ -92,7 +99,8 @@ export default async function HomePage({ params }: Props) {
                       <span className="mt-1 block font-serif text-2xl font-semibold leading-tight group-hover:text-olive">
                         {localize(item.title, locale)}
                       </span>
-                      <span className="mt-2 line-clamp-4 block whitespace-pre-line text-wood-dark">{localize(item.body, locale)}</span>
+                      <span className="mt-2 line-clamp-3 text-wood-dark">{excerpt(localize(item.body, locale))}</span>
+                      <span className="mt-2 inline-block font-semibold text-olive underline-offset-4 group-hover:underline">{tNews("readMore")}</span>
                     </Link>
                   </li>
                 ))}

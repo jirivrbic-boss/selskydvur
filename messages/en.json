@@ -331,7 +331,8 @@
     "oldest": "Oldest first",
     "sort": "Sorting",
     "empty": "There is no news yet.",
-    "all": "All news"
+    "all": "All news",
+    "readMore": "Read more"
   },
   "faq": {
     "title": "Questions and answers",
@@ -445,7 +446,7 @@
     "timeTitle": "How long we keep them",
     "time": "As long as needed to handle your booking or message, and longer only where the law requires it, for example for accounting or the register of guests.",
     "cookiesTitle": "Cookies",
-    "cookies": "The website uses no advertising or tracking cookies. It only remembers your language and your choice in the cookie bar. The map on the Contact page is provided by Google, which may use its own cookies, so we only load it with your consent. Change your choice with the Cookie settings link in the footer.",
+    "cookies": "The website uses no advertising or tracking cookies. It only remembers your language and your choice in the cookie bar. The map on the Contact page is provided by Google, which may use its own cookies, so we only load it with your consent. Change your choice with the Cookie settings link in the footer. We count visits without cookies: we store only daily totals (how many people came, which pages, whether from a search engine or another site and whether on a phone), never your connection address or anything that could identify you.",
     "rightsTitle": "Your rights",
     "rights": "You can ask what details we hold about you and have them corrected, deleted or restricted. Just write to info@bauernhof.cz. You can lodge a complaint with the Czech Office for Personal Data Protection, www.uoou.gov.cz.",
     "newsletterTitle": "Newsletter",
