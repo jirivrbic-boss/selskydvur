@@ -8,7 +8,7 @@ export interface DayView {
   disabled?: boolean;
   /** Popis stavu pro čtečky a bublinu nad dnem. */
   hint?: string;
-  tone?: "free" | "taken" | "range" | "selected" | "muted";
+  tone?: "free" | "taken" | "range" | "selected" | "muted" | "closed";
   extra?: ReactNode;
 }
 
@@ -18,6 +18,7 @@ const tones = {
   range: "bg-ochre-light",
   selected: "bg-wood-deep text-cream",
   muted: "bg-transparent text-wood-dark/50",
+  closed: "closed-day text-wood-dark",
 };
 
 /** Měsíční mřížka společná pro veřejný kalendář, rezervace i administraci. */

@@ -11,19 +11,24 @@ import { refreshWeb } from "@/lib/admin-api";
 import { formatLongDay, pragueNow } from "@/lib/dates";
 import { getFirebaseDb } from "@/lib/firebase";
 import { localize } from "@/lib/localized";
+import { areas, closuresOn, type Area } from "@/lib/hours";
 import { freeRooms } from "@/lib/occupancy";
 import type { EventDoc } from "@/types/firestore";
+
+const closedLabels: Record<Area, string> = { restaurant: "Restaurace zavřená", pension: "Penzion zavřený", events: "Svatby a akce zavřené" };
 
 const kinds = { public: "Veřejná akce", wedding: "Svatba", private: "Soukromá akce" };
 
 export function CalendarPanel() {
-  const { rooms, stays, events, state } = useAvailability();
+  const { rooms, stays, events, hours, state } = useAvailability();
   const [selected, setSelected] = useState(pragueNow().date);
   const [editing, setEditing] = useState<EventDoc | null>(null);
   const { run, busy } = useAction();
   const total = Math.max(1, rooms.reduce((sum, r) => sum + r.count, 0));
   const free = (key: string) => rooms.reduce((sum, r) => sum + freeRooms(r, stays, key), 0);
   const dayEvents = events.filter((e) => e.date === selected);
+  const closures = closuresOn(hours, selected);
+  const special = (key: string) => closuresOn(hours, key).filter((c) => c.special);
 
   return (
     <div>
@@ -34,14 +39,21 @@ export function CalendarPanel() {
             <MonthCalendar
               onSelect={(key) => { setSelected(key); setEditing(null); }}
               day={(key) => ({
-                tone: key === selected ? "selected" : events.some((e) => e.date === key) ? "taken" : "free",
-                hint: events.filter((e) => e.date === key).map((e) => e.title).join(", ") || undefined,
+                tone: key === selected ? "selected" : events.some((e) => e.date === key) ? "taken" : special(key).length ? "closed" : "free",
+                hint: [...special(key).map((c) => closedLabels[c.area]), ...events.filter((e) => e.date === key).map((e) => e.title)].join(", ") || undefined,
                 extra: <OccupancyBar share={1 - free(key) / total} />,
               })}
             />
           </div>
           <div key={selected} className="rise-in">
             <h2 className="text-2xl font-semibold first-letter:uppercase">{formatLongDay(selected, "cs")}</h2>
+            {closures.length > 0 && (
+              <p className="closed-day mt-2 rounded-md p-3 font-semibold">
+                {closures.length === areas.length ? "Celý statek má zavřeno" : closures.map((c) => closedLabels[c.area]).join(", ")}
+                {closures.find((c) => c.note)?.note && `, ${closures.find((c) => c.note)!.note}`}
+                <span className="block text-sm font-normal">Mění se v části Provozní doba.</span>
+              </p>
+            )}
             <ul className="mt-2">
               {rooms.map((r) => <li key={r.id}>{localize(r.name, "cs")}: volno {freeRooms(r, stays, selected)} z {r.count}</li>)}
             </ul>

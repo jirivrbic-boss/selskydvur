@@ -7,8 +7,11 @@ import { useAction, useToast } from "@/components/admin/Toast";
 import { refreshWeb } from "@/lib/admin-api";
 import { formatDay, pragueNow } from "@/lib/dates";
 import { getFirebaseDb } from "@/lib/firebase";
-import { emptyHours, hoursForDate, upcomingExceptions, type DayHours, type Hours, type HoursException } from "@/lib/hours";
+import { areas, emptyHours, exceptionAreas, hoursForDate, upcomingExceptions, type Area, type DayHours, type Hours, type HoursException } from "@/lib/hours";
 import { plain, useDocument } from "@/lib/use-firestore";
+
+const areaLabels: Record<Area, string> = { restaurant: "Restaurace", pension: "Penzion", events: "Svatby a akce" };
+const areaList = (list: Area[]) => (list.length === areas.length ? "Celý statek" : list.map((a) => areaLabels[a]).join(", "));
 
 const dayNames = ["Pondělí", "Úterý", "Středa", "Čtvrtek", "Pátek", "Sobota", "Neděle"];
 
@@ -104,7 +107,7 @@ function TodayCard({ hours, busy, onChange }: { hours: Hours; busy: boolean; onC
   const changed = hours.exceptions.some((e) => e.id === `den-${today}`);
   const [range, setRange] = useState<DayHours | null>(null);
   const others = hours.exceptions.filter((e) => e.id !== `den-${today}`);
-  const set = (day: DayHours, done: string) => onChange([...others, { ...day, id: `den-${today}`, from: today, to: today, note: "" }], done);
+  const set = (day: DayHours, done: string) => onChange([...others, { ...day, id: `den-${today}`, from: today, to: today, note: "", areas: ["restaurant"] }], done);
 
   return (
     <section className={`rounded-md p-5 md:p-7 ${now.closed ? "bg-brick text-cream" : "bg-forest text-cream"}`}>
@@ -138,7 +141,7 @@ function TodayCard({ hours, busy, onChange }: { hours: Hours; busy: boolean; onC
 
 function Exceptions({ hours, busy, onChange }: { hours: Hours; busy: boolean; onChange: ChangeExceptions }) {
   const today = pragueNow().date;
-  const empty = { from: today, to: today, note: "", closed: true, open: "11:00", close: "15:00" };
+  const empty = { from: today, to: today, note: "", closed: true, open: "11:00", close: "15:00", areas: ["restaurant"] as Area[] };
   const [form, setForm] = useState(empty);
   const list = upcomingExceptions(hours);
   const set = (change: Partial<typeof form>) => setForm({ ...form, ...change });
@@ -146,19 +149,23 @@ function Exceptions({ hours, busy, onChange }: { hours: Hours; busy: boolean; on
   async function add(e: FormEvent) {
     e.preventDefault();
     const to = form.to < form.from ? form.from : form.to;
-    if (await onChange([...hours.exceptions, { ...form, to, id: crypto.randomUUID() }], "Změna je na webu.")) setForm(empty);
+    if (!form.areas.length) return;
+    // Jiný čas má smysl jen u restaurace, ostatní provozy jsou buď otevřené, nebo zavřené.
+    const closed = form.closed || !form.areas.includes("restaurant");
+    if (await onChange([...hours.exceptions, { ...form, closed, to, id: crypto.randomUUID() }], "Změna je na webu i v kalendáři.")) setForm(empty);
   }
 
   return (
     <section>
-      <h2 className="text-2xl font-semibold">Svátky, dovolená a jiné výjimky</h2>
+      <h2 className="text-2xl font-semibold">Zavřeno, svátky a jiné výjimky</h2>
+      <p className="mt-1 text-wood-dark">Zavřít jde restauraci, penzion, svatby a akce, nebo celý statek. Hosté to uvidí v kalendáři a na zavřené dny nepůjde poslat rezervaci.</p>
       {list.length > 0 && (
         <ul className="mt-4 space-y-2">
           {list.map((e) => (
             <li key={e.id} className="paper-card flex flex-wrap items-center justify-between gap-3 p-4">
               <div>
                 <p className="font-semibold">{e.from === e.to ? formatDay(e.from, "cs") : `${formatDay(e.from, "cs")} – ${formatDay(e.to, "cs")}`}</p>
-                <p>{e.closed ? "Zavřeno" : `${e.open}–${e.close}`}{e.note && `, ${e.note}`}</p>
+                <p><span className="font-semibold">{areaList(exceptionAreas(e))}</span>: {e.closed ? "zavřeno" : `${e.open}–${e.close}`}{e.note && `, ${e.note}`}</p>
               </div>
               <ConfirmButton disabled={busy} question="Opravdu zrušit?" onConfirm={() => onChange(hours.exceptions.filter((x) => x.id !== e.id), "Výjimka je zrušená.")}>Zrušit</ConfirmButton>
             </li>
@@ -170,12 +177,36 @@ function Exceptions({ hours, busy, onChange }: { hours: Hours; busy: boolean; on
           <Field label="Od"><input type="date" required min={today} value={form.from} onChange={(e) => set({ from: e.target.value, to: form.to < e.target.value ? e.target.value : form.to })} className="field-input" /></Field>
           <Field label="Do (včetně)"><input type="date" required min={form.from} value={form.to} onChange={(e) => set({ to: e.target.value })} className="field-input" /></Field>
         </div>
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-          <Toggle checked={!form.closed} onChange={(open) => set({ closed: !open })}>{form.closed ? "Zavřeno" : "Otevřeno jinak"}</Toggle>
-          {!form.closed && <TimeRange day={form} label="Výjimka" onChange={set} />}
-        </div>
+        <fieldset>
+          <legend className="field-label">Čeho se to týká</legend>
+          <div className="flex flex-wrap gap-2">
+            {areas.map((a) => (
+              <button
+                key={a}
+                type="button"
+                aria-pressed={form.areas.includes(a)}
+                onClick={() => set({ areas: form.areas.includes(a) ? form.areas.filter((x) => x !== a) : areas.filter((x) => x === a || form.areas.includes(x)) })}
+                className="chip px-3 py-1.5"
+              >
+                {areaLabels[a]}
+              </button>
+            ))}
+            <button type="button" aria-pressed={form.areas.length === areas.length} onClick={() => set({ areas: [...areas], closed: true })} className="chip px-3 py-1.5">
+              Celý statek
+            </button>
+          </div>
+          {!form.areas.length && <p className="mt-2 font-semibold text-brick">Vyberte aspoň jeden provoz.</p>}
+        </fieldset>
+        {form.areas.length === 1 && form.areas[0] === "restaurant" ? (
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <Toggle checked={!form.closed} onChange={(open) => set({ closed: !open })}>{form.closed ? "Zavřeno" : "Otevřeno jinak"}</Toggle>
+            {!form.closed && <TimeRange day={form} label="Výjimka" onChange={set} />}
+          </div>
+        ) : (
+          <p className="font-semibold">V těchto dnech bude zavřeno.</p>
+        )}
         <Field label="Důvod, uvidí ho hosté (nepovinné)"><input maxLength={120} value={form.note} placeholder="Soukromá akce" onChange={(e) => set({ note: e.target.value })} className="field-input" /></Field>
-        <button type="submit" disabled={busy} className="btn-primary btn-small">Přidat výjimku</button>
+        <button type="submit" disabled={busy || !form.areas.length} className="btn-primary btn-small">Přidat výjimku</button>
       </form>
     </section>
   );

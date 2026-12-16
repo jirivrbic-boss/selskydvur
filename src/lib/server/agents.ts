@@ -5,7 +5,9 @@ import { z } from "zod";
 import { getSiteMessages } from "@/i18n/messages";
 import { contact } from "@/lib/contact";
 import { addDays, formatDay, pragueNow } from "@/lib/dates";
-import { upcomingExceptions } from "@/lib/hours";
+import { exceptionAreas, upcomingExceptions, type Area } from "@/lib/hours";
+
+const areaNames: Record<Area, string> = { restaurant: "restaurace", pension: "penzion", events: "svatby a akce" };
 import { freeRooms } from "@/lib/occupancy";
 import { getCalendar, getFaq, getHours, getMenu, getNews, getPension } from "@/lib/server/public-data";
 import { faqCategories, type Draft, type FaqCategory, type Localized } from "@/types/firestore";
@@ -65,11 +67,13 @@ async function siteFacts() {
 
   return [
     `KONTAKT\n${contact.street}, ${contact.city}\nPevná linka: ${contact.phone}\nE-mail: ${contact.email}`,
-    `PROVOZNÍ DOBA RESTAURACE\n${
+    `PROVOZNÍ DOBA RESTAURACE A ZAVŘENÉ DNY\n${
       hours
         ? [
             ...hours.week.map((d, i) => `${days[i]}: ${span(d)}`),
-            ...upcomingExceptions(hours).map((e) => `Výjimka ${e.from} až ${e.to}: ${span(e)}. ${e.note}`),
+            ...upcomingExceptions(hours).map(
+              (e) => `Výjimka ${e.from} až ${e.to} (${exceptionAreas(e).map((a) => areaNames[a]).join(", ")}): ${span(e)}. ${e.note}`
+            ),
           ].join("\n")
         : "Není vyplněná, odkaž na telefon."
     }`,

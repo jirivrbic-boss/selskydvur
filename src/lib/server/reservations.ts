@@ -3,8 +3,8 @@ import { randomBytes, timingSafeEqual } from "node:crypto";
 import { FieldValue } from "firebase-admin/firestore";
 import { revalidateTag } from "next/cache";
 import { z } from "zod";
-import { addDays, pragueNow } from "@/lib/dates";
-import { hoursForDate } from "@/lib/hours";
+import { addDays, nightsBetween, pragueNow } from "@/lib/dates";
+import { isClosed } from "@/lib/hours";
 import { calendarEntry, freeForStay } from "@/lib/occupancy";
 import { ApiError, db, limitRecipient } from "@/lib/server/admin";
 import { PUBLIC_TAG } from "@/lib/server/firestore-rest";
@@ -131,12 +131,16 @@ async function notifyAbout(r: Reservation, headline: string) {
 /** Nová žádost z webu. Vrací práci, která má proběhnout až po odpovědi návštěvníkovi. */
 export async function requestReservation(input: z.infer<typeof reservationSchema>, locale: z.infer<typeof localeSchema>) {
   checkTerms(input.type, input);
-  if ((input.type === "wedding" || input.type === "event") && (await isDayBlocked(input.date!))) {
+  const isEvent = input.type === "wedding" || input.type === "event";
+  if (isEvent && (await isDayBlocked(input.date!))) {
     throw new ApiError(409, "date-taken");
   }
-  if (input.type === "table") {
-    const hours = await getHours();
-    if (hours && hoursForDate(hours, input.date!).closed) throw new ApiError(409, "closed");
+  // Zavřené dny z administrace: restaurace pro stoly, penzion pro noci, sál pro svatby a akce.
+  const hours = await getHours();
+  if (input.type === "table" && isClosed(hours, input.date!, "restaurant")) throw new ApiError(409, "closed");
+  if (isEvent && isClosed(hours, input.date!, "events")) throw new ApiError(409, "closed");
+  if (input.type === "room" && nightsBetween(input.checkIn!, input.checkOut!).some((night) => isClosed(hours, night, "pension"))) {
+    throw new ApiError(409, "closed");
   }
   if (input.type === "room") await freeRoomsFor(input);
   await limitRecipient(input.email);

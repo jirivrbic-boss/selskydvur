@@ -8,7 +8,7 @@
     "pension": "Guesthouse",
     "restaurant": "Restaurant",
     "trips": "Trips",
-    "events": "Events",
+    "events": "Calendar",
     "gallery": "Gallery",
     "reviews": "Reviews",
     "contact": "Contact",
@@ -20,7 +20,7 @@
     "faq": "Questions"
   },
   "home": {
-    "heroSubtitle": "Home-style Czech cooking, 16 rooms and a yard full of animals in Nový Drahov near Skalná.",
+    "heroSubtitle": "Home-style Czech cooking and 16 rooms in Nový Drahov near Skalná, a short walk from the Soos reserve.",
     "ctaReserve": "Book a table",
     "ctaFinalTitle": "Come and see us",
     "ctaFinalDesc": "Weekends get busy. It is best to book a table or room ahead.",
@@ -40,11 +40,11 @@
       "drawingLabel": "Drawing of the farmstead, every building can be opened",
       "deer": {
         "name": "Fallow deer",
-        "title": "Deer behind the fence",
-        "text": "Our herd of fallow deer grazes on the meadow behind the farm. Their meat goes into venison dishes you won't easily find anywhere else.",
-        "fact": "Venison specialties are on the menu",
-        "cta": "See the menu",
-        "alt": "Fallow deer on the meadow behind the farm"
+        "title": "Fallow deer behind the fence",
+        "text": "We keep a small herd of fallow deer on the meadow behind the farm. It is the owner's hobby, and you can watch them behind the enclosure fence right in the village.",
+        "fact": "The enclosure is right by the farm, just take a walk",
+        "cta": "Photos of the farm",
+        "alt": "Fallow deer in the enclosure behind the farm"
       },
       "pension": {
         "name": "Guesthouse",
@@ -55,12 +55,12 @@
         "alt": "Guesthouse room"
       },
       "yard": {
-        "name": "Yard",
-        "title": "A yard full of animals",
-        "text": "Geese and goats wander the yard and children can see them up close. While you eat, they have plenty to watch.",
-        "fact": "You can see the animals from the garden seating",
-        "cta": "Photos of the farm",
-        "alt": "Geese in the farmyard"
+        "name": "Bike storage",
+        "title": "Bike storage for cyclists",
+        "text": "Arrived by bike? Guests staying at the guesthouse can store their bikes with us overnight and set off again along cycle route 2133 in the morning.",
+        "fact": "Bike storage for overnight guests",
+        "cta": "Book a room",
+        "alt": "Farm courtyard with arcades"
       },
       "restaurant": {
         "name": "Restaurant",
@@ -170,7 +170,15 @@
     "legendEvent": "Wedding or event",
     "legendRooms": "Rooms: the fuller the bar, the fewer left",
     "loadError": "The calendar could not be loaded.",
-    "night": "Night of {date}"
+    "night": "Night of {date}",
+    "legendClosed": "Closed",
+    "closedTitle": "On this day",
+    "closedArea": {
+      "restaurant": "The restaurant is closed",
+      "pension": "The guesthouse is closed",
+      "events": "No weddings or events"
+    },
+    "closedAll": "The whole farm is closed"
   },
   "gallery": {
     "title": "Gallery",
@@ -287,7 +295,9 @@
     "another": "Send another request",
     "less": "Less",
     "more": "More",
-    "pickRoom": "Please choose a room."
+    "pickRoom": "Please choose a room.",
+    "closedPension": "The guesthouse is closed on this day.",
+    "closedEvents": "We do not take weddings or events on this day."
   },
   "footer": {
     "rights": "All rights reserved",

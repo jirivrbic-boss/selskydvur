@@ -7,7 +7,7 @@ import { Stepper } from "@/components/ui/Stepper";
 import { HoneyPot } from "@/components/ui/HoneyPot";
 import { PrivacyNote } from "@/components/ui/PrivacyNote";
 import { addDays, formatDay, nightsBetween, pragueNow } from "@/lib/dates";
-import { hoursForDate, tableTimes } from "@/lib/hours";
+import { hoursForDate, isClosed, tableTimes } from "@/lib/hours";
 import { localize } from "@/lib/localized";
 import { freeForStay, freeRooms } from "@/lib/occupancy";
 import { useCalendarData } from "@/lib/use-calendar-data";
@@ -81,14 +81,17 @@ export function ReservationWizard() {
   const room = rooms.find((r) => r.id === form.roomTypeId);
   const times = data?.hours && form.date ? tableTimes(hoursForDate(data.hours, form.date)) : [];
   const blocked = (key: string) => Boolean(data?.events.some((e) => e.date === key && e.blocks));
-  const closed = (key: string) => Boolean(data?.hours && hoursForDate(data.hours, key).closed);
+  const closed = (key: string) => isClosed(data?.hours, key, "restaurant");
+  const pensionClosed = (key: string) => isClosed(data?.hours, key, "pension");
+  const eventsClosed = (key: string) => isClosed(data?.hours, key, "events");
+  const stayHitsClosed = Boolean(form.checkIn && form.checkOut && nightsBetween(form.checkIn, form.checkOut).some(pensionClosed));
   const freeInStay = room && form.checkIn && form.checkOut ? freeForStay(room, data!.stays, form.checkIn, form.checkOut) : null;
 
   const complete: Record<Step, boolean> = {
     type: form.type !== null,
     date: isRoom
-      ? Boolean(form.checkIn && form.checkOut)
-      : Boolean(form.date && (form.type !== "table" || form.time)) && !(isEvent && blocked(form.date)),
+      ? Boolean(form.checkIn && form.checkOut) && !stayHitsClosed
+      : Boolean(form.date && (form.type !== "table" || form.time)) && !(isEvent && (blocked(form.date) || eventsClosed(form.date))),
     details: isRoom ? Boolean(form.roomTypeId) : !isEvent || form.details.trim().length > 4,
     contact: true,
   };
@@ -210,16 +213,21 @@ export function ReservationWizard() {
                 if (key < today) return { disabled: true, tone: "muted" };
                 if (isRoom) {
                   if (key === form.checkIn || key === form.checkOut) return { tone: "selected" };
+                  // Den odjezdu smí padnout na zavřený den, noc v něm ne.
+                  const arriving = !form.checkIn || Boolean(form.checkOut) || key <= form.checkIn;
+                  if (pensionClosed(key) && arriving) return { disabled: true, tone: "closed", hint: t("closedPension") };
                   if (form.checkOut && key > form.checkIn && key < form.checkOut) return { tone: "range" };
                   const free = rooms.reduce((sum, r) => sum + freeRooms(r, data!.stays, key), 0);
                   return data && free === 0 ? { tone: "taken", hint: t("freeCount", { count: 0 }) } : {};
                 }
                 if (isEvent && blocked(key)) return { disabled: true, tone: "taken", hint: t("dayTaken") };
-                if (form.type === "table" && closed(key)) return { disabled: true, tone: "muted", hint: t("closedDay") };
+                if (isEvent && eventsClosed(key)) return { disabled: true, tone: "closed", hint: t("closedEvents") };
+                if (form.type === "table" && closed(key)) return { disabled: true, tone: "closed", hint: t("closedDay") };
                 return { tone: key === form.date ? "selected" : "free" };
               }}
             />
             {isEvent && form.date && blocked(form.date) && <p className="mt-4 font-semibold text-brick">{t("dayTaken")}</p>}
+            {stayHitsClosed && <p className="mt-4 font-semibold text-brick">{t("closedPension")}</p>}
             {isRoom && form.checkIn && form.checkOut && (
               <p className="mt-4 text-lg font-semibold">
                 {formatDay(form.checkIn, locale)} – {formatDay(form.checkOut, locale)},{" "}

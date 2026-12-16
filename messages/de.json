@@ -8,7 +8,7 @@
     "pension": "Pension",
     "restaurant": "Restaurant",
     "trips": "Ausflüge",
-    "events": "Termine",
+    "events": "Kalender",
     "gallery": "Galerie",
     "reviews": "Bewertungen",
     "contact": "Kontakt",
@@ -20,7 +20,7 @@
     "faq": "Fragen"
   },
   "home": {
-    "heroSubtitle": "Böhmische Hausmannskost, 16 Zimmer und ein Hof mit Tieren in Nový Drahov bei Skalná.",
+    "heroSubtitle": "Böhmische Hausmannskost und 16 Zimmer in Nový Drahov bei Skalná, nur ein kurzer Weg zum Naturschutzgebiet Soos.",
     "ctaReserve": "Tisch reservieren",
     "ctaFinalTitle": "Besuchen Sie uns",
     "ctaFinalDesc": "Am Wochenende ist es oft voll. Reservieren Sie Tisch oder Zimmer am besten im Voraus.",
@@ -40,11 +40,11 @@
       "drawingLabel": "Zeichnung des Bauernhofs, jedes Gebäude lässt sich öffnen",
       "deer": {
         "name": "Damwild",
-        "title": "Damhirsche hinter dem Zaun",
-        "text": "Auf der Wiese hinter dem Hof weidet unsere Damwildherde. Aus ihrem Fleisch kochen wir Wildspezialitäten, die Sie anderswo kaum bekommen.",
-        "fact": "Damwildspezialitäten stehen auf der Speisekarte",
-        "cta": "Speisekarte ansehen",
-        "alt": "Damwild auf der Wiese hinter dem Hof"
+        "title": "Damwild hinter dem Zaun",
+        "text": "Auf der Wiese hinter dem Hof halten wir eine kleine Damwildherde. Sie ist das Hobby des Hofbesitzers, und Sie können die Tiere hinter dem Gehegezaun direkt im Dorf beobachten.",
+        "fact": "Das Gehege liegt direkt am Hof, ein kurzer Spaziergang",
+        "cta": "Fotos vom Hof",
+        "alt": "Damwild im Gehege hinter dem Hof"
       },
       "pension": {
         "name": "Pension",
@@ -55,12 +55,12 @@
         "alt": "Zimmer in der Pension"
       },
       "yard": {
-        "name": "Hof",
-        "title": "Ein Hof voller Tiere",
-        "text": "Gänse und Ziegen laufen über den Hof, Kinder können sie aus der Nähe sehen. Während Sie essen, ist für Unterhaltung gesorgt.",
-        "fact": "Die Tiere sehen Sie auch vom Gartenplatz aus",
-        "cta": "Fotos vom Hof",
-        "alt": "Gänse auf dem Bauernhof"
+        "name": "Fahrradraum",
+        "title": "Fahrradraum für Radfahrer",
+        "text": "Mit dem Rad angereist? Pensionsgäste können ihre Fahrräder über Nacht bei uns unterstellen und morgens auf dem Radweg Nr. 2133 weiterfahren.",
+        "fact": "Fahrradabstellraum für Übernachtungsgäste",
+        "cta": "Zimmer reservieren",
+        "alt": "Hof mit Arkaden"
       },
       "restaurant": {
         "name": "Restaurant",
@@ -170,7 +170,15 @@
     "legendEvent": "Hochzeit oder Feier",
     "legendRooms": "Zimmer: je voller, desto weniger frei",
     "loadError": "Der Kalender konnte nicht geladen werden.",
-    "night": "Nacht vom {date}"
+    "night": "Nacht vom {date}",
+    "legendClosed": "Geschlossen",
+    "closedTitle": "An diesem Tag",
+    "closedArea": {
+      "restaurant": "Das Restaurant ist geschlossen",
+      "pension": "Die Pension ist geschlossen",
+      "events": "Keine Hochzeiten oder Feiern"
+    },
+    "closedAll": "Der ganze Hof ist geschlossen"
   },
   "gallery": {
     "title": "Galerie",
@@ -287,7 +295,9 @@
     "another": "Weitere Anfrage senden",
     "less": "Weniger",
     "more": "Mehr",
-    "pickRoom": "Bitte wählen Sie ein Zimmer."
+    "pickRoom": "Bitte wählen Sie ein Zimmer.",
+    "closedPension": "An diesem Tag ist die Pension geschlossen.",
+    "closedEvents": "An diesem Tag nehmen wir keine Hochzeiten oder Feiern an."
   },
   "footer": {
     "rights": "Alle Rechte vorbehalten",

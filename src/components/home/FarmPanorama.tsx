@@ -16,9 +16,9 @@ interface Spot {
 }
 
 const spots: Spot[] = [
-  { id: "deer", image: "/Fotky/Exterier_Dvur/nove-17-scaled.jpg", position: "60% 60%", href: "/restaurace", pin: [150, 262] },
+  { id: "deer", image: "/Fotky/Exterier_Dvur/nove-17-scaled.jpg", position: "60% 60%", href: "/galerie", pin: [150, 262] },
   { id: "pension", image: "/Fotky/Penzion_Pokoje/aDSC_0919.jpg", href: "/rezervace?typ=pokoj", pin: [590, 196] },
-  { id: "yard", image: "/Fotky/Exterier_Dvur/nove-12-scaled.jpg", href: "/galerie", pin: [830, 242] },
+  { id: "yard", image: "/Fotky/Exterier_Dvur/DSC_7546.jpg", href: "/rezervace?typ=pokoj", pin: [830, 242] },
   { id: "restaurant", image: "/Fotky/Interier_Restaurace/nove-24-1-scaled-2.jpg", href: "/restaurace", pin: [1060, 210] },
   { id: "terrace", image: "/Fotky/Exterier_Dvur/DSC_7537.jpg", href: "/rezervace", pin: [1305, 292] },
   { id: "hall", image: "/Fotky/Akce/aDSC_0844-2.jpg", href: "/rezervace?typ=svatba", pin: [1457, 200] },

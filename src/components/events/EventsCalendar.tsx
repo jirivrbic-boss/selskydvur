@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { MonthCalendar } from "@/components/calendar/MonthCalendar";
 import { formatLongDay, pragueNow } from "@/lib/dates";
+import { areas, closuresOn } from "@/lib/hours";
 import { localize } from "@/lib/localized";
 import { freeRooms } from "@/lib/occupancy";
 import { useCalendarData } from "@/lib/use-calendar-data";
@@ -31,13 +32,17 @@ export function EventsCalendar() {
   if (failed) return <p role="alert" className="text-lg font-semibold text-brick">{t("loadError")}</p>;
   if (!data) return <p role="status" className="text-wood-dark">{tCommon("loading")}</p>;
 
-  const { events, stays, rooms } = data;
+  const { events, stays, rooms, hours } = data;
   const total = rooms.reduce((sum, r) => sum + r.count, 0);
   const free = (key: string) => rooms.reduce((sum, r) => sum + freeRooms(r, stays, key), 0);
   const title = (e: EventDoc) => (e.kind === "wedding" || e.kind === "private" ? t(`kinds.${e.kind}`) : e.title);
   const dayEvents = events.filter((e) => e.date === selected);
   const blocker = dayEvents.find((e) => e.blocks);
   const past = selected < today;
+  const closures = closuresOn(hours, selected);
+  const closed = (area: (typeof areas)[number]) => closures.some((c) => c.area === area);
+  // Běžné pondělní zavření restaurace kalendář nebarví, jen mimořádné dny.
+  const specialClosure = (key: string) => closuresOn(hours, key).filter((c) => c.special);
 
   return (
     <div className="grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
@@ -46,9 +51,10 @@ export function EventsCalendar() {
           onSelect={setSelected}
           day={(key) => {
             const list = events.filter((e) => e.date === key);
+            const shut = key >= today ? specialClosure(key) : [];
             return {
-              tone: key === selected ? "selected" : key < today ? "muted" : list.length ? "taken" : "free",
-              hint: list.map(title).join(", ") || undefined,
+              tone: key === selected ? "selected" : key < today ? "muted" : list.length ? "taken" : shut.length ? "closed" : "free",
+              hint: [...shut.map((c) => t(`closedArea.${c.area}`)), ...list.map(title)].join(", ") || undefined,
               extra: key >= today && <OccupancyBar share={1 - free(key) / Math.max(1, total)} />,
             };
           }}
@@ -59,6 +65,9 @@ export function EventsCalendar() {
           </li>
           <li className="flex items-center gap-2">
             <span className="h-4 w-4 rounded bg-brick/25" /> {t("legendEvent")}
+          </li>
+          <li className="flex items-center gap-2">
+            <span className="closed-day h-4 w-4 rounded ring-1 ring-wood-light" /> {t("legendClosed")}
           </li>
           <li className="flex items-center gap-2">
             <span className="h-1.5 w-6 rounded-full bg-forest" /> {t("legendRooms")}
@@ -73,25 +82,42 @@ export function EventsCalendar() {
           <p className="mt-4 text-lg text-wood-dark">{t("past")}</p>
         ) : (
           <>
-            <p className={`mt-5 rounded-md p-4 text-lg font-semibold ${blocker ? "bg-brick/10 text-brick" : "bg-forest/10 text-forest"}`}>
-              {blocker ? t("hallTaken", { title: title(blocker) }) : t("hallFree")}
-            </p>
-            <ul className="mt-4 space-y-1 text-lg">
-              {rooms.map((room) => (
-                <li key={room.id}>
-                  {t("roomsFree", { name: localize(room.name, locale), free: freeRooms(room, stays, selected), count: room.count })}
-                </li>
-              ))}
-            </ul>
+            {closures.length > 0 && (
+              <div className="closed-day mt-5 rounded-md p-4 text-lg">
+                <p className="font-semibold">{closures.length === areas.length ? t("closedAll") : t("closedTitle")}</p>
+                {closures.length < areas.length && (
+                  <ul>
+                    {closures.map((c) => <li key={c.area}>{t(`closedArea.${c.area}`)}{c.note && `, ${c.note}`}</li>)}
+                  </ul>
+                )}
+                {closures.length === areas.length && closures[0].note && <p>{closures[0].note}</p>}
+              </div>
+            )}
+            {!closed("events") && (
+              <p className={`mt-5 rounded-md p-4 text-lg font-semibold ${blocker ? "bg-brick/10 text-brick" : "bg-forest/10 text-forest"}`}>
+                {blocker ? t("hallTaken", { title: title(blocker) }) : t("hallFree")}
+              </p>
+            )}
+            {!closed("pension") && (
+              <ul className="mt-4 space-y-1 text-lg">
+                {rooms.map((room) => (
+                  <li key={room.id}>
+                    {t("roomsFree", { name: localize(room.name, locale), free: freeRooms(room, stays, selected), count: room.count })}
+                  </li>
+                ))}
+              </ul>
+            )}
             <div className="mt-6 flex flex-wrap gap-3">
-              {!blocker && (
+              {!blocker && !closed("events") && (
                 <Link href={`/rezervace?typ=svatba&datum=${selected}`} className="btn-primary">
                   {t("requestWedding")}
                 </Link>
               )}
-              <Link href={`/rezervace?typ=pokoj&datum=${selected}`} className="btn-secondary">
-                {t("requestRoom")}
-              </Link>
+              {!closed("pension") && (
+                <Link href={`/rezervace?typ=pokoj&datum=${selected}`} className="btn-secondary">
+                  {t("requestRoom")}
+                </Link>
+              )}
             </div>
           </>
         )}

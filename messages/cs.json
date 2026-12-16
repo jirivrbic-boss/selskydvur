@@ -8,7 +8,7 @@
     "pension": "Penzion",
     "restaurant": "Restaurace",
     "trips": "Výlety",
-    "events": "Události",
+    "events": "Kalendář",
     "gallery": "Galerie",
     "reviews": "Recenze",
     "contact": "Kontakt",
@@ -20,7 +20,7 @@
     "faq": "Dotazy"
   },
   "home": {
-    "heroSubtitle": "Domácí česká kuchyně, 16 pokojů a dvůr se zvířaty v Novém Drahově u Skalné.",
+    "heroSubtitle": "Domácí česká kuchyně a 16 pokojů v Novém Drahově u Skalné, kousek od rezervace Soos.",
     "ctaReserve": "Rezervovat stůl",
     "ctaFinalTitle": "Zastavte se u nás",
     "ctaFinalDesc": "O víkendech bývá plno. Stůl nebo pokoj si raději rezervujte předem.",
@@ -41,10 +41,10 @@
       "deer": {
         "name": "Daňci",
         "title": "Daňci za plotem",
-        "text": "Na louce za statkem se pase naše stádo daňků. Z jejich masa vaříme dančí speciality, které jinde jen tak neochutnáte.",
-        "fact": "Dančí speciality najdete na jídelním lístku",
-        "cta": "Prohlédnout jídelní lístek",
-        "alt": "Daňci na louce za statkem"
+        "text": "Na louce za statkem chováme malé stádo daňků. Je to koníček majitele dvora a daňky si můžete prohlédnout za plotem výběhu přímo v osadě.",
+        "fact": "Výběh je hned u statku, stačí se projít",
+        "cta": "Fotky ze statku",
+        "alt": "Daňci ve výběhu za statkem"
       },
       "pension": {
         "name": "Penzion",
@@ -55,12 +55,12 @@
         "alt": "Pokoj v penzionu"
       },
       "yard": {
-        "name": "Dvůr",
-        "title": "Dvůr plný zvířat",
-        "text": "Po dvoře chodí husy a kozy a děti si je můžou prohlédnout zblízka. Zatímco vy obědváte, mají o zábavu postaráno.",
-        "fact": "Zvířata uvidíte i ze zahrádky",
-        "cta": "Fotky ze statku",
-        "alt": "Husy na dvoře statku"
+        "name": "Kolárna",
+        "title": "Kolárna pro cyklisty",
+        "text": "Přijeli jste na kole? Hosté penzionu si u nás mohou kola uložit přes noc a ráno vyrazit dál po cyklostezce č. 2133.",
+        "fact": "Uložení kol pro ubytované hosty",
+        "cta": "Rezervovat pokoj",
+        "alt": "Dvůr statku s arkádami"
       },
       "restaurant": {
         "name": "Restaurace",
@@ -170,7 +170,15 @@
     "legendEvent": "Svatba nebo akce",
     "legendRooms": "Pokoje: plněji znamená více obsazeno",
     "loadError": "Kalendář se nepodařilo načíst.",
-    "night": "Noc z {date}"
+    "night": "Noc z {date}",
+    "legendClosed": "Zavřeno",
+    "closedTitle": "V tento den",
+    "closedArea": {
+      "restaurant": "Restaurace má zavřeno",
+      "pension": "Penzion je zavřený",
+      "events": "Svatby a akce nepřijímáme"
+    },
+    "closedAll": "Celý statek má zavřeno"
   },
   "gallery": {
     "title": "Galerie",
@@ -287,7 +295,9 @@
     "another": "Poslat další žádost",
     "less": "Ubrat",
     "more": "Přidat",
-    "pickRoom": "Vyberte prosím pokoj."
+    "pickRoom": "Vyberte prosím pokoj.",
+    "closedPension": "V tento den má penzion zavřeno.",
+    "closedEvents": "V tento den svatby ani akce nepřijímáme."
   },
   "footer": {
     "rights": "Všechna práva vyhrazena",

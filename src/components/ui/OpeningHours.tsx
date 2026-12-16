@@ -30,7 +30,7 @@ export async function HoursTable({ hours, locale, compact }: { hours: Hours; loc
     else list.push({ from: i, to: i, day });
     return list;
   }, []);
-  const changes = upcomingExceptions(hours).slice(0, compact ? 2 : 10);
+  const changes = upcomingExceptions(hours, undefined, "restaurant").slice(0, compact ? 2 : 10);
 
   return (
     <div className={compact ? "text-cream/85" : "text-lg"}>

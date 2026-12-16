@@ -213,6 +213,11 @@
   }
 
   /* Fotka dvora jen jako vzdálená krajina za statkem: rozostřená, tlumená, končí nad zemí */
+  /* Zavřený den v kalendáři: šrafování, aby se nepletl s obsazeným */
+  .closed-day {
+    background: repeating-linear-gradient(135deg, var(--color-paper-dark) 0 6px, var(--color-paper) 6px 12px);
+  }
+
   .farm-photo {
     @apply pointer-events-none absolute inset-0 -z-10;
     opacity: 0.14;

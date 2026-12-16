@@ -25,10 +25,11 @@ function Deer({ x, y, scale = 1, flip, antlers = true }: { x: number; y: number;
   );
 }
 
-function Goose({ x, flip }: { x: number; flip?: boolean }) {
+/** Kolo opřené u vrat kolárny, kola na zemi. */
+function Bike({ x, flip }: { x: number; flip?: boolean }) {
   return (
     <g transform={`translate(${x} 400) scale(${flip ? -1 : 1} 1)`}>
-      <path d="M-14 -9 C-14 -19 6 -21 12 -13 C14 -7 8 -1 -2 -1 C-10 -1 -14 -4 -14 -9 Z M8 -16 C10 -25 12 -31 16 -33 L24 -31 M-2 -1 L-2 0 M3 -1 L3 0" />
+      <path d="M-22 -11 m-11 0 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 M22 -11 m-11 0 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 M-22 -11 L-6 -30 L14 -30 L22 -11 M-22 -11 L2 -11 L14 -30 M-6 -30 L2 -11 M-10 -36 L-2 -36 M-6 -30 L-8 -36 M14 -30 L12 -40 L20 -42" />
     </g>
   );
 }
@@ -68,11 +69,9 @@ export function FarmScene() {
     <path d="M405 300 L470 215 L710 215 L775 300 Z M420 300 V400 M760 300 V400" />
     <path className="thin" d={windows} />
 
-    {/* Brána do dvora a husy */}
+    {/* Brána do kolárny a kola */}
     <path d="M770 400 V300 H890 V400 M762 300 L830 262 L898 300 M790 400 V350 A40 40 0 0 1 870 350 V400" />
-    <Goose x={804} />
-    <Goose x={832} />
-    <Goose x={866} flip />
+    <Bike x={830} />
 
     {/* Restaurace s arkádou a komínem */}
     <path d="M888 310 L940 230 L1190 230 L1242 310 Z M900 310 V400 M1230 310 V400 M1150 230 V204 H1168 V230" />
