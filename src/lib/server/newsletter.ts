@@ -51,9 +51,44 @@ export async function confirmSubscription(token: string) {
   await ref.update({ status: "active", confirmedAt: FieldValue.serverTimestamp(), unsubscribedAt: FieldValue.delete() });
 }
 
+/** Odhlášení zadáním e-mailu na webu. Neprozradí, jestli adresa odebírala. */
+export async function unsubscribeEmail(email: string) {
+  const ref = subscribers().doc(subscriberId(email));
+  if ((await ref.get()).exists) await ref.update({ status: "unsubscribed", unsubscribedAt: FieldValue.serverTimestamp() });
+}
+
 export async function unsubscribe(token: string) {
   const ref = await byToken(token);
   await ref.update({ status: "unsubscribed", unsubscribedAt: FieldValue.serverTimestamp() });
+}
+
+/**
+ * Oprava adresy nebo stavu z administrace. Záznam je uložený pod otiskem e-mailu, proto se
+ * při změně adresy přestěhuje. Znovu zapnout jde jen odběr, který host kdysi sám potvrdil.
+ */
+export async function updateSubscriber(id: string, change: { email?: string; status?: "active" | "unsubscribed" }) {
+  const ref = subscribers().doc(id);
+  const saved = await ref.get();
+  if (!saved.exists) throw new ApiError(404, "not-found");
+  if (change.status === "active" && !saved.get("confirmedAt")) throw new ApiError(409, "not-confirmed");
+  const status =
+    change.status === "active"
+      ? { status: "active", unsubscribedAt: FieldValue.delete() }
+      : change.status === "unsubscribed"
+        ? { status: "unsubscribed", unsubscribedAt: FieldValue.serverTimestamp() }
+        : {};
+
+  const email = change.email?.trim();
+  if (!email || email.toLowerCase() === String(saved.get("email")).toLowerCase()) {
+    if (Object.keys(status).length || email) await ref.update({ ...status, ...(email && { email }) });
+    return;
+  }
+  const target = subscribers().doc(subscriberId(email));
+  await db().runTransaction(async (tx) => {
+    if ((await tx.get(target)).exists) throw new ApiError(409, "subscriber-exists");
+    tx.set(target, { ...saved.data(), ...status, email, emailChangedAt: FieldValue.serverTimestamp() });
+    tx.delete(ref);
+  });
 }
 
 /** Rozeslání novinky všem potvrzeným odběratelům. E-maily odcházejí po dávkách v runBatch. */
@@ -116,7 +151,7 @@ export async function runBatch() {
       ...mails.get(locale)!,
       heading: true,
       auto: true,
-      look: { tone: "news", locale, unsubscribe: `${siteUrl()}/${locale}/newsletter?odhlasit=${subscriber.token}` },
+      look: { tone: "news", locale },
       listUnsubscribe: `${siteUrl()}/api/newsletter/odhlasit?t=${subscriber.token}`,
     });
     if (ok) sent++;

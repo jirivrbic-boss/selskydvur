@@ -87,7 +87,7 @@ export function Modal({ title, onClose, children }: { title: string; onClose: ()
       ref={ref}
       onClose={(e) => e.target === e.currentTarget && onClose()}
       aria-label={title}
-      className="m-auto max-h-[100dvh] w-full max-w-2xl overflow-y-auto bg-cream text-ink backdrop:bg-wood-deep/60 max-sm:h-[100dvh] max-sm:max-w-none sm:max-h-[90dvh] sm:rounded-lg"
+      className="m-auto max-h-[100dvh] w-full max-w-3xl overflow-y-auto bg-cream text-ink backdrop:bg-wood-deep/60 max-sm:h-[100dvh] max-sm:max-w-none sm:max-h-[90dvh] sm:rounded-lg"
     >
       <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-wood-light/60 bg-cream px-5 py-4">
         <h2 className="text-2xl font-semibold">{title}</h2>

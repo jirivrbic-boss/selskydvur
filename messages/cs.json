@@ -470,7 +470,13 @@
     "unsubscribeText": "Chcete přestat dostávat novinky ze Selského dvora?",
     "unsubscribeButton": "Odhlásit odběr",
     "unsubscribed": "Odběr je zrušený. Žádné další novinky vám už nepošleme.",
-    "invalid": "Tento odkaz už neplatí. Zkuste se přihlásit znovu, nebo nám napište."
+    "invalid": "Tento odkaz už neplatí. Zkuste se přihlásit znovu, nebo nám napište.",
+    "leaveTitle": "Odebrat příjem novinek",
+    "leaveSubtitle": "Zadejte e-mail a novinky ze Selského dvora vám přestanou chodit",
+    "leaveText": "Napište e-mail, na který vám novinky chodí. Odhlásíme ho hned.",
+    "leaveButton": "Odebrat příjem novinek",
+    "leaveDone": "Hotovo. Na {email} vám už žádné novinky nepošleme.",
+    "leaveFailed": "Nepovedlo se to. Zkuste to prosím za chvíli znovu, nebo nám napište na info@bauernhof.cz."
   },
   "cookies": {
     "text": "Web používá jen nezbytné cookies, bez kterých nefunguje (třeba zvolený jazyk). Mapu na stránce Kontakt zobrazuje Google a ten může použít vlastní cookies. Načteme ji jen s vaším souhlasem.",

@@ -2,18 +2,13 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { Badge, ConfirmButton, Field, ListState, PageTitle } from "@/components/admin/AdminUi";
+import { MailPreviewButton } from "@/components/admin/MailPreview";
+import { SubscribersList, type Subscriber } from "@/components/admin/SubscribersList";
 import { useAction } from "@/components/admin/Toast";
 import { adminGet, adminPost } from "@/lib/admin-api";
 import { useCollection } from "@/lib/use-firestore";
 import type { NewsDoc } from "@/types/firestore";
 
-interface Subscriber {
-  id: string;
-  email: string;
-  status: "pending" | "active" | "unsubscribed";
-  locale: string;
-  since: string | null;
-}
 
 interface Campaign {
   id: string;
@@ -27,7 +22,6 @@ interface Campaign {
   lastBatchAt: number | null;
 }
 
-const statusNames: Record<Subscriber["status"], string> = { active: "Odebírá", pending: "Nepotvrdil", unsubscribed: "Odhlásil se" };
 const campaignNames: Record<Campaign["status"], string> = { sending: "Rozesílá se", done: "Hotovo", cancelled: "Zastaveno" };
 const formatDate = (iso: string | null) => (iso ? new Date(iso).toLocaleString("cs-CZ", { dateStyle: "short", timeStyle: "short" }) : "");
 
@@ -38,7 +32,6 @@ export function NewsletterPanel() {
   const [data, setData] = useState<{ subscribers: Subscriber[]; campaigns: Campaign[]; hourlyLimit: number } | null>(null);
   const [state, setState] = useState<"loading" | "ready" | "error">("loading");
   const [newsId, setNewsId] = useState("");
-  const [filter, setFilter] = useState<Subscriber["status"] | "all">("active");
 
   const load = useCallback(() => {
     adminGet<NonNullable<typeof data>>("newsletter")
@@ -54,7 +47,6 @@ export function NewsletterPanel() {
   const active = data?.subscribers.filter((s) => s.status === "active").length ?? 0;
   const limit = data?.hourlyLimit ?? 20;
   const hours = Math.max(1, Math.ceil(active / limit));
-  const shown = data?.subscribers.filter((s) => filter === "all" || s.status === filter) ?? [];
 
   async function start() {
     const picked = published.find((n) => n.id === newsId);
@@ -89,9 +81,12 @@ export function NewsletterPanel() {
                   ))}
                 </select>
               </Field>
-              <button type="button" disabled={!newsId || busy || active === 0} onClick={start} className="btn-primary disabled:opacity-50">
-                Rozeslat odběratelům
-              </button>
+              <div className="flex flex-wrap gap-3">
+                <button type="button" disabled={!newsId || busy || active === 0} onClick={start} className="btn-primary disabled:opacity-50">
+                  Rozeslat odběratelům
+                </button>
+                <MailPreviewButton disabled={!newsId} request={{ kind: "news", newsId }} />
+              </div>
               {active === 0 && <p className="text-wood-dark">Zatím nikdo odběr nepotvrdil. Přihlásit se dá v patičce webu.</p>}
             </div>
 
@@ -133,37 +128,7 @@ export function NewsletterPanel() {
             </div>
           </section>
 
-          <section>
-            <div className="flex flex-wrap items-center gap-3">
-              <h2 className="flex-1 text-xl font-semibold">Odběratelé</h2>
-              <select value={filter} onChange={(e) => setFilter(e.target.value as typeof filter)} className="field-input w-auto">
-                <option value="active">Odebírají</option>
-                <option value="pending">Nepotvrdili</option>
-                <option value="unsubscribed">Odhlásili se</option>
-                <option value="all">Všichni</option>
-              </select>
-            </div>
-            <p className="mt-2 text-sm text-wood-dark">
-              Každý se přihlásil sám se souhlasem a odběr potvrdil odkazem v e-mailu. Kdo napíše, že chce adresu smazat, smažte ji tady.
-            </p>
-            {shown.length === 0 ? (
-              <p className="mt-4 text-wood-dark">Nikdo takový.</p>
-            ) : (
-              <ul className="mt-4 divide-y divide-paper-dark">
-                {shown.map((s) => (
-                  <li key={s.id} className="flex flex-wrap items-center gap-3 py-3">
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate font-semibold">{s.email}</p>
-                      <p className="text-sm text-wood-dark">{statusNames[s.status]} · {s.locale.toUpperCase()} · {formatDate(s.since)}</p>
-                    </div>
-                    <ConfirmButton question="Smazat adresu?" onConfirm={() => run(() => adminPost("newsletter", { action: "remove", id: s.id }), "Adresa je smazaná.").then(load)}>
-                      Smazat
-                    </ConfirmButton>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
+          <SubscribersList subscribers={data?.subscribers ?? []} onChange={load} />
         </div>
       </ListState>
     </div>

@@ -470,7 +470,13 @@
     "unsubscribeText": "Do you want to stop receiving news from Selský dvůr?",
     "unsubscribeButton": "Unsubscribe",
     "unsubscribed": "You are unsubscribed. We will not send you any more news.",
-    "invalid": "This link is no longer valid. Try subscribing again or write to us."
+    "invalid": "This link is no longer valid. Try subscribing again or write to us.",
+    "leaveTitle": "Stop receiving news",
+    "leaveSubtitle": "Enter your email and our news will stop",
+    "leaveText": "Enter the email address you receive our news at. We will remove it right away.",
+    "leaveButton": "Stop receiving news",
+    "leaveDone": "Done. We will not send any more news to {email}.",
+    "leaveFailed": "That did not work. Please try again in a moment or write to info@bauernhof.cz."
   },
   "cookies": {
     "text": "This website only uses essential cookies it needs to work (such as your language). The map on the Contact page is provided by Google, which may set its own cookies. We only load it with your consent.",

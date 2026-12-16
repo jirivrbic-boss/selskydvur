@@ -52,6 +52,8 @@ const messages: Record<string, string> = {
   "email-exists": "Účet s tímto e-mailem už existuje.",
   "own-account": "Vlastní účet si nemůžete změnit ani smazat.",
   "no-subscribers": "Zatím nikdo odběr nepotvrdil, není komu posílat.",
+  "subscriber-exists": "Tento e-mail už v seznamu odběratelů je.",
+  "not-confirmed": "Tenhle odběr host nikdy nepotvrdil, zapnout ho může jen on sám přihlášením na webu.",
 };
 
 export function errorText(error: unknown) {

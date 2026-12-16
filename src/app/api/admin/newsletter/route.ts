@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { ApiError, db, handler, requireAdmin } from "@/lib/server/admin";
-import { HOURLY_LIMIT, startCampaign } from "@/lib/server/newsletter";
+import { HOURLY_LIMIT, startCampaign, updateSubscriber } from "@/lib/server/newsletter";
 
 export const maxDuration = 60;
 
@@ -23,6 +23,7 @@ export const GET = handler(async (request) => {
         status: d.get("status"),
         locale: d.get("locale"),
         since: iso(d.get("confirmedAt")) ?? iso(d.get("consentAt")),
+        confirmed: Boolean(d.get("confirmedAt")),
       }))
       .sort((a, b) => (b.since ?? "").localeCompare(a.since ?? "")),
     campaigns: sent.docs.map((d) => ({
@@ -43,6 +44,12 @@ const schema = z.discriminatedUnion("action", [
   z.object({ action: z.literal("start"), newsId: z.string().min(1).max(60) }),
   z.object({ action: z.literal("cancel"), id: z.string().min(1).max(60) }),
   z.object({ action: z.literal("remove"), id: z.string().regex(/^[a-f0-9]{32}$/) }),
+  z.object({
+    action: z.literal("update"),
+    id: z.string().regex(/^[a-f0-9]{32}$/),
+    email: z.email().max(200).optional(),
+    status: z.enum(["active", "unsubscribed"]).optional(),
+  }),
 ]);
 
 export const POST = handler(async (request) => {
@@ -53,6 +60,10 @@ export const POST = handler(async (request) => {
   if (input.action === "start") return NextResponse.json({ ok: true, ...(await startCampaign(input.newsId, session.email)) });
   if (input.action === "cancel") {
     await db().collection("newsletters").doc(input.id).update({ status: "cancelled", queue: [] });
+    return NextResponse.json({ ok: true });
+  }
+  if (input.action === "update") {
+    await updateSubscriber(input.id, { email: input.email, status: input.status });
     return NextResponse.json({ ok: true });
   }
   // Smazání adresy na žádost odběratele (právo být zapomenut).

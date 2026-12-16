@@ -3,6 +3,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Field, Modal } from "@/components/admin/AdminUi";
 import { MailEditor, type MailText } from "@/components/admin/MailEditor";
+import { MailPreviewButton } from "@/components/admin/MailPreview";
 import { emptyTerms, pickTerms, TermsForm } from "@/components/admin/TermsForm";
 import { useAction } from "@/components/admin/Toast";
 import type { useAvailability } from "@/components/admin/useAvailability";
@@ -93,6 +94,19 @@ export function ReservationDialog({ kind, reservation: r, availability, onClose 
           {kind === "edit" && <button type="button" disabled={busy} onClick={() => finish(false)} className="btn-primary">Uložit změny</button>}
           {kind === "offer" && !mail && <button type="button" disabled={busy || !r.email} onClick={compose} className="btn-primary disabled:opacity-50">{busy ? "Připravuji…" : "Pokračovat k e-mailu"}</button>}
           {mail && <button type="button" disabled={busy || !mail.body.trim() || !mail.subject.trim()} onClick={() => finish(true)} className="btn-primary disabled:opacity-50">{busy ? "Pracuji…" : copy.send}</button>}
+          {mail && (
+            <MailPreviewButton
+              disabled={!mail.body.trim()}
+              request={{
+                kind: "mail",
+                subject: mail.subject,
+                body: mail.body,
+                tone: { confirmed: "confirmed", offer: "offer", declined: "declined", cancelled: "cancelled" }[copy.compose],
+                type: r.type,
+                locale: r.locale ?? "cs",
+              }}
+            />
+          )}
           {kind === "offer" && mail && <button type="button" disabled={busy} onClick={() => setMail(null)} className="btn-secondary">Zpět k termínu</button>}
           {copy.silent && <button type="button" disabled={busy} onClick={() => finish(false)} className="btn-secondary disabled:opacity-50">{copy.silent}</button>}
         </div>

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { Field, PageTitle, Tabs } from "@/components/admin/AdminUi";
 import { MailEditor, type MailText } from "@/components/admin/MailEditor";
+import { MailPreviewButton } from "@/components/admin/MailPreview";
 import { useToast } from "@/components/admin/Toast";
 import { localeNames, locales, type Locale } from "@/i18n/config";
 import { adminGet, adminPost, errorText } from "@/lib/admin-api";
@@ -26,6 +27,15 @@ const types = [
   ["event", "Akce"],
 ] as const;
 type Type = (typeof types)[number][0];
+
+const tones: Partial<Record<Template, string>> = {
+  received: "received",
+  confirmed: "confirmed",
+  declined: "declined",
+  cancelled: "cancelled",
+  contactReceived: "contact",
+  answer: "answer",
+};
 
 const usesType = (template: Template) => ["received", "confirmed", "declined", "cancelled"].includes(template);
 
@@ -132,9 +142,15 @@ export function SendMailPanel() {
             <p className="rounded-md bg-ochre-light p-3">Řádky s „…“ doplňte, třeba „Datum: so 12. 7. 2027“. V e-mailu z nich bude přehledný rámeček s údaji.</p>
           )}
           <MailEditor value={mail} onChange={setMail} />
-          <button type="submit" disabled={busy || !to.trim()} className="btn-primary disabled:opacity-50">
-            {busy ? "Odesílám…" : "Odeslat e-mail"}
-          </button>
+          <div className="flex flex-wrap gap-3">
+            <button type="submit" disabled={busy || !to.trim()} className="btn-primary disabled:opacity-50">
+              {busy ? "Odesílám…" : "Odeslat e-mail"}
+            </button>
+            <MailPreviewButton
+              disabled={!mail.body.trim()}
+              request={{ kind: "mail", ...mail, tone: tones[template], type: usesType(template) ? type : undefined, locale }}
+            />
+          </div>
         </div>
 
         <aside>

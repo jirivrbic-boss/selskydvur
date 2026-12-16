@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { ApiError, handler, limitRecipient, rateLimit } from "@/lib/server/admin";
-import { confirmSubscription, subscribe, unsubscribe } from "@/lib/server/newsletter";
+import { confirmSubscription, subscribe, unsubscribe, unsubscribeEmail } from "@/lib/server/newsletter";
 import { localeSchema } from "@/lib/server/reservations";
 
 const token = z.string().min(10).max(100);
@@ -18,6 +18,7 @@ const schema = z.discriminatedUnion("action", [
   }),
   z.object({ action: z.literal("confirm"), token }),
   z.object({ action: z.literal("unsubscribe"), token }),
+  z.object({ action: z.literal("unsubscribeEmail"), email: z.email().max(200) }),
 ]);
 
 export const POST = handler(async (request) => {
@@ -26,6 +27,10 @@ export const POST = handler(async (request) => {
   const input = parsed.data;
   if (input.action === "confirm") await confirmSubscription(input.token);
   else if (input.action === "unsubscribe") await unsubscribe(input.token);
+  else if (input.action === "unsubscribeEmail") {
+    await rateLimit(request, "unsubscribe", 10, 60);
+    await unsubscribeEmail(input.email);
+  }
   else {
     await rateLimit(request, "newsletter", 5, 60);
     await limitRecipient(input.email);

@@ -470,7 +470,13 @@
     "unsubscribeText": "Möchten Sie keine Neuigkeiten vom Selský dvůr mehr erhalten?",
     "unsubscribeButton": "Abmelden",
     "unsubscribed": "Sie sind abgemeldet. Wir senden Ihnen keine Neuigkeiten mehr.",
-    "invalid": "Dieser Link ist nicht mehr gültig. Melden Sie sich erneut an oder schreiben Sie uns."
+    "invalid": "Dieser Link ist nicht mehr gültig. Melden Sie sich erneut an oder schreiben Sie uns.",
+    "leaveTitle": "Neuigkeiten abbestellen",
+    "leaveSubtitle": "E-Mail eingeben und die Neuigkeiten hören auf",
+    "leaveText": "Geben Sie die E-Mail-Adresse ein, an die unsere Neuigkeiten gehen. Wir tragen sie sofort aus.",
+    "leaveButton": "Neuigkeiten abbestellen",
+    "leaveDone": "Erledigt. An {email} senden wir keine Neuigkeiten mehr.",
+    "leaveFailed": "Das hat nicht geklappt. Bitte versuchen Sie es gleich noch einmal oder schreiben Sie an info@bauernhof.cz."
   },
   "cookies": {
     "text": "Diese Website verwendet nur notwendige Cookies (zum Beispiel für die Sprache). Die Karte auf der Kontaktseite stammt von Google, das eigene Cookies setzen kann. Wir laden sie nur mit Ihrer Zustimmung.",

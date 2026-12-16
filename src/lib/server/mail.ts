@@ -37,8 +37,6 @@ export interface MailLook {
   tone?: MailTone;
   type?: ReservationType;
   locale?: Locale;
-  /** Odkaz na odhlášení z newsletteru, ukáže se v patičce. */
-  unsubscribe?: string;
 }
 
 const colors = {
@@ -73,7 +71,7 @@ const labels: Record<Locale, Record<MailTone | "call" | "write" | "route" | "web
     call: "Zavolat", write: "Napsat", route: "Jak k nám", web: "Web", open: "Otevřít", openOffer: "Zobrazit nabídku",
     tagline: "Restaurace a penzion na statku u Skalné",
     news: "Novinka ze statku", openNews: "Přečíst na webu", subscribe: "Potvrzení odběru", openSubscribe: "Potvrdit odběr",
-    why: "Tento e-mail dostáváte, protože jste se přihlásili k odběru novinek.", unsubscribe: "Odhlásit odběr",
+    why: "Tento e-mail dostáváte, protože jste se přihlásili k odběru novinek.", unsubscribe: "Odebrat příjem novinek",
   },
   en: {
     received: "Awaiting confirmation", confirmed: "Confirmed", offer: "Alternative offer", declined: "Not possible this time",
@@ -81,7 +79,7 @@ const labels: Record<Locale, Record<MailTone | "call" | "write" | "route" | "web
     call: "Call", write: "Email", route: "Directions", web: "Website", open: "Open", openOffer: "View the offer",
     tagline: "Restaurant and guesthouse on a farm near Skalná",
     news: "News from the farm", openNews: "Read on our website", subscribe: "Confirm subscription", openSubscribe: "Confirm subscription",
-    why: "You are receiving this email because you subscribed to our news.", unsubscribe: "Unsubscribe",
+    why: "You are receiving this email because you subscribed to our news.", unsubscribe: "Stop receiving news",
   },
   de: {
     received: "Wartet auf Bestätigung", confirmed: "Bestätigt", offer: "Alternatives Angebot", declined: "Diesmal leider nicht",
@@ -89,7 +87,7 @@ const labels: Record<Locale, Record<MailTone | "call" | "write" | "route" | "web
     call: "Anrufen", write: "Schreiben", route: "Anfahrt", web: "Website", open: "Öffnen", openOffer: "Angebot ansehen",
     tagline: "Restaurant und Pension auf dem Bauernhof bei Skalná",
     news: "Neues vom Hof", openNews: "Auf der Website lesen", subscribe: "Abo bestätigen", openSubscribe: "Abo bestätigen",
-    why: "Sie erhalten diese E-Mail, weil Sie unsere Neuigkeiten abonniert haben.", unsubscribe: "Abmelden",
+    why: "Sie erhalten diese E-Mail, weil Sie unsere Neuigkeiten abonniert haben.", unsubscribe: "Neuigkeiten abbestellen",
   },
 };
 
@@ -178,9 +176,7 @@ export function mailHtml(body: string, heading?: string, look: MailLook = {}) {
 <tr><td align="center" style="padding:26px 10px 8px">
 ${footerLink(contact.phoneHref, `${label.call}: ${contact.phone}`)}${footerLink(contact.emailHref, `${label.write}: ${contact.email}`)}${footerLink(maps, label.route)}
 <p style="margin:12px 0 0;font:13px/1.6 Arial,sans-serif;color:${colors.muted}">Selský dvůr Nový Drahov, ${contact.street}, ${contact.city}<br><a href="${site}" style="color:${colors.muted}">${site.replace(/^https?:\/\//, "")}</a></p>${
-    look.unsubscribe
-      ? `<p style="margin:14px 0 0;font:12px/1.6 Arial,sans-serif;color:${colors.muted}">${label.why}<br><a href="${look.unsubscribe}" style="color:${colors.muted};text-decoration:underline">${label.unsubscribe}</a></p>`
-      : ""
+    `<p style="margin:14px 0 0;font:12px/1.6 Arial,sans-serif;color:${colors.muted}">${look.tone === "news" ? `${label.why}<br>` : ""}<a href="${site}/${locale}/newsletter/odhlasit" style="color:${colors.muted};text-decoration:underline">${label.unsubscribe}</a></p>`
   }
 </td></tr></table></td></tr></table></body></html>`;
 }
