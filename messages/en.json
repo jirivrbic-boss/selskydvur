@@ -419,6 +419,10 @@
     "answer": {
       "subject": "The answer to your question",
       "body": "Hello,\n\nyou asked us: {question}\n\n{answer}\n\nIf you would like to know more, reply to this e-mail or call {phone}."
+    },
+    "newsletterConfirm": {
+      "subject": "Confirm your subscription to Selský dvůr news",
+      "body": "Hello,\n\nsomeone (probably you) entered this address to receive news from Selský dvůr. The subscription starts once you confirm it:\n\n{link}\n\nWe only write now and then, when something is happening. If you did not ask for this, simply delete this email and you will not hear from us again."
     }
   },
   "notFound": {
@@ -441,8 +445,40 @@
     "timeTitle": "How long we keep them",
     "time": "As long as needed to handle your booking or message, and longer only where the law requires it, for example for accounting or the register of guests.",
     "cookiesTitle": "Cookies",
-    "cookies": "The website uses no advertising or tracking cookies. It only remembers your language. The map on the Contact page comes from Google, which may use its own cookies.",
+    "cookies": "The website uses no advertising or tracking cookies. It only remembers your language and your choice in the cookie bar. The map on the Contact page is provided by Google, which may use its own cookies, so we only load it with your consent. Change your choice with the Cookie settings link in the footer.",
     "rightsTitle": "Your rights",
-    "rights": "You can ask what details we hold about you and have them corrected, deleted or restricted. Just write to info@bauernhof.cz. You can lodge a complaint with the Czech Office for Personal Data Protection, www.uoou.gov.cz."
+    "rights": "You can ask what details we hold about you and have them corrected, deleted or restricted. Just write to info@bauernhof.cz. You can lodge a complaint with the Czech Office for Personal Data Protection, www.uoou.gov.cz.",
+    "newsletterTitle": "Newsletter",
+    "newsletter": "When you subscribe to our news, we store your email, language and the time and wording of your consent. The subscription only starts once you confirm it using the link in the email. You can unsubscribe with the link in every newsletter. On request we delete your address completely."
+  },
+  "newsletter": {
+    "title": "Farm news by email",
+    "text": "Now and then we will tell you what is coming up: events, holidays, a new menu. No spam, unsubscribe any time.",
+    "email": "Your email",
+    "consent": "I agree to receive news from Selský dvůr at this email. I can withdraw my consent at any time using the link in every email.",
+    "submit": "Subscribe",
+    "sending": "Sending…",
+    "sent": "Done. We have sent you an email, please confirm the subscription using the link in it.",
+    "failed": "Subscription failed. Please try again in a moment.",
+    "pageTitle": "Newsletter",
+    "pageSubtitle": "News from Selský dvůr in your inbox",
+    "confirmTitle": "Confirm subscription",
+    "confirmText": "Click the button and we will start sending you our news.",
+    "confirmButton": "Confirm subscription",
+    "confirmed": "Thank you, your subscription is confirmed.",
+    "unsubscribeTitle": "Unsubscribe",
+    "unsubscribeText": "Do you want to stop receiving news from Selský dvůr?",
+    "unsubscribeButton": "Unsubscribe",
+    "unsubscribed": "You are unsubscribed. We will not send you any more news.",
+    "invalid": "This link is no longer valid. Try subscribing again or write to us."
+  },
+  "cookies": {
+    "text": "This website only uses essential cookies it needs to work (such as your language). The map on the Contact page is provided by Google, which may set its own cookies. We only load it with your consent.",
+    "accept": "Allow the map too",
+    "necessary": "Essential only",
+    "more": "More about cookies",
+    "settings": "Cookie settings",
+    "mapBlocked": "The map is provided by Google, which may use cookies. We will load it once you allow it.",
+    "mapLoad": "Show the map"
   }
 }

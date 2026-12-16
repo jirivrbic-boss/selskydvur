@@ -7,6 +7,7 @@ import { ChatWidget } from "@/components/chat/ChatWidget";
 import { Footer } from "@/components/layout/Footer";
 import { LiveEditGate } from "@/components/layout/LiveEditGate";
 import { ImageSwapProvider } from "@/components/ui/ImageSwaps";
+import { CookieBar } from "@/components/consent/CookieBar";
 
 type Props = {
   children: ReactNode;
@@ -38,6 +39,7 @@ export function SiteChrome({ children, announcement, openingHours, imageSwaps = 
       <Footer openingHours={openingHours} />
       <ChatWidget />
       <LiveEditGate />
+      <CookieBar />
     </ImageSwapProvider>
   );
 }

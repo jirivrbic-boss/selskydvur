@@ -6,7 +6,7 @@ type Props = { params: Promise<{ locale: string }> };
 
 export const generateMetadata = ({ params }: Props) => pageMeta(params, "privacy", "/soukromi");
 
-const sections = ["who", "what", "shared", "time", "cookies", "rights"] as const;
+const sections = ["who", "what", "shared", "time", "newsletter", "cookies", "rights"] as const;
 
 export default async function PrivacyPage({ params }: Props) {
   const { locale } = await params;

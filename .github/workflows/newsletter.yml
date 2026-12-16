@@ -1,0 +1,13 @@
+# Další dávka newsletteru (nejvýš 20 e-mailů za hodinu hlídá web sám).
+name: Newsletter
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+permissions: {}
+jobs:
+  batch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: curl -fsS --max-time 90 https://bauernhof.cz/api/cron/newsletter

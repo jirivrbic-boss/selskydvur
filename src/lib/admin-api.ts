@@ -51,6 +51,7 @@ const messages: Record<string, string> = {
   "too-many-requests": "Denní strop pro AI je vyčerpaný, zítra se obnoví.",
   "email-exists": "Účet s tímto e-mailem už existuje.",
   "own-account": "Vlastní účet si nemůžete změnit ani smazat.",
+  "no-subscribers": "Zatím nikdo odběr nepotvrdil, není komu posílat.",
 };
 
 export function errorText(error: unknown) {

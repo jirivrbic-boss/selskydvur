@@ -419,6 +419,10 @@
     "answer": {
       "subject": "Antwort auf Ihre Frage",
       "body": "Guten Tag,\n\nSie haben uns gefragt: {question}\n\n{answer}\n\nWenn Sie mehr wissen möchten, antworten Sie auf diese E-Mail oder rufen Sie {phone} an."
+    },
+    "newsletterConfirm": {
+      "subject": "Bestätigen Sie die Neuigkeiten vom Selský dvůr",
+      "body": "Guten Tag,\n\njemand (wahrscheinlich Sie) hat diese Adresse für die Neuigkeiten vom Selský dvůr eingetragen. Das Abo beginnt, sobald Sie es bestätigen:\n\n{link}\n\nWir schreiben nur ab und zu, wenn bei uns etwas los ist. Wenn Sie das nicht angefordert haben, löschen Sie diese E-Mail einfach."
     }
   },
   "notFound": {
@@ -441,8 +445,40 @@
     "timeTitle": "Wie lange wir sie behalten",
     "time": "So lange, wie es für die Reservierung oder Nachricht nötig ist, und darüber hinaus nur, wenn es das Gesetz verlangt, zum Beispiel für die Buchhaltung oder das Gästeverzeichnis.",
     "cookiesTitle": "Cookies",
-    "cookies": "Die Website verwendet keine Werbe- oder Tracking-Cookies. Sie merkt sich nur die gewählte Sprache. Die Karte auf der Kontaktseite stammt von Google, das eigene Cookies verwenden kann.",
+    "cookies": "Die Website verwendet keine Werbe- oder Tracking-Cookies. Sie merkt sich nur Ihre Sprache und Ihre Wahl in der Cookie-Leiste. Die Karte auf der Kontaktseite stammt von Google, das eigene Cookies verwenden kann, deshalb laden wir sie nur mit Ihrer Zustimmung. Ihre Wahl ändern Sie über den Link Cookie-Einstellungen in der Fußzeile.",
     "rightsTitle": "Ihre Rechte",
-    "rights": "Sie können fragen, welche Daten wir über Sie haben, und sie berichtigen, löschen oder einschränken lassen. Schreiben Sie einfach an info@bauernhof.cz. Beschwerden nimmt das tschechische Amt für den Schutz personenbezogener Daten entgegen, www.uoou.gov.cz."
+    "rights": "Sie können fragen, welche Daten wir über Sie haben, und sie berichtigen, löschen oder einschränken lassen. Schreiben Sie einfach an info@bauernhof.cz. Beschwerden nimmt das tschechische Amt für den Schutz personenbezogener Daten entgegen, www.uoou.gov.cz.",
+    "newsletterTitle": "Newsletter",
+    "newsletter": "Wenn Sie unsere Neuigkeiten abonnieren, speichern wir Ihre E-Mail, Sprache sowie Zeitpunkt und Wortlaut Ihrer Einwilligung. Das Abo beginnt erst nach der Bestätigung über den Link in der E-Mail. Abmelden können Sie sich über den Link in jedem Newsletter. Auf Wunsch löschen wir Ihre Adresse vollständig."
+  },
+  "newsletter": {
+    "title": "Neuigkeiten vom Hof per E-Mail",
+    "text": "Ab und zu schreiben wir Ihnen, was bei uns los ist: Veranstaltungen, Feiertage, eine neue Speisekarte. Kein Spam, jederzeit abbestellbar.",
+    "email": "Ihre E-Mail",
+    "consent": "Ich bin einverstanden, Neuigkeiten vom Selský dvůr an diese E-Mail zu erhalten. Die Einwilligung kann ich jederzeit über den Link in jeder E-Mail widerrufen.",
+    "submit": "Abonnieren",
+    "sending": "Wird gesendet…",
+    "sent": "Fertig. Wir haben Ihnen eine E-Mail geschickt, bitte bestätigen Sie das Abo über den Link darin.",
+    "failed": "Die Anmeldung hat nicht geklappt. Bitte versuchen Sie es gleich noch einmal.",
+    "pageTitle": "Newsletter",
+    "pageSubtitle": "Neuigkeiten vom Selský dvůr in Ihrem Postfach",
+    "confirmTitle": "Abo bestätigen",
+    "confirmText": "Klicken Sie auf die Schaltfläche, dann senden wir Ihnen unsere Neuigkeiten.",
+    "confirmButton": "Abo bestätigen",
+    "confirmed": "Vielen Dank, Ihr Abo ist bestätigt.",
+    "unsubscribeTitle": "Abmelden",
+    "unsubscribeText": "Möchten Sie keine Neuigkeiten vom Selský dvůr mehr erhalten?",
+    "unsubscribeButton": "Abmelden",
+    "unsubscribed": "Sie sind abgemeldet. Wir senden Ihnen keine Neuigkeiten mehr.",
+    "invalid": "Dieser Link ist nicht mehr gültig. Melden Sie sich erneut an oder schreiben Sie uns."
+  },
+  "cookies": {
+    "text": "Diese Website verwendet nur notwendige Cookies (zum Beispiel für die Sprache). Die Karte auf der Kontaktseite stammt von Google, das eigene Cookies setzen kann. Wir laden sie nur mit Ihrer Zustimmung.",
+    "accept": "Auch die Karte erlauben",
+    "necessary": "Nur notwendige",
+    "more": "Mehr zu Cookies",
+    "settings": "Cookie-Einstellungen",
+    "mapBlocked": "Die Karte stammt von Google, das Cookies verwenden kann. Wir laden sie, sobald Sie es erlauben.",
+    "mapLoad": "Karte anzeigen"
   }
 }

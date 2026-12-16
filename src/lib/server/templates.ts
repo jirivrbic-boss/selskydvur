@@ -7,7 +7,7 @@ import { localize } from "@/lib/localized";
 import { getPension } from "@/lib/server/public-data";
 import { siteUrl } from "@/lib/server/site-url";
 import type { Locale } from "@/i18n/config";
-import type { ReservationDoc, ReservationTerms } from "@/types/firestore";
+import type { Localized, ReservationDoc, ReservationTerms } from "@/types/firestore";
 
 export type ReservationMail = "received" | "confirmed" | "offer" | "declined" | "cancelled";
 
@@ -121,4 +121,55 @@ export async function sampleMails(locale: Locale = "cs") {
       look: { tone: "answer" as const, locale },
     },
   ];
+}
+
+export const freeTemplates = ["universal", "received", "confirmed", "declined", "cancelled", "contactReceived", "answer"] as const;
+export type FreeTemplate = (typeof freeTemplates)[number];
+
+const skeleton: Record<ReservationDoc["type"], string[]> = {
+  table: ["reservation.date", "reservation.time", "reservation.guests", "reservation.seating"],
+  room: ["reservation.checkIn", "reservation.checkOut", "reservation.roomType", "reservation.guests", "reservation.mealPlan"],
+  wedding: ["reservation.date", "reservation.guests"],
+  event: ["reservation.date", "reservation.guests"],
+};
+
+/**
+ * Šablona pro ruční e-mail bez rezervace v systému. Místo údajů rezervace dostane
+ * řádky s výpustkou, které správce doplní.
+ */
+export async function templateMail(template: FreeTemplate, type: ReservationDoc["type"], locale: Locale) {
+  const t = await translator(locale);
+  if (template === "universal") return { subject: "", body: `${greeting[locale]}\n\n\n\n${t("mail.signature")}` };
+  if (template === "contactReceived") return simpleMail("contactReceived", locale, {});
+  if (template === "answer") return simpleMail("answer", locale, { question: "…", answer: "…" });
+  const values = {
+    name: "",
+    kind: t(`mail.kind.${type}`),
+    summary: skeleton[type].map((key) => `${t(key)}: …`).join("\n"),
+    link: "",
+    phone: contact.phone,
+  };
+  return {
+    subject: t(`mail.${template}.subject`, values),
+    body: `${t(`mail.${template}.body`, values)}\n\n${t("mail.signature")}`,
+  };
+}
+
+const greeting: Record<Locale, string> = { cs: "Dobrý den,", en: "Hello,", de: "Guten Tag," };
+
+/** E-mail s novinkou pro odběratele newsletteru. */
+export async function newsletterMail(news: { title: Localized; body: Localized }, locale: Locale) {
+  const t = await translator(locale);
+  return {
+    subject: localize(news.title, locale),
+    body: `${localize(news.body, locale)}\n\n${siteUrl()}/${locale}/aktuality\n\n${t("mail.signature")}`,
+  };
+}
+
+export async function newsletterConfirmMail(locale: Locale, link: string) {
+  const t = await translator(locale);
+  return {
+    subject: t("mail.newsletterConfirm.subject"),
+    body: `${t("mail.newsletterConfirm.body", { link })}\n\n${t("mail.signature")}`,
+  };
 }

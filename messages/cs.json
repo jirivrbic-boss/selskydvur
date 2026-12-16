@@ -419,6 +419,10 @@
     "answer": {
       "subject": "Odpověď na váš dotaz",
       "body": "Dobrý den,\n\nptali jste se nás: {question}\n\n{answer}\n\nKdybyste chtěli vědět víc, odpovězte na tento e-mail nebo zavolejte na {phone}."
+    },
+    "newsletterConfirm": {
+      "subject": "Potvrďte odběr novinek ze Selského dvora",
+      "body": "Dobrý den,\n\nněkdo (nejspíš vy) zadal tuto adresu k odběru novinek ze Selského dvora. Odběr začne, až ho potvrdíte:\n\n{link}\n\nPosíláme jen občas, když se u nás něco děje. Pokud jste o odběr nežádali, tento e-mail prostě smažte a nic dalšího vám nepřijde."
     }
   },
   "notFound": {
@@ -441,8 +445,40 @@
     "timeTitle": "Jak dlouho je máme",
     "time": "Po dobu potřebnou k vyřízení rezervace nebo zprávy a dál jen tehdy, když nám to ukládá zákon, například kvůli účetnictví nebo evidenci ubytovaných.",
     "cookiesTitle": "Cookies",
-    "cookies": "Web nepoužívá reklamní ani sledovací cookies. Pamatuje si jen zvolený jazyk. Mapu na stránce Kontakt zobrazuje Google, který může použít vlastní cookies.",
+    "cookies": "Web nepoužívá reklamní ani sledovací cookies. Pamatuje si jen zvolený jazyk a vaši volbu v liště cookies. Mapu na stránce Kontakt zobrazuje Google, který může použít vlastní cookies, proto ji načteme jen s vaším souhlasem. Volbu změníte odkazem Nastavení cookies v patičce webu.",
     "rightsTitle": "Vaše práva",
-    "rights": "Můžete se zeptat, jaké údaje o vás máme, a chtít je opravit, vymazat nebo omezit jejich zpracování. Stačí napsat na info@bauernhof.cz. Stížnost můžete podat u Úřadu pro ochranu osobních údajů, www.uoou.gov.cz."
+    "rights": "Můžete se zeptat, jaké údaje o vás máme, a chtít je opravit, vymazat nebo omezit jejich zpracování. Stačí napsat na info@bauernhof.cz. Stížnost můžete podat u Úřadu pro ochranu osobních údajů, www.uoou.gov.cz.",
+    "newsletterTitle": "Newsletter",
+    "newsletter": "Když se přihlásíte k odběru novinek, uložíme si váš e-mail, jazyk a čas a znění vašeho souhlasu. Odběr začne až po potvrzení odkazem v e-mailu. Odhlásit se můžete odkazem v každém newsletteru, potom vám už nic nepošleme. Na požádání adresu úplně smažeme."
+  },
+  "newsletter": {
+    "title": "Novinky ze statku e-mailem",
+    "text": "Občas vám napíšeme, co se u nás chystá: akce, svátky, nové menu. Žádný spam, odhlásit se můžete kdykoliv.",
+    "email": "Váš e-mail",
+    "consent": "Souhlasím se zasíláním novinek ze Selského dvora na tento e-mail. Souhlas mohu kdykoliv odvolat odkazem v každém e-mailu.",
+    "submit": "Přihlásit k odběru",
+    "sending": "Odesílám…",
+    "sent": "Hotovo. Poslali jsme vám e-mail, odběr potvrďte odkazem v něm.",
+    "failed": "Přihlášení se nepovedlo. Zkuste to prosím za chvíli znovu.",
+    "pageTitle": "Newsletter",
+    "pageSubtitle": "Novinky ze Selského dvora do vaší schránky",
+    "confirmTitle": "Potvrzení odběru",
+    "confirmText": "Klikněte na tlačítko a začneme vám posílat novinky.",
+    "confirmButton": "Potvrdit odběr",
+    "confirmed": "Děkujeme, odběr je potvrzený. Novinky vám budeme posílat na tento e-mail.",
+    "unsubscribeTitle": "Odhlášení odběru",
+    "unsubscribeText": "Chcete přestat dostávat novinky ze Selského dvora?",
+    "unsubscribeButton": "Odhlásit odběr",
+    "unsubscribed": "Odběr je zrušený. Žádné další novinky vám už nepošleme.",
+    "invalid": "Tento odkaz už neplatí. Zkuste se přihlásit znovu, nebo nám napište."
+  },
+  "cookies": {
+    "text": "Web používá jen nezbytné cookies, bez kterých nefunguje (třeba zvolený jazyk). Mapu na stránce Kontakt zobrazuje Google a ten může použít vlastní cookies. Načteme ji jen s vaším souhlasem.",
+    "accept": "Povolit i mapu",
+    "necessary": "Jen nezbytné",
+    "more": "Více o cookies",
+    "settings": "Nastavení cookies",
+    "mapBlocked": "Mapu zobrazuje Google, který může použít cookies. Načteme ji, až to povolíte.",
+    "mapLoad": "Zobrazit mapu"
   }
 }

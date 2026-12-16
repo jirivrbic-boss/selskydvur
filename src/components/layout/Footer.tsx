@@ -5,6 +5,8 @@ import Image from "@/components/ui/SiteImage";
 import { navItems } from "@/lib/navigation";
 import { contact } from "@/lib/contact";
 import { decorativeAssets } from "@/lib/assets";
+import { NewsletterForm } from "@/components/newsletter/NewsletterForm";
+import { CookieSettingsLink } from "@/components/consent/CookieBar";
 
 export function Footer({ openingHours }: { openingHours?: ReactNode }) {
   const t = useTranslations("footer");
@@ -79,6 +81,9 @@ export function Footer({ openingHours }: { openingHours?: ReactNode }) {
       </div>
 
       <div className="mx-auto max-w-7xl px-5 pb-10">
+        <div className="mb-10 max-w-2xl border-t border-cream/15 pt-10">
+          <NewsletterForm />
+        </div>
         <p className="mb-2 text-sm text-cream/65">{t("partner")}</p>
         <a
           href="https://www.englishstay.cz/"
@@ -100,6 +105,7 @@ export function Footer({ openingHours }: { openingHours?: ReactNode }) {
           <Link href="/soukromi" className="hover:text-cream">
             {tCommon("privacyLink")}
           </Link>
+          <CookieSettingsLink className="hover:text-cream" />
           <Link href="/admin" locale="cs" className="hover:text-cream">
             {t("admin")}
           </Link>

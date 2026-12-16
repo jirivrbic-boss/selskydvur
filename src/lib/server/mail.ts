@@ -30,13 +30,15 @@ function transport() {
 const escapeHtml = (text: string) =>
   text.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 
-export type MailTone = "received" | "confirmed" | "offer" | "declined" | "cancelled" | "contact" | "answer";
+export type MailTone = "received" | "confirmed" | "offer" | "declined" | "cancelled" | "contact" | "answer" | "news" | "subscribe";
 
 /** Jak má e-mail vypadat: štítek se stavem, fotka podle druhu rezervace a jazyk popisků. */
 export interface MailLook {
   tone?: MailTone;
   type?: ReservationType;
   locale?: Locale;
+  /** Odkaz na odhlášení z newsletteru, ukáže se v patičce. */
+  unsubscribe?: string;
 }
 
 const colors = {
@@ -60,26 +62,34 @@ const toneStyle: Record<MailTone, { background: string; color: string }> = {
   cancelled: { background: colors.brick, color: "#fff" },
   contact: { background: colors.line, color: colors.ink },
   answer: { background: colors.olive, color: "#fff" },
+  news: { background: colors.olive, color: "#fff" },
+  subscribe: { background: colors.line, color: colors.ink },
 };
 
-const labels: Record<Locale, Record<MailTone | "call" | "write" | "route" | "web" | "open" | "openOffer" | "tagline", string>> = {
+const labels: Record<Locale, Record<MailTone | "call" | "write" | "route" | "web" | "open" | "openOffer" | "openNews" | "openSubscribe" | "tagline" | "why" | "unsubscribe", string>> = {
   cs: {
     received: "Čeká na potvrzení", confirmed: "Potvrzeno", offer: "Návrh jiného termínu", declined: "Tentokrát to nevyjde",
     cancelled: "Zrušeno", contact: "Zprávu máme", answer: "Odpověď na dotaz",
     call: "Zavolat", write: "Napsat", route: "Jak k nám", web: "Web", open: "Otevřít", openOffer: "Zobrazit nabídku",
     tagline: "Restaurace a penzion na statku u Skalné",
+    news: "Novinka ze statku", openNews: "Přečíst na webu", subscribe: "Potvrzení odběru", openSubscribe: "Potvrdit odběr",
+    why: "Tento e-mail dostáváte, protože jste se přihlásili k odběru novinek.", unsubscribe: "Odhlásit odběr",
   },
   en: {
     received: "Awaiting confirmation", confirmed: "Confirmed", offer: "Alternative offer", declined: "Not possible this time",
     cancelled: "Cancelled", contact: "Message received", answer: "Answer to your question",
     call: "Call", write: "Email", route: "Directions", web: "Website", open: "Open", openOffer: "View the offer",
     tagline: "Restaurant and guesthouse on a farm near Skalná",
+    news: "News from the farm", openNews: "Read on our website", subscribe: "Confirm subscription", openSubscribe: "Confirm subscription",
+    why: "You are receiving this email because you subscribed to our news.", unsubscribe: "Unsubscribe",
   },
   de: {
     received: "Wartet auf Bestätigung", confirmed: "Bestätigt", offer: "Alternatives Angebot", declined: "Diesmal leider nicht",
     cancelled: "Storniert", contact: "Nachricht erhalten", answer: "Antwort auf Ihre Frage",
     call: "Anrufen", write: "Schreiben", route: "Anfahrt", web: "Website", open: "Öffnen", openOffer: "Angebot ansehen",
     tagline: "Restaurant und Pension auf dem Bauernhof bei Skalná",
+    news: "Neues vom Hof", openNews: "Auf der Website lesen", subscribe: "Abo bestätigen", openSubscribe: "Abo bestätigen",
+    why: "Sie erhalten diese E-Mail, weil Sie unsere Neuigkeiten abonniert haben.", unsubscribe: "Abmelden",
   },
 };
 
@@ -130,7 +140,7 @@ export function mailHtml(body: string, heading?: string, look: MailLook = {}) {
       if (lone >= 0) {
         const before = lines.slice(0, lone).join("<br>");
         const after = lines.slice(lone + 1).join("<br>");
-        return `${before ? `<p style="margin:0 0 12px">${before}</p>` : ""}${button(lines[lone], look.tone === "offer" ? label.openOffer : label.open)}${after ? `<p style="margin:0 0 16px">${after}</p>` : ""}`;
+        return `${before ? `<p style="margin:0 0 12px">${before}</p>` : ""}${button(lines[lone], look.tone === "offer" ? label.openOffer : look.tone === "news" ? label.openNews : look.tone === "subscribe" ? label.openSubscribe : label.open)}${after ? `<p style="margin:0 0 16px">${after}</p>` : ""}`;
       }
       if (lines.length > 1 && isSignature(lines)) {
         const [greeting, name, ...rest] = lines;
@@ -167,7 +177,11 @@ export function mailHtml(body: string, heading?: string, look: MailLook = {}) {
 </td></tr>
 <tr><td align="center" style="padding:26px 10px 8px">
 ${footerLink(contact.phoneHref, `${label.call}: ${contact.phone}`)}${footerLink(contact.emailHref, `${label.write}: ${contact.email}`)}${footerLink(maps, label.route)}
-<p style="margin:12px 0 0;font:13px/1.6 Arial,sans-serif;color:${colors.muted}">Selský dvůr Nový Drahov, ${contact.street}, ${contact.city}<br><a href="${site}" style="color:${colors.muted}">${site.replace(/^https?:\/\//, "")}</a></p>
+<p style="margin:12px 0 0;font:13px/1.6 Arial,sans-serif;color:${colors.muted}">Selský dvůr Nový Drahov, ${contact.street}, ${contact.city}<br><a href="${site}" style="color:${colors.muted}">${site.replace(/^https?:\/\//, "")}</a></p>${
+    look.unsubscribe
+      ? `<p style="margin:14px 0 0;font:12px/1.6 Arial,sans-serif;color:${colors.muted}">${label.why}<br><a href="${look.unsubscribe}" style="color:${colors.muted};text-decoration:underline">${label.unsubscribe}</a></p>`
+      : ""
+  }
 </td></tr></table></td></tr></table></body></html>`;
 }
 
@@ -182,10 +196,12 @@ interface Mail {
   /** Předmět se zopakuje jako nadpis e-mailu. */
   heading?: boolean;
   look?: MailLook;
+  /** Adresa pro odhlášení jedním kliknutím přímo ze schránky (Gmail, Seznam). */
+  listUnsubscribe?: string;
 }
 
 /** Vrací, jestli e-mail odešel. Neodeslaný e-mail nesmí shodit uložení rezervace. */
-export async function sendMail({ to, subject, body, replyTo, inReplyTo, auto, heading, look }: Mail): Promise<boolean> {
+export async function sendMail({ to, subject, body, replyTo, inReplyTo, auto, heading, look, listUnsubscribe }: Mail): Promise<boolean> {
   try {
     await transport().sendMail({
       from: { name: "Selský dvůr Nový Drahov", address: mailbox },
@@ -196,7 +212,10 @@ export async function sendMail({ to, subject, body, replyTo, inReplyTo, auto, he
       replyTo,
       inReplyTo,
       references: inReplyTo,
-      headers: auto ? { "Auto-Submitted": "auto-generated" } : undefined,
+      headers: {
+        ...(auto && { "Auto-Submitted": "auto-generated" }),
+        ...(listUnsubscribe && { "List-Unsubscribe": `<${listUnsubscribe}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" }),
+      },
     });
     return true;
   } catch (error) {
