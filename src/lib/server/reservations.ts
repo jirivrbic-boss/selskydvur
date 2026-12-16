@@ -8,7 +8,7 @@ import { isClosed } from "@/lib/hours";
 import { calendarEntry, freeForStay } from "@/lib/occupancy";
 import { ApiError, db, limitRecipient } from "@/lib/server/admin";
 import { PUBLIC_TAG } from "@/lib/server/firestore-rest";
-import { notifyOwner, sendMail } from "@/lib/server/mail";
+import { notifyOwner, sendMail, type MailLook } from "@/lib/server/mail";
 import { getHours, getPension } from "@/lib/server/public-data";
 import { siteUrl } from "@/lib/server/site-url";
 import { czechSummary, reservationMail } from "@/lib/server/templates";
@@ -111,8 +111,8 @@ export async function getReservation(id: string): Promise<Reservation> {
 }
 
 /** Pošle hostovi e-mail a poznamená ho k rezervaci, i když se odeslat nepodařilo. */
-export async function mailGuest(id: string, to: string, mail: { subject: string; body: string }, auto = false) {
-  const sent = await sendMail({ to, ...mail, auto, heading: true });
+export async function mailGuest(id: string, to: string, mail: { subject: string; body: string }, auto = false, look?: MailLook) {
+  const sent = await sendMail({ to, ...mail, auto, heading: true, look });
   const entry: MailLogEntry = { at: new Date().toISOString(), ...mail, sent };
   await db().collection("reservations").doc(id).update({ mails: FieldValue.arrayUnion(entry) });
   return sent;
@@ -152,7 +152,8 @@ export async function requestReservation(input: z.infer<typeof reservationSchema
   return async () => {
     // Do automatického e-mailu nepatří volný text z formuláře, jinak by šel zneužít k rozesílání spamu.
     const mail = await reservationMail("received", { ...reservation, occasion: null });
-    await Promise.all([mailGuest(ref.id, input.email, mail, true), notifyAbout(reservation, "Nová rezervace ke schválení")]);
+    const look = { tone: "received", type: reservation.type, locale } as const;
+    await Promise.all([mailGuest(ref.id, input.email, mail, true, look), notifyAbout(reservation, "Nová rezervace ke schválení")]);
   };
 }
 
@@ -214,6 +215,7 @@ export async function answerOffer(id: string, token: string, accept: boolean) {
   const confirmed = await changeReservation(id, { ...current.offer!.terms, status: "confirmed" });
   return async () => {
     const mail = await reservationMail("confirmed", confirmed);
-    await Promise.all([mailGuest(id, confirmed.email, mail), notifyAbout(confirmed, "Host přijal nabídku")]);
+    const look = { tone: "confirmed", type: confirmed.type, locale: confirmed.locale } as const;
+    await Promise.all([mailGuest(id, confirmed.email, mail, false, look), notifyAbout(confirmed, "Host přijal nabídku")]);
   };
 }

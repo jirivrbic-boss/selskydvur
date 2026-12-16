@@ -33,7 +33,10 @@ export function ReservationDialog({ kind, reservation: r, availability, onClose 
   availability: Availability;
   onClose: () => void;
 }) {
-  const copy = texts[kind];
+  // Už potvrzenou rezervaci rušíme, nepotvrzenou žádost odmítáme.
+  const copy = kind === "cancel" && r.status === "confirmed"
+    ? { title: "Zrušit rezervaci", compose: "cancelled", send: "Zrušit a poslat e-mail", silent: "Zrušit bez e-mailu", done: "Rezervace je zrušená." }
+    : texts[kind];
   const { run, busy } = useAction();
   const [terms, setTerms] = useState<ReservationTerms>(() => pickTerms(r.type, r));
   const [mail, setMail] = useState<(MailText & { token?: string }) | null>(null);

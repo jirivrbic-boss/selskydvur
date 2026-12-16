@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { ApiError, handler, requireAdmin } from "@/lib/server/admin";
+import type { MailTone } from "@/lib/server/mail";
 import {
-  changeReservation, createByAdmin, deleteReservation, localeSchema, mailGuest, reservationSchema, termsSchema,
+  changeReservation, createByAdmin, deleteReservation, getReservation, localeSchema, mailGuest, reservationSchema, termsSchema,
 } from "@/lib/server/reservations";
 
 export const maxDuration = 60;
@@ -44,6 +45,8 @@ export const POST = handler(async (request) => {
     return NextResponse.json({ ok: true });
   }
 
+  // Zrušení potvrzené rezervace má v e-mailu jiný štítek než odmítnutí žádosti.
+  const wasConfirmed = input.action === "cancel" && (await getReservation(input.id)).status === "confirmed";
   const at = new Date().toISOString();
   const next = await changeReservation(
     input.id,
@@ -62,6 +65,12 @@ export const POST = handler(async (request) => {
                 : {}
   );
   const message = "mail" in input ? input.mail : null;
-  const mailed = message && next.email ? await mailGuest(input.id, next.email, message) : null;
+  const tones: Partial<Record<typeof input.action, MailTone>> = {
+    confirm: "confirmed",
+    offer: "offer",
+    cancel: wasConfirmed ? "cancelled" : "declined",
+  };
+  const look = { tone: tones[input.action], type: next.type, locale: next.locale };
+  const mailed = message && next.email ? await mailGuest(input.id, next.email, message, false, look) : null;
   return NextResponse.json({ ok: true, mailed });
 });

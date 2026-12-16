@@ -408,6 +408,10 @@
       "subject": "Zu Ihrer Anfrage: {kind}",
       "body": "Guten Tag,\n\nvielen Dank für Ihr Interesse, leider müssen wir dieses Mal absagen.\n\n{summary}\n\nWenn Ihnen ein anderer Termin passt, rufen Sie {phone} an, wir finden gemeinsam einen."
     },
+    "cancelled": {
+      "subject": "Reservierung storniert: {kind}",
+      "body": "Guten Tag,\n\nes tut uns leid, aber wir müssen Ihre Reservierung stornieren.\n\n{summary}\n\nBitte entschuldigen Sie. Wenn Ihnen ein anderer Termin passt, rufen Sie uns unter {phone} an oder antworten Sie auf diese E-Mail."
+    },
     "contactReceived": {
       "subject": "Ihre Nachricht ist angekommen",
       "body": "Guten Tag,\n\nvielen Dank für Ihre Nachricht. Wir antworten innerhalb von 48 Stunden.\n\nWenn es eilt, rufen Sie {phone} an."

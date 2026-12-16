@@ -6,7 +6,7 @@ import { blankMail, reservationMail } from "@/lib/server/templates";
 
 const schema = z.object({
   id: z.string().min(1).max(60),
-  kind: z.enum(["confirmed", "offer", "declined", "message"]),
+  kind: z.enum(["confirmed", "offer", "declined", "cancelled", "message"]),
   terms: termsSchema.default({}),
 });
 

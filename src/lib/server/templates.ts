@@ -5,10 +5,11 @@ import { contact } from "@/lib/contact";
 import { formatDay } from "@/lib/dates";
 import { localize } from "@/lib/localized";
 import { getPension } from "@/lib/server/public-data";
+import { siteUrl } from "@/lib/server/site-url";
 import type { Locale } from "@/i18n/config";
 import type { ReservationDoc, ReservationTerms } from "@/types/firestore";
 
-export type ReservationMail = "received" | "confirmed" | "offer" | "declined";
+export type ReservationMail = "received" | "confirmed" | "offer" | "declined" | "cancelled";
 
 async function translator(locale: Locale) {
   // Texty se skládají až za běhu (úpravy z administrace), proto bez typové kontroly klíčů.
@@ -85,4 +86,39 @@ export async function blankMail(r: Omit<ReservationDoc, "id">) {
 
 export async function czechSummary(r: ReservationTerms) {
   return summary(r, "cs", await translator("cs"));
+}
+
+/** Ukázky všech e-mailů hostům s vymyšlenou rezervací, aby šel vzhled a text zkontrolovat bez skutečné rezervace. */
+export async function sampleMails(locale: Locale = "cs") {
+  const { rooms } = await getPension();
+  const inDays = (days: number) => new Date(Date.now() + days * 86_400_000).toISOString().slice(0, 10);
+  const guest = { name: "Jana Nováková", email: "", phone: "", locale, status: "pending" as const, source: "web" as const, details: null };
+  const room = { ...guest, type: "room" as const, checkIn: inDays(30), checkOut: inDays(32), roomTypeId: rooms[0]?.id, rooms: 1, guests: 2, mealPlan: "breakfast" as const, arrival: "16:00" };
+  const table = { ...guest, type: "table" as const, date: inDays(10), time: "18:00", guests: 4, seating: "outside" as const, occasion: null };
+  const wedding = { ...guest, type: "wedding" as const, date: inDays(120), guests: 60 };
+  const event = { ...guest, type: "event" as const, date: inDays(45), guests: 25 };
+  const reservations = [
+    ["received", room],
+    ["confirmed", table],
+    ["offer", wedding],
+    ["declined", event],
+    ["cancelled", room],
+  ] as const;
+  const mails = await Promise.all(
+    reservations.map(async ([kind, r]) => ({
+      ...(await reservationMail(kind, r as unknown as Omit<ReservationDoc, "id">, kind === "offer" ? { link: `${siteUrl()}/${locale}/nabidka?ukazka` } : {})),
+      look: { tone: kind, type: r.type, locale },
+    }))
+  );
+  return [
+    ...mails,
+    { ...(await simpleMail("contactReceived", locale, {})), look: { tone: "contact" as const, locale } },
+    {
+      ...(await simpleMail("answer", locale, {
+        question: "Můžeme přijet se psem?",
+        answer: "Ano, pejsci jsou u nás vítaní na terase i v pokojích. Jen nám prosím dejte vědět předem.",
+      })),
+      look: { tone: "answer" as const, locale },
+    },
+  ];
 }

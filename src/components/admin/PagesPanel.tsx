@@ -24,7 +24,7 @@ export function PagesPanel() {
   const [locale, setLocale] = useState<Locale>("cs");
   return (
     <div>
-      <PageTitle hint="Vyberte stránku. Otevře se web. Kliknete na text a přepíšete ho, nebo na fotku a vyberete jinou. Změnu vidíte hned, vpravo nahoře ji uložíte.">
+      <PageTitle hint="Vyberte stránku. Otevře se web. Kliknete na text a přepíšete ho, nebo na fotku a vyberete jinou. Změnu vidíte hned, vpravo nahoře ji uložíte. Nové fotky patří na GitHub do složky public/Fotky/Nove.">
         Oprava stránek
       </PageTitle>
       <Tabs label="Jazyk" value={locale} onChange={setLocale} options={locales.map((l) => [l, localeNames[l]] as const)} />

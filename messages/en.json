@@ -408,6 +408,10 @@
       "subject": "About your request: {kind}",
       "body": "Hello,\n\nthank you for your interest, but unfortunately we cannot accommodate you this time.\n\n{summary}\n\nIf another date would suit you, call {phone} and we will find one together."
     },
+    "cancelled": {
+      "subject": "Booking cancelled: {kind}",
+      "body": "Hello,\n\nwe are sorry, but we have to cancel your booking.\n\n{summary}\n\nPlease accept our apologies. If another date suits you, call us on {phone} or reply to this email and we will arrange it."
+    },
     "contactReceived": {
       "subject": "We have received your message",
       "body": "Hello,\n\nthank you for your message. We will reply within 48 hours.\n\nIf it is urgent, call {phone}."

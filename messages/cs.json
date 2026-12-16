@@ -408,6 +408,10 @@
       "subject": "K vaší žádosti: {kind}",
       "body": "Dobrý den,\n\nděkujeme za zájem, ale tentokrát vám bohužel nemůžeme vyhovět.\n\n{summary}\n\nJestli vám vyhovuje i jiný termín, zavolejte na {phone} a najdeme ho spolu."
     },
+    "cancelled": {
+      "subject": "Rezervace zrušena: {kind}",
+      "body": "Dobrý den,\n\nje nám líto, ale vaši rezervaci musíme zrušit.\n\n{summary}\n\nMoc se omlouváme. Jestli vám vyhovuje jiný termín, zavolejte na {phone} nebo odpovězte na tento e-mail a domluvíme se."
+    },
     "contactReceived": {
       "subject": "Vaši zprávu jsme dostali",
       "body": "Dobrý den,\n\nděkujeme za zprávu. Odpovíme vám do 48 hodin.\n\nKdyby to spěchalo, zavolejte na {phone}."

@@ -28,7 +28,7 @@ export const POST = handler(async (request) => {
   const id = await saveInquiry(inquiry);
   after(async () => {
     const mail = await simpleMail("contactReceived", locale, {});
-    await Promise.all([sendMail({ to: inquiry.email, ...mail, auto: true, heading: true }), handleInquiry(id, inquiry)]);
+    await Promise.all([sendMail({ to: inquiry.email, ...mail, auto: true, heading: true, look: { tone: "contact", locale } }), handleInquiry(id, inquiry)]);
   });
   return NextResponse.json({ ok: true });
 });

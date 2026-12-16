@@ -7,10 +7,8 @@ import { useLocale, useMessages } from "next-intl";
 import Image from "next/image";
 import { useImageSwaps } from "@/components/ui/ImageSwaps";
 import { Link } from "@/i18n/routing";
-import { adminGet, adminPost, errorText, refreshWeb } from "@/lib/admin-api";
-import { uploadPhoto } from "@/lib/photo-upload";
-import { sitePhotos, type Photo } from "@/lib/photos";
-import { SendError } from "@/lib/post";
+import { adminPost, refreshWeb } from "@/lib/admin-api";
+import { NEW_PHOTOS_FOLDER, type PhotoFolder } from "@/lib/photos";
 import { getFirebaseAuth, getFirebaseDb } from "@/lib/firebase";
 import { textProblem } from "@/lib/text-check";
 
@@ -191,7 +189,7 @@ export default function LiveTextEditor() {
       }
       if (changedImages.length) {
         const imageChanges = Object.fromEntries(changedImages.map((src) => [src, preview[src] === src ? null : preview[src]]));
-        await adminPost("photos", { action: "swap", changes: imageChanges });
+        await adminPost("photos", { changes: imageChanges });
         setSavedImages((all) => ({ ...all, ...Object.fromEntries(changedImages.map((src) => [src, preview[src]])) }));
       }
       await refreshWeb();
@@ -298,57 +296,30 @@ export default function LiveTextEditor() {
   );
 }
 
-/** Výběr fotky místo té, na kterou správce klikl. Novou fotku jde nahrát rovnou tady. */
+const folderNames: Record<string, string> = {
+  Nove: "Nové fotky",
+  Exterier_Dvur: "Statek a dvůr",
+  Interier_Restaurace: "Restaurace",
+  Penzion_Pokoje: "Pokoje",
+  Akce: "Akce",
+  Grafika_Assets: "Logo a grafika",
+};
+
+/** Výběr fotky místo té, na kterou správce klikl. Nabízí všechny fotky ze složky webu. */
 function ImagePicker({ original, shown, onPick, onClose }: {
   original: string;
   shown: string;
   onPick: (src: string) => void;
   onClose: () => void;
 }) {
-  const [photos, setPhotos] = useState<Photo[] | null>(null);
-  const [uploading, setUploading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [folders, setFolders] = useState<PhotoFolder[] | null>(null);
 
   useEffect(() => {
-    adminGet<{ photos: Photo[] }>("photos")
-      .then((data) => setPhotos(data.photos))
-      .catch((cause) => {
-        setPhotos([]);
-        setError(errorText(cause));
-      });
+    fetch("/api/fotky")
+      .then((res) => res.json())
+      .then((data: { folders: PhotoFolder[] }) => setFolders(data.folders))
+      .catch(() => setFolders([]));
   }, []);
-
-  async function upload(files: FileList | null) {
-    if (!files?.length) return;
-    setUploading(true);
-    setError(null);
-    try {
-      let last: Photo | null = null;
-      for (const file of files) {
-        last = await uploadPhoto(file);
-        setPhotos((all) => [last!, ...(all ?? [])]);
-      }
-      if (last) onPick(last.url);
-    } catch (cause) {
-      setError(cause instanceof SendError ? errorText(cause) : (cause as Error).message);
-    } finally {
-      setUploading(false);
-    }
-  }
-
-  const tile = (src: string, label: string) => (
-    <li key={src}>
-      <button
-        type="button"
-        onClick={() => onPick(src)}
-        aria-pressed={src === shown}
-        aria-label={label}
-        className={`relative block aspect-[4/3] w-full overflow-hidden rounded ring-offset-2 ${src === shown ? "ring-4 ring-olive" : "hover:ring-2 hover:ring-wood-light"}`}
-      >
-        <Image src={src} alt="" fill sizes="120px" className="object-cover" />
-      </button>
-    </li>
-  );
 
   return (
     <div className="ml-auto mt-2 mr-2 flex max-h-[calc(100vh-5rem)] w-[min(32rem,calc(100%-1rem))] flex-col rounded-md bg-cream text-wood-deep shadow-xl ring-1 ring-wood-light">
@@ -359,30 +330,37 @@ function ImagePicker({ original, shown, onPick, onClose }: {
         <div className="min-w-0 flex-1">
           <p className="font-semibold">Vyměnit fotku</p>
           <p className="text-sm text-wood-dark">Vyberte jinou fotku, na stránce se hned ukáže. Pak dejte Uložit.</p>
-          <div className="mt-2 flex flex-wrap items-center gap-3">
-            <label className="btn-primary btn-small cursor-pointer">
-              {uploading ? "Nahrávám…" : "Nahrát novou fotku"}
-              <input type="file" accept="image/*" multiple disabled={uploading} onChange={(e) => upload(e.target.files)} className="sr-only" />
-            </label>
-            {shown !== original && (
-              <button type="button" onClick={() => onPick(original)} className="text-link cursor-pointer">Vrátit původní fotku</button>
-            )}
-          </div>
+          {shown !== original && (
+            <button type="button" onClick={() => onPick(original)} className="text-link mt-2 cursor-pointer">Vrátit původní fotku</button>
+          )}
         </div>
         <button type="button" onClick={onClose} aria-label="Zavřít" className="text-2xl leading-none">×</button>
       </div>
-      {error && <p role="alert" className="px-4 pt-3 font-semibold text-brick">{error}</p>}
       <div className="overflow-y-auto p-4">
-        <p className="field-label">Nahrané fotky</p>
-        {photos === null ? (
-          <p className="text-wood-dark">Načítám…</p>
-        ) : photos.length === 0 ? (
-          <p className="text-wood-dark">Zatím žádné. Nahrajte je tlačítkem nahoře nebo v administraci v části Fotky.</p>
-        ) : (
-          <ul className="grid grid-cols-3 gap-2 sm:grid-cols-4">{photos.map((photo) => tile(photo.url, photo.name))}</ul>
-        )}
-        <p className="field-label mt-5">Fotky webu</p>
-        <ul className="grid grid-cols-3 gap-2 sm:grid-cols-4">{sitePhotos.map((src) => tile(src, src.split("/").pop()!))}</ul>
+        {folders === null && <p className="text-wood-dark">Načítám…</p>}
+        {folders?.map(({ folder, photos }) => (
+          <section key={folder} className="mb-5">
+            <p className="field-label">{folderNames[folder] ?? folder}</p>
+            <ul className="grid grid-cols-3 gap-2 sm:grid-cols-4">
+              {photos.map((src) => (
+                <li key={src}>
+                  <button
+                    type="button"
+                    onClick={() => onPick(src)}
+                    aria-pressed={src === shown}
+                    aria-label={src.split("/").pop()}
+                    className={`relative block aspect-[4/3] w-full overflow-hidden rounded ring-offset-2 ${src === shown ? "ring-4 ring-olive" : "hover:ring-2 hover:ring-wood-light"}`}
+                  >
+                    <Image src={src} alt="" fill sizes="120px" className="object-cover" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+        <p className="text-sm text-wood-dark">
+          Nové fotky dejte na GitHubu do složky <code className="rounded bg-paper-dark px-1">{NEW_PHOTOS_FOLDER}</code>. Po nasazení se tu objeví nahoře.
+        </p>
       </div>
     </div>
   );

@@ -137,7 +137,23 @@ function LocaleTexts({ locale, defaults }: { locale: Locale; defaults: Record<Lo
       </div>
       {!search && link && <Link href={link} locale={locale} target="_blank" className="text-link mt-3 inline-block">Otevřít stránku</Link>}
       {!search && group === "mail" && (
-        <p className="mt-4 rounded-md bg-ochre-light p-4">Údaje ve složených závorkách, třeba {"{summary}"}, doplní web sám. Nechte je v textu.</p>
+        <div className="mt-4 rounded-md bg-ochre-light p-4">
+          <p>Údaje ve složených závorkách, třeba {"{summary}"}, doplní web sám. Nechte je v textu.</p>
+          <button
+            type="button"
+            disabled={busy}
+            onClick={() =>
+              run(async () => {
+                const result = await adminPost<{ ok: boolean; sent: number; total: number; to: string[] }>("mail-samples");
+                if (result.ok) toast(`Ukázky ${result.total} e-mailů odešly na ${result.to.join(" a ")}.`);
+                else toast(`Odešlo jen ${result.sent} z ${result.total} e-mailů. Zkontrolujte nastavení pošty (MAIL_PASSWORD).`, "error");
+              })
+            }
+            className="btn-secondary btn-small mt-3"
+          >
+            Poslat si ukázku všech e-mailů
+          </button>
+        </div>
       )}
 
       <ul className="mt-5 space-y-3">

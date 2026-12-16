@@ -21,11 +21,6 @@ export async function adminGet<T>(path: string) {
   return readResponse<T>(await fetch(`/api/admin/${path}`, { headers: await authHeader() }));
 }
 
-/** Nahrání souboru, třeba fotky. */
-export async function adminUpload<T>(path: string, form: FormData) {
-  return readResponse<T>(await fetch(`/api/admin/${path}`, { method: "POST", headers: await authHeader(), body: form }));
-}
-
 export interface ServerStatus {
   database: boolean;
   mail: boolean;
@@ -56,8 +51,6 @@ const messages: Record<string, string> = {
   "too-many-requests": "Denní strop pro AI je vyčerpaný, zítra se obnoví.",
   "email-exists": "Účet s tímto e-mailem už existuje.",
   "own-account": "Vlastní účet si nemůžete změnit ani smazat.",
-  "too-large": "Soubor je příliš velký.",
-  "not-image": "Tohle není fotka. Nahrajte JPG, PNG nebo WebP.",
 };
 
 export function errorText(error: unknown) {
