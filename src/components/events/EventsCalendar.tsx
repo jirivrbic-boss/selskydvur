@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { MonthCalendar } from "@/components/calendar/MonthCalendar";
 import { formatLongDay, pragueNow } from "@/lib/dates";
-import { areas, closuresOn } from "@/lib/hours";
+import { areas, bookingBlocked, closuresOn } from "@/lib/hours";
 import { localize } from "@/lib/localized";
 import { freeRooms } from "@/lib/occupancy";
 import { useCalendarData } from "@/lib/use-calendar-data";
@@ -38,6 +38,7 @@ export function EventsCalendar() {
   const title = (e: EventDoc) => (e.kind === "wedding" || e.kind === "private" ? t(`kinds.${e.kind}`) : e.title);
   const dayEvents = events.filter((e) => e.date === selected);
   const blocker = dayEvents.find((e) => e.blocks);
+  const hallBlocked = Boolean(blocker) || bookingBlocked(hours, selected, "events");
   const past = selected < today;
   const closures = closuresOn(hours, selected);
   const closed = (area: (typeof areas)[number]) => closures.some((c) => c.area === area);
@@ -52,9 +53,10 @@ export function EventsCalendar() {
           day={(key) => {
             const list = events.filter((e) => e.date === key);
             const shut = key >= today ? specialClosure(key) : [];
+            const booked = key >= today && bookingBlocked(hours, key, "events") && !list.some((e) => e.blocks);
             return {
-              tone: key === selected ? "selected" : key < today ? "muted" : list.length ? "taken" : shut.length ? "closed" : "free",
-              hint: [...shut.map((c) => t(`closedArea.${c.area}`)), ...list.map(title)].join(", ") || undefined,
+              tone: key === selected ? "selected" : key < today ? "muted" : list.length || booked ? "taken" : shut.length ? "closed" : "free",
+              hint: [...shut.map((c) => t(`closedArea.${c.area}`)), ...list.map(title), ...(booked ? [t("booked")] : [])].join(", ") || undefined,
               extra: key >= today && <OccupancyBar share={1 - free(key) / Math.max(1, total)} />,
             };
           }}
@@ -94,8 +96,8 @@ export function EventsCalendar() {
               </div>
             )}
             {!closed("events") && (
-              <p className={`mt-5 rounded-md p-4 text-lg font-semibold ${blocker ? "bg-brick/10 text-brick" : "bg-forest/10 text-forest"}`}>
-                {blocker ? t("hallTaken", { title: title(blocker) }) : t("hallFree")}
+              <p className={`mt-5 rounded-md p-4 text-lg font-semibold ${hallBlocked ? "bg-brick/10 text-brick" : "bg-forest/10 text-forest"}`}>
+                {blocker ? t("hallTaken", { title: title(blocker) }) : hallBlocked ? t("booked") : t("hallFree")}
               </p>
             )}
             {!closed("pension") && (
@@ -108,7 +110,7 @@ export function EventsCalendar() {
               </ul>
             )}
             <div className="mt-6 flex flex-wrap gap-3">
-              {!blocker && !closed("events") && (
+              {!hallBlocked && !closed("events") && (
                 <Link href={`/rezervace?typ=svatba&datum=${selected}`} className="btn-primary">
                   {t("requestWedding")}
                 </Link>

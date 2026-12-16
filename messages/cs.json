@@ -178,7 +178,8 @@
       "pension": "Penzion je zavřený",
       "events": "Svatby a akce nepřijímáme"
     },
-    "closedAll": "Celý statek má zavřeno"
+    "closedAll": "Celý statek má zavřeno",
+    "booked": "Obsazeno"
   },
   "gallery": {
     "title": "Galerie",
@@ -297,7 +298,8 @@
     "more": "Přidat",
     "pickRoom": "Vyberte prosím pokoj.",
     "closedPension": "V tento den má penzion zavřeno.",
-    "closedEvents": "V tento den svatby ani akce nepřijímáme."
+    "closedEvents": "V tento den svatby ani akce nepřijímáme.",
+    "noBooking": "Na tento den už rezervace nepřijímáme."
   },
   "footer": {
     "rights": "Všechna práva vyhrazena",

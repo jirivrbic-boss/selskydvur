@@ -245,10 +245,10 @@
 
   .farm-photo {
     @apply pointer-events-none absolute inset-0 -z-10;
-    opacity: 0.14;
-    filter: sepia(0.5) saturate(0.6) blur(2px);
-    mask-image: linear-gradient(to bottom, transparent 4%, #000 38%, #000 60%, transparent 88%),
-      linear-gradient(to right, transparent, #000 15%, #000 85%, transparent);
+    opacity: 0.32;
+    filter: sepia(0.3) saturate(0.85) blur(0.5px);
+    mask-image: linear-gradient(to bottom, transparent 2%, #000 28%, #000 68%, transparent 92%),
+      linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
     mask-composite: intersect;
   }
 

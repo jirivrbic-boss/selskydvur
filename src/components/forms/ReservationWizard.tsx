@@ -7,7 +7,7 @@ import { Stepper } from "@/components/ui/Stepper";
 import { HoneyPot } from "@/components/ui/HoneyPot";
 import { PrivacyNote } from "@/components/ui/PrivacyNote";
 import { addDays, formatDay, nightsBetween, pragueNow } from "@/lib/dates";
-import { hoursForDate, isClosed, tableTimes } from "@/lib/hours";
+import { bookingBlocked, hoursForDate, isClosed, tableTimes } from "@/lib/hours";
 import { localize } from "@/lib/localized";
 import { freeForStay, freeRooms } from "@/lib/occupancy";
 import { useCalendarData } from "@/lib/use-calendar-data";
@@ -215,14 +215,14 @@ export function ReservationWizard() {
                   if (key === form.checkIn || key === form.checkOut) return { tone: "selected" };
                   // Den odjezdu smí padnout na zavřený den, noc v něm ne.
                   const arriving = !form.checkIn || Boolean(form.checkOut) || key <= form.checkIn;
-                  if (pensionClosed(key) && arriving) return { disabled: true, tone: "closed", hint: t("closedPension") };
+                  if (pensionClosed(key) && arriving) return { disabled: true, tone: "closed", hint: bookingBlocked(data?.hours, key, "pension") ? t("noBooking") : t("closedPension") };
                   if (form.checkOut && key > form.checkIn && key < form.checkOut) return { tone: "range" };
                   const free = rooms.reduce((sum, r) => sum + freeRooms(r, data!.stays, key), 0);
                   return data && free === 0 ? { tone: "taken", hint: t("freeCount", { count: 0 }) } : {};
                 }
                 if (isEvent && blocked(key)) return { disabled: true, tone: "taken", hint: t("dayTaken") };
-                if (isEvent && eventsClosed(key)) return { disabled: true, tone: "closed", hint: t("closedEvents") };
-                if (form.type === "table" && closed(key)) return { disabled: true, tone: "closed", hint: t("closedDay") };
+                if (isEvent && eventsClosed(key)) return { disabled: true, tone: bookingBlocked(data?.hours, key, "events") ? "taken" : "closed", hint: bookingBlocked(data?.hours, key, "events") ? t("noBooking") : t("closedEvents") };
+                if (form.type === "table" && closed(key)) return { disabled: true, tone: "closed", hint: bookingBlocked(data?.hours, key, "restaurant") ? t("noBooking") : t("closedDay") };
                 return { tone: key === form.date ? "selected" : "free" };
               }}
             />

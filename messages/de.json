@@ -178,7 +178,8 @@
       "pension": "Die Pension ist geschlossen",
       "events": "Keine Hochzeiten oder Feiern"
     },
-    "closedAll": "Der ganze Hof ist geschlossen"
+    "closedAll": "Der ganze Hof ist geschlossen",
+    "booked": "Ausgebucht"
   },
   "gallery": {
     "title": "Galerie",
@@ -297,7 +298,8 @@
     "more": "Mehr",
     "pickRoom": "Bitte wählen Sie ein Zimmer.",
     "closedPension": "An diesem Tag ist die Pension geschlossen.",
-    "closedEvents": "An diesem Tag nehmen wir keine Hochzeiten oder Feiern an."
+    "closedEvents": "An diesem Tag nehmen wir keine Hochzeiten oder Feiern an.",
+    "noBooking": "Für diesen Tag nehmen wir keine Reservierungen mehr an."
   },
   "footer": {
     "rights": "Alle Rechte vorbehalten",

@@ -178,7 +178,8 @@
       "pension": "The guesthouse is closed",
       "events": "No weddings or events"
     },
-    "closedAll": "The whole farm is closed"
+    "closedAll": "The whole farm is closed",
+    "booked": "Booked"
   },
   "gallery": {
     "title": "Gallery",
@@ -297,7 +298,8 @@
     "more": "More",
     "pickRoom": "Please choose a room.",
     "closedPension": "The guesthouse is closed on this day.",
-    "closedEvents": "We do not take weddings or events on this day."
+    "closedEvents": "We do not take weddings or events on this day.",
+    "noBooking": "We are not taking bookings for this day."
   },
   "footer": {
     "rights": "All rights reserved",

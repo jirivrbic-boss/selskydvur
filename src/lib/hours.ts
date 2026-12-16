@@ -27,7 +27,21 @@ export interface Hours {
   /** Pondělí až neděle. */
   week: DayHours[];
   exceptions: HoursException[];
+  /** Dny, kdy nejde rezervovat (provoz ale běží): datum → čeho se to týká. */
+  blocked?: Record<string, Area[]>;
 }
+
+/** Načtená provozní doba i s dny bez rezervací; bez uloženého týdne platí výchozí. */
+export function normalizeHours(data: Partial<Hours> | null | undefined): Hours | null {
+  if (!data) return null;
+  const base = data.week?.length === 7 ? { week: data.week, exceptions: data.exceptions ?? [] } : null;
+  if (!base && !data.blocked) return null;
+  return { ...(base ?? defaultHours), blocked: data.blocked ?? {} };
+}
+
+/** Den, kdy se na daný provoz nedá rezervovat, i když je otevřeno. */
+export const bookingBlocked = (hours: Hours | null | undefined, dateKey: string, area: Area) =>
+  Boolean(hours?.blocked?.[dateKey]?.includes(area));
 
 /** Provozní doba od majitelky. Platí, dokud ji někdo neuloží v administraci. */
 export const defaultHours: Hours = {
@@ -75,8 +89,9 @@ export function closuresOn(hours: Hours | null | undefined, dateKey: string): Cl
   });
 }
 
+/** Nejde rezervovat: buď je zavřeno, nebo je den zablokovaný v kalendáři. */
 export const isClosed = (hours: Hours | null | undefined, dateKey: string, area: Area) =>
-  closuresOn(hours, dateKey).some((c) => c.area === area);
+  bookingBlocked(hours, dateKey, area) || closuresOn(hours, dateKey).some((c) => c.area === area);
 
 /** Časy po půl hodině, poslední hodinu před zavřením už se stůl nenabízí. */
 export function tableTimes(day: DayHours) {

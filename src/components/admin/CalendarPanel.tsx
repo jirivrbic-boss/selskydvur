@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { addDoc, collection, deleteDoc, doc, setDoc } from "firebase/firestore";
+import { addDoc, collection, deleteDoc, doc, setDoc, writeBatch } from "firebase/firestore";
 import { MonthCalendar } from "@/components/calendar/MonthCalendar";
 import { OccupancyBar } from "@/components/events/EventsCalendar";
 import { Badge, ConfirmButton, Field, ListState, PageTitle, Toggle } from "@/components/admin/AdminUi";
@@ -11,7 +11,7 @@ import { refreshWeb } from "@/lib/admin-api";
 import { formatLongDay, pragueNow } from "@/lib/dates";
 import { getFirebaseDb } from "@/lib/firebase";
 import { localize } from "@/lib/localized";
-import { areas, closuresOn, type Area } from "@/lib/hours";
+import { areas, bookingBlocked, closuresOn, type Area, type Hours } from "@/lib/hours";
 import { freeRooms } from "@/lib/occupancy";
 import type { EventDoc } from "@/types/firestore";
 
@@ -19,16 +19,110 @@ const closedLabels: Record<Area, string> = { restaurant: "Restaurace zavřená",
 
 const kinds = { public: "Veřejná akce", wedding: "Svatba", private: "Soukromá akce" };
 
+const blockedLabels: Record<Area, string> = { restaurant: "Stoly nejde rezervovat", pension: "Pokoje nejde rezervovat", events: "Svatby a akce nejde rezervovat" };
+
+type Check = { id: string; label: string } & ({ kind: "wedding" | "private" } | { area: Area });
+const checks: Check[] = [
+  { id: "wedding", kind: "wedding", label: "Už je tu zarezervovaná svatba" },
+  { id: "private", kind: "private", label: "Už je tu zarezervovaná akce" },
+  { id: "events", area: "events", label: "Nelze rezervovat svatby a akce" },
+  { id: "restaurant", area: "restaurant", label: "Nelze rezervovat stůl" },
+  { id: "pension", area: "pension", label: "Nelze rezervovat pokoj" },
+];
+
+/** Zaškrtávátka pro jeden nebo více dnů. Každá změna se hned uloží a je vidět na webu. */
+function DayChecks({ days, events, hours }: { days: string[]; events: EventDoc[]; hours: Hours | null }) {
+  const { run, busy } = useAction();
+  const has = (check: Check, day: string) =>
+    "kind" in check ? events.some((e) => e.date === day && e.kind === check.kind && e.blocks) : bookingBlocked(hours, day, check.area);
+  const fromReservation = (check: Check) =>
+    "kind" in check && events.some((e) => days.includes(e.date) && e.kind === check.kind && e.reservationId);
+
+  async function toggle(check: Check, on: boolean) {
+    const db = getFirebaseDb();
+    const where = days.length === 1 ? "Den" : `${days.length} dní`;
+    await run(async () => {
+      if ("kind" in check) {
+        const batch = writeBatch(db);
+        for (const day of days) {
+          if (on && !has(check, day)) {
+            batch.set(doc(db, "events", `kal-${check.kind}-${day}`), { date: day, kind: check.kind, blocks: true, title: kinds[check.kind], description: "" });
+          }
+          if (!on) {
+            events
+              .filter((e) => e.date === day && e.kind === check.kind && !e.reservationId)
+              .forEach((e) => batch.delete(doc(db, "events", e.id)));
+          }
+        }
+        await batch.commit();
+      } else {
+        const blocked: Record<string, Area[]> = {};
+        for (const day of days) {
+          const now = hours?.blocked?.[day] ?? [];
+          blocked[day] = on ? [...new Set([...now, check.area])] : now.filter((a) => a !== check.area);
+        }
+        await setDoc(doc(db, "settings", "hours"), { blocked }, { merge: true });
+      }
+      await refreshWeb();
+    }, on ? `${where}: ${check.label.toLowerCase()}.` : `${where}: zrušeno „${check.label.toLowerCase()}“.`);
+  }
+
+  return (
+    <fieldset className="paper-card mt-5 space-y-3 p-5" disabled={busy}>
+      <legend className="sr-only">Nastavit {days.length === 1 ? "den" : "vybrané dny"}</legend>
+      <h3 className="text-xl font-semibold">{days.length === 1 ? "Rychle nastavit den" : "Nastavit všem vybraným dnům"}</h3>
+      {checks.map((check) => {
+        const count = days.filter((d) => has(check, d)).length;
+        const all = count === days.length;
+        return (
+          <label key={check.id} className="flex cursor-pointer items-start gap-3">
+            <input
+              type="checkbox"
+              checked={all}
+              ref={(el) => {
+                if (el) el.indeterminate = count > 0 && !all;
+              }}
+              onChange={(e) => toggle(check, e.target.checked)}
+              className="mt-1 h-5 w-5 shrink-0 accent-olive"
+            />
+            <span>
+              {check.label}
+              {count > 0 && !all && <span className="block text-sm text-wood-dark">Platí u {count} z {days.length} vybraných dnů.</span>}
+              {all && fromReservation(check) && <span className="block text-sm text-wood-dark">Vzniklo z rezervace, ruší se v části Svatby a akce.</span>}
+            </span>
+          </label>
+        );
+      })}
+      <p className="text-sm text-wood-dark">
+        Zarezervovaná svatba nebo akce se hostům ukáže jako obsazeno, bez jmen. „Nelze rezervovat“ jen vypne rezervace, provoz zůstává otevřený. Celé zavření se nastavuje v Provozní době.
+      </p>
+    </fieldset>
+  );
+}
+
 export function CalendarPanel() {
   const { rooms, stays, events, hours, state } = useAvailability();
   const [selected, setSelected] = useState(pragueNow().date);
   const [editing, setEditing] = useState<EventDoc | null>(null);
+  const [multi, setMulti] = useState(false);
+  const [picked, setPicked] = useState<string[]>([]);
   const { run, busy } = useAction();
   const total = Math.max(1, rooms.reduce((sum, r) => sum + r.count, 0));
   const free = (key: string) => rooms.reduce((sum, r) => sum + freeRooms(r, stays, key), 0);
   const dayEvents = events.filter((e) => e.date === selected);
   const closures = closuresOn(hours, selected);
   const special = (key: string) => closuresOn(hours, key).filter((c) => c.special);
+  const noBooking = (key: string) => areas.filter((a) => bookingBlocked(hours, key, a));
+  const days = multi ? picked : [selected];
+
+  function pick(key: string) {
+    if (!multi) {
+      setSelected(key);
+      setEditing(null);
+      return;
+    }
+    setPicked((list) => (list.includes(key) ? list.filter((d) => d !== key) : [...list, key].sort()));
+  }
 
   return (
     <div>
@@ -36,15 +130,55 @@ export function CalendarPanel() {
       <ListState state={state}>
         <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr]">
           <div className="paper-card self-start p-4">
+            <div className="mb-4 flex flex-wrap items-center gap-3">
+              <Toggle
+                checked={multi}
+                onChange={(on) => {
+                  setMulti(on);
+                  setPicked(on ? [selected] : []);
+                }}
+              >
+                Vybrat více dnů najednou
+              </Toggle>
+              {multi && picked.length > 0 && (
+                <button type="button" onClick={() => setPicked([])} className="text-sm font-semibold text-wood underline underline-offset-4">
+                  Zrušit výběr
+                </button>
+              )}
+            </div>
             <MonthCalendar
-              onSelect={(key) => { setSelected(key); setEditing(null); }}
+              onSelect={pick}
               day={(key) => ({
-                tone: key === selected ? "selected" : events.some((e) => e.date === key) ? "taken" : special(key).length ? "closed" : "free",
-                hint: [...special(key).map((c) => closedLabels[c.area]), ...events.filter((e) => e.date === key).map((e) => e.title)].join(", ") || undefined,
+                tone: days.includes(key) ? "selected" : events.some((e) => e.date === key) ? "taken" : special(key).length || noBooking(key).length ? "closed" : "free",
+                hint:
+                  [
+                    ...special(key).map((c) => closedLabels[c.area]),
+                    ...noBooking(key).map((a) => blockedLabels[a]),
+                    ...events.filter((e) => e.date === key).map((e) => e.title),
+                  ].join(", ") || undefined,
                 extra: <OccupancyBar share={1 - free(key) / total} />,
               })}
             />
           </div>
+          {multi ? (
+            <div className="rise-in">
+              <h2 className="text-2xl font-semibold">
+                {picked.length ? `Vybráno ${picked.length} ${picked.length === 1 ? "den" : picked.length < 5 ? "dny" : "dní"}` : "Klikejte na dny v kalendáři"}
+              </h2>
+              {picked.length > 0 && (
+                <ul className="mt-3 flex flex-wrap gap-2">
+                  {picked.map((d) => (
+                    <li key={d}>
+                      <button type="button" onClick={() => pick(d)} aria-label={`Odebrat ${formatLongDay(d, "cs")}`} className="chip px-3 py-1">
+                        {formatLongDay(d, "cs")} ×
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {picked.length > 0 && <DayChecks days={picked} events={events} hours={hours} />}
+            </div>
+          ) : (
           <div key={selected} className="rise-in">
             <h2 className="text-2xl font-semibold first-letter:uppercase">{formatLongDay(selected, "cs")}</h2>
             {closures.length > 0 && (
@@ -76,8 +210,10 @@ export function CalendarPanel() {
                 </li>
               ))}
             </ul>
+            <DayChecks days={[selected]} events={events} hours={hours} />
             <EventForm key={editing?.id ?? "new"} date={selected} event={editing} onDone={() => setEditing(null)} />
           </div>
+          )}
         </div>
       </ListState>
     </div>

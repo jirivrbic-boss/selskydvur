@@ -37,7 +37,7 @@ function HoursEditor({ saved }: { saved: Hours | null }) {
 
   const write = (hours: Hours, done: string) =>
     run(async () => {
-      await setDoc(doc(getFirebaseDb(), "settings", "hours"), plain(hours));
+      await setDoc(doc(getFirebaseDb(), "settings", "hours"), plain(hours), { merge: true });
       await refreshWeb();
     }, done);
   const writeExceptions = (exceptions: HoursException[], done: string) =>
