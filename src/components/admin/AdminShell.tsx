@@ -1,5 +1,6 @@
 "use client";
 
+import { HelpButton } from "@/components/admin/HelpButton";
 import { useState, type ReactNode } from "react";
 import Image from "next/image";
 import { Link, usePathname } from "@/i18n/routing";
@@ -135,7 +136,8 @@ export function AdminShell({ children }: { children: ReactNode }) {
         </div>
       </aside>
 
-      <main className="min-w-0 flex-1 px-5 pb-28 pt-7 md:px-10 lg:py-10">
+      <main className="relative min-w-0 flex-1 px-5 pb-28 pt-7 md:px-10 lg:py-10">
+        <HelpButton />
         <div className="mx-auto max-w-5xl">{children}</div>
       </main>
 

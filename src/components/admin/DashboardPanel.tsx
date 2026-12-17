@@ -32,7 +32,7 @@ export function DashboardPanel() {
 
   return (
     <div>
-      <h1 className="text-3xl font-semibold md:text-4xl">{name ? `Dobrý den, ${name}` : "Dobrý den"}</h1>
+      <h1 className="pr-14 text-3xl font-semibold md:text-4xl">{name ? `Dobrý den, ${name}` : "Dobrý den"}</h1>
       {isOwner && <SetupCard />}
 
       {can("hours") && hoursState === "ready" && (

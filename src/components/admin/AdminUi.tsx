@@ -24,7 +24,7 @@ export function Badge({ children, className = "bg-paper-dark text-wood-deep" }: 
 
 export function PageTitle({ children, hint, action }: { children: ReactNode; hint?: ReactNode; action?: ReactNode }) {
   return (
-    <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
+    <div className="mb-6 flex flex-wrap items-start justify-between gap-4 pr-14">
       <div>
         <h1 className="text-3xl font-semibold md:text-4xl">{children}</h1>
         {hint && <p className="mt-2 max-w-[65ch] text-wood-dark">{hint}</p>}
