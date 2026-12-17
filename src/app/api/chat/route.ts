@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { ApiError, countLimit, handler, rateLimit } from "@/lib/server/admin";
-import { chatStream, hasAi } from "@/lib/server/agents";
+import { chatStream, chatSystemPrompt, hasAi } from "@/lib/server/agents";
+import { geminiStream, hasGemini } from "@/lib/server/gemini";
 import { localeSchema } from "@/lib/server/reservations";
 
 export const maxDuration = 60;
@@ -17,12 +18,35 @@ const schema = z.object({
 export const POST = handler(async (request) => {
   const parsed = schema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) throw new ApiError(400, "invalid");
-  if (!hasAi()) throw new ApiError(503, "not-configured");
+  if (!hasGemini() && !hasAi()) throw new ApiError(503, "not-configured");
   await rateLimit(request, "chat", 30, 60);
   await countLimit("chat-total", 500, 24 * 60);
 
-  const stream = await chatStream(parsed.data.messages, parsed.data.locale);
   const encoder = new TextEncoder();
+  // Bezplatné Gemini má přednost. Chyba (i vyčerpaný limit) přeruší odpověď a chat nabídne telefon.
+  if (hasGemini()) {
+    const chunks = geminiStream(await chatSystemPrompt(parsed.data.locale), parsed.data.messages);
+    const first = await chunks.next();
+    if (first.done) throw new ApiError(502, "empty");
+    return new Response(
+      new ReadableStream({
+        async start(controller) {
+          try {
+            controller.enqueue(encoder.encode(first.value));
+            for await (const text of chunks) controller.enqueue(encoder.encode(text));
+            controller.close();
+          } catch (error) {
+            console.error(error);
+            controller.error(error);
+          }
+        },
+        cancel: () => void chunks.return(undefined),
+      }),
+      { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } }
+    );
+  }
+
+  const stream = await chatStream(parsed.data.messages, parsed.data.locale);
   return new Response(
     new ReadableStream({
       async start(controller) {

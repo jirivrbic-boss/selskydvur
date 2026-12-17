@@ -25,7 +25,14 @@ node -e 'console.log(JSON.stringify(JSON.parse(require("fs").readFileSync(proces
 - `NOTIFY_EMAILS` jsou adresy, kam chodí upozornění.
 - Při prvním spuštění se staré e-maily nenačítají, jen ty, které přijdou potom.
 
-## 3. Umělá inteligence: `ANTHROPIC_API_KEY`
+## 3. Chat pro hosty zdarma: `GEMINI_API_KEY`
+
+Klíč zdarma založíte na <https://aistudio.google.com/apikey> (Get API key → Create API key), bez platební karty.
+Bezplatná verze má denní limit dotazů. Když dojde, chat hostům napíše, ať zavolají na pevnou linku.
+U bezplatné verze může Google zprávy z chatu použít ke zlepšování svých služeb; stojí to v ochraně osobních údajů.
+Model jde změnit proměnnou `GEMINI_MODEL` (výchozí `gemini-3.5-flash-lite`).
+
+## 3b. Návrhy odpovědí v administraci: `ANTHROPIC_API_KEY`
 
 Klíč se zakládá na <https://platform.claude.com> a platí se podle použití. Nastavte si tam měsíční limit útraty.
 Web má i vlastní strop: 500 zpráv v chatu, 200 návrhů odpovědí a 300 úprav v administraci za den.

@@ -236,6 +236,14 @@ export async function rewrite(body: string, instruction: string) {
 
 export type ChatTurn = { role: "user" | "assistant"; content: string };
 
+const chatInstructions = async (locale: Locale) =>
+  `Jsi pomocník v chatu na webu. Odpovídej v jazyce návštěvníka, výchozí je ${languageNames[locale]}. Stačí jedna až čtyři věty bez nadpisů a formátování. Když chce návštěvník něco zařídit, pošli ho na správnou stránku a napiš ji jako cestu, například /rezervace?typ=pokoj. Rezervaci sám vytvořit neumíš. Když si nevíš rady nebo návštěvník není spokojený, nabídni pevnou linku ${contact.phone} nebo formulář na /kontakt. Neptej se na jméno, e-mail ani telefon, ty se zadávají až v rezervaci.\n\n${await occupancyFacts()}`;
+
+/** Celé zadání chatu v jednom textu, pro Gemini. */
+export async function chatSystemPrompt(locale: Locale) {
+  return `${houseRules}\n\n${await siteFacts()}\n\n${await chatInstructions(locale)}`;
+}
+
 /** Průvodce v živém chatu na webu. */
 export async function chatStream(turns: ChatTurn[], locale: Locale) {
   // Haiku nemá náhradní model při odmítnutí; odmítnutí chat pozná a nabídne telefon.
@@ -246,7 +254,7 @@ export async function chatStream(turns: ChatTurn[], locale: Locale) {
       { type: "text", text: `${houseRules}\n\n${await siteFacts()}`, cache_control: { type: "ephemeral" } },
       {
         type: "text",
-        text: `Jsi pomocník v chatu na webu. Odpovídej v jazyce návštěvníka, výchozí je ${languageNames[locale]}. Stačí jedna až čtyři věty bez nadpisů a formátování. Když chce návštěvník něco zařídit, pošli ho na správnou stránku a napiš ji jako cestu, například /rezervace?typ=pokoj. Rezervaci sám vytvořit neumíš. Když si nevíš rady nebo návštěvník není spokojený, nabídni pevnou linku ${contact.phone} nebo formulář na /kontakt.\n\n${await occupancyFacts()}`,
+        text: await chatInstructions(locale),
       },
     ],
     messages: turns,
