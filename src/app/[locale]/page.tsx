@@ -5,7 +5,7 @@ import { Link, routing } from "@/i18n/routing";
 import { contact } from "@/lib/contact";
 import { formatDay, pragueNow } from "@/lib/dates";
 import { localize } from "@/lib/localized";
-import { getHours, getMenu, getNews } from "@/lib/server/public-data";
+import { getCalendar, getHours, getMenu, getNews } from "@/lib/server/public-data";
 import { seoMeta } from "@/lib/server/page-meta";
 import { googleReviews, reviewsSummary } from "@/lib/reviews-data";
 import { BusinessData } from "@/components/home/BusinessData";
@@ -33,13 +33,14 @@ export default async function HomePage({ params }: Props) {
   // Adresy jako /favicon.ico sem spadnou místo jazyka a patří na 404.
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
-  const [t, tNews, tRestaurant, menu, hours, news] = await Promise.all([
+  const [t, tNews, tRestaurant, menu, hours, news, calendar] = await Promise.all([
     getTranslations("home"),
     getTranslations("news"),
     getTranslations("restaurant"),
     getMenu(),
     getHours(),
     getNews(),
+    getCalendar(),
   ]);
   const reviews = googleReviews.filter((r) => r.rating === 5 && r.text.length < 230);
   const latest = [...news].sort((a, b) => Number(b.pinned) - Number(a.pinned)).slice(0, 3);
@@ -74,7 +75,7 @@ export default async function HomePage({ params }: Props) {
 
       <section id="oteviraci-doba" className="scroll-mt-24 border-t border-ochre bg-cream">
         <div className="mx-auto max-w-7xl px-5 py-16 md:py-24">
-          <DaysStrip hours={hours} serverDate={pragueNow().date} />
+          <DaysStrip hours={hours} events={calendar.events.filter((e) => e.blocks)} serverDate={pragueNow().date} />
 
           <div className="mt-16 grid gap-8 lg:grid-cols-[16rem_1fr] lg:gap-14">
             <div>
