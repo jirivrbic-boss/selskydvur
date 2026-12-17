@@ -3,6 +3,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { z } from "zod";
 import { getSiteMessages } from "@/i18n/messages";
+import { geminiJson, hasGemini } from "@/lib/server/gemini";
 import { contact } from "@/lib/contact";
 import { addDays, formatDay, pragueNow } from "@/lib/dates";
 import { exceptionAreas, upcomingExceptions, type Area } from "@/lib/hours";
@@ -19,7 +20,9 @@ const CHAT_MODEL = "claude-haiku-5-5";
 /** Když bezpečnostní filtr modelu odmítne běžný dotaz, API ho samo předá náhradnímu modelu. */
 const FALLBACK = { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" } as const;
 
-export const hasAi = () => Boolean(process.env.ANTHROPIC_API_KEY);
+const hasAnthropic = () => Boolean(process.env.ANTHROPIC_API_KEY);
+/** AI ve správě běží přes bezplatné Gemini, když je nastavené, jinak přes Claude. */
+export const hasAi = () => hasGemini() || hasAnthropic();
 
 let client: Anthropic | null = null;
 // Jen vlastní klíč webu, ne přihlášení, které náhodou leží v prostředí počítače.
@@ -131,6 +134,10 @@ type Category = FaqCategory | "spam";
 const localeSchema = z.enum(["cs", "en", "de"]);
 
 async function ask<T extends z.ZodType>(schema: T, system: Anthropic.Beta.BetaTextBlockParam[], content: string) {
+  if (hasGemini()) {
+    const raw = await geminiJson(system.map((block) => block.text).join("\n\n"), content, z.toJSONSchema(schema) as Record<string, unknown>);
+    return schema.parse(raw) as z.infer<T>;
+  }
   const response = await ai().beta.messages.parse({
     model: MODEL,
     max_tokens: 8000,

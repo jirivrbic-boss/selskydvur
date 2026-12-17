@@ -55,3 +55,29 @@ export async function* geminiStream(system: string, turns: { role: "user" | "ass
   }
   if (finish && !["STOP", "MAX_TOKENS"].includes(finish)) throw new Error(`Gemini skončil: ${finish}`);
 }
+
+/** Jedna odpověď jako JSON podle schématu (návrhy odpovědí, překlady, úpravy e-mailů ve správě). */
+export async function geminiJson(system: string, content: string, schema: Record<string, unknown>): Promise<unknown> {
+  const jsonSchema = { ...schema };
+  delete jsonSchema.$schema;
+  const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model())}:generateContent`, {
+    method: "POST",
+    headers: { "content-type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY! },
+    body: JSON.stringify({
+      systemInstruction: { parts: [{ text: system }] },
+      contents: [{ role: "user", parts: [{ text: content }] }],
+      generationConfig: { maxOutputTokens: 8000, temperature: 0.3, responseMimeType: "application/json", responseJsonSchema: jsonSchema },
+    }),
+    signal: AbortSignal.timeout(50_000),
+  });
+  if (!response.ok) throw new Error(`Gemini ${response.status}: ${(await response.text().catch(() => "")).slice(0, 300)}`);
+  const data = (await response.json()) as {
+    candidates?: { content?: { parts?: { text?: string; thought?: boolean }[] }; finishReason?: string }[];
+    promptFeedback?: { blockReason?: string };
+  };
+  if (data.promptFeedback?.blockReason) throw new Error(`Gemini zablokoval dotaz: ${data.promptFeedback.blockReason}`);
+  const candidate = data.candidates?.[0];
+  const text = (candidate?.content?.parts ?? []).filter((p) => !p.thought).map((p) => p.text ?? "").join("");
+  if (!text || candidate?.finishReason !== "STOP") throw new Error(`Gemini nevrátil celou odpověď (${candidate?.finishReason})`);
+  return JSON.parse(text);
+}
