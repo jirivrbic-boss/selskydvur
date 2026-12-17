@@ -89,13 +89,15 @@ export function FarmPanorama({ intro }: { intro: ReactNode }) {
 
   return (
     <section className="bg-paper">
-      {intro}
+      {/* Skutečný dvůr za nadpisem: nahoře vidět, směrem ke kresbě mizí */}
+      <div className="relative isolate">
+        <div className="farm-photo" aria-hidden>
+          <Image src="/Fotky/Exterier_Dvur/nove-7-scaled.jpg" alt="" fill priority className="object-cover object-[50%_40%]" sizes="100vw" />
+        </div>
+        {intro}
+      </div>
       <div ref={scroller} className="overflow-x-auto overscroll-x-contain [scrollbar-width:none]">
         <div className="relative isolate mx-auto min-w-[56rem] max-w-[100rem] px-3 md:px-6">
-          {/* Skutečný dvůr jen tušený za kresbou */}
-          <div className="farm-photo" aria-hidden>
-            <Image src="/Fotky/Exterier_Dvur/nove-7-scaled.jpg" alt="" fill className="object-cover object-[50%_62%]" sizes="100vw" />
-          </div>
           <Drawing active={active} onPick={setActive} />
         </div>
       </div>

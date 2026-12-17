@@ -56,7 +56,7 @@ export default async function HomePage({ params }: Props) {
               <br />
               Nový Drahov
             </h1>
-            <div className="max-w-md lg:justify-self-end lg:pb-3">
+            <div className="max-w-md [&_p]:[text-shadow:0_0_6px_var(--color-paper),0_0_14px_var(--color-paper)] lg:justify-self-end lg:pb-3">
               <p className="font-serif text-xl italic leading-relaxed text-wood-dark">{t("heroSubtitle")}</p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link href="/rezervace" className="btn-primary">
