@@ -171,7 +171,7 @@
     "legendRooms": "Rooms: the fuller the bar, the fewer left",
     "loadError": "The calendar could not be loaded.",
     "night": "Night of {date}",
-    "legendClosed": "Closed",
+    "legendClosed": "Closed or no bookings",
     "closedTitle": "On this day",
     "closedArea": {
       "restaurant": "The restaurant is closed",

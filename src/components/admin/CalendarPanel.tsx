@@ -31,10 +31,12 @@ const checks: Check[] = [
 ];
 
 /** Zaškrtávátka pro jeden nebo více dnů. Každá změna se hned uloží a je vidět na webu. */
+const checkOn = (check: Check, day: string, events: EventDoc[], hours: Hours | null) =>
+  "kind" in check ? events.some((e) => e.date === day && e.kind === check.kind && e.blocks) : bookingBlocked(hours, day, check.area);
+
 function DayChecks({ days, events, hours }: { days: string[]; events: EventDoc[]; hours: Hours | null }) {
   const { run, busy } = useAction();
-  const has = (check: Check, day: string) =>
-    "kind" in check ? events.some((e) => e.date === day && e.kind === check.kind && e.blocks) : bookingBlocked(hours, day, check.area);
+  const has = (check: Check, day: string) => checkOn(check, day, events, hours);
   const fromReservation = (check: Check) =>
     "kind" in check && events.some((e) => days.includes(e.date) && e.kind === check.kind && e.reservationId);
 
@@ -188,8 +190,13 @@ export function CalendarPanel() {
                 <span className="block text-sm font-normal">Mění se v části Provozní doba.</span>
               </p>
             )}
-            {noBooking(selected).length > 0 && (
-              <p className="closed-day mt-2 rounded-md p-3 font-semibold">{noBooking(selected).map((a) => blockedLabels[a]).join(", ")}</p>
+            {checks.some((c) => checkOn(c, selected, events, hours)) && (
+              <div className="closed-day mt-2 rounded-md p-3">
+                <p className="text-sm">Zaškrtnuto pro tento den (hosté to vidí v kalendáři):</p>
+                <ul className="list-disc pl-5 font-semibold">
+                  {checks.filter((c) => checkOn(c, selected, events, hours)).map((c) => <li key={c.id}>{c.label}</li>)}
+                </ul>
+              </div>
             )}
             <ul className="mt-2">
               {rooms.map((r) => <li key={r.id}>{localize(r.name, "cs")}: volno {freeRooms(r, stays, selected)} z {r.count}</li>)}

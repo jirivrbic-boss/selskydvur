@@ -38,6 +38,7 @@ export function EventsCalendar() {
   const title = (e: EventDoc) => (e.kind === "wedding" || e.kind === "private" ? t(`kinds.${e.kind}`) : e.title);
   const dayEvents = events.filter((e) => e.date === selected);
   const blocker = dayEvents.find((e) => e.blocks);
+  const blockers = dayEvents.filter((e) => e.blocks);
   const hallBlocked = Boolean(blocker) || bookingBlocked(hours, selected, "events");
   const past = selected < today;
   const closures = closuresOn(hours, selected);
@@ -48,6 +49,7 @@ export function EventsCalendar() {
   const noBooking = (key: string) =>
     (["restaurant", "pension"] as const).filter((a) => bookingBlocked(hours, key, a) && !closuresOn(hours, key).some((c) => c.area === a));
   const selectedNoBooking = noBooking(selected);
+  const eventsBlocked = bookingBlocked(hours, selected, "events") && !closuresOn(hours, selected).some((c) => c.area === "events");
 
   return (
     <div className="grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
@@ -57,7 +59,7 @@ export function EventsCalendar() {
           day={(key) => {
             const list = events.filter((e) => e.date === key);
             const shut = key >= today ? specialClosure(key) : [];
-            const booked = key >= today && bookingBlocked(hours, key, "events") && !list.some((e) => e.blocks);
+            const booked = key >= today && bookingBlocked(hours, key, "events");
             const blocked = key >= today ? noBooking(key) : [];
             return {
               tone:
@@ -67,7 +69,7 @@ export function EventsCalendar() {
                   ...shut.map((c) => t(`closedArea.${c.area}`)),
                   ...blocked.map((a) => t(`blockedArea.${a}`)),
                   ...list.map(title),
-                  ...(booked ? [t("booked")] : []),
+                  ...(booked ? [t("blockedArea.events")] : []),
                 ].join(", ") || undefined,
               extra: key >= today && <OccupancyBar share={1 - free(key) / Math.max(1, total)} />,
             };
@@ -115,9 +117,16 @@ export function EventsCalendar() {
               </div>
             )}
             {!closed("events") && (
-              <p className={`mt-5 rounded-md p-4 text-lg font-semibold ${hallBlocked ? "bg-brick/10 text-brick" : "bg-forest/10 text-forest"}`}>
-                {blocker ? t("hallTaken", { title: title(blocker) }) : hallBlocked ? t("booked") : t("hallFree")}
-              </p>
+              <div className={`mt-5 rounded-md p-4 text-lg font-semibold ${hallBlocked ? "bg-brick/10 text-brick" : "bg-forest/10 text-forest"}`}>
+                {hallBlocked ? (
+                  <ul>
+                    {blockers.map((e) => <li key={e.id}>{t("hallTaken", { title: title(e) })}</li>)}
+                    {eventsBlocked && <li>{t("blockedArea.events")}</li>}
+                  </ul>
+                ) : (
+                  t("hallFree")
+                )}
+              </div>
             )}
             {!closed("pension") && (
               <ul className="mt-4 space-y-1 text-lg">

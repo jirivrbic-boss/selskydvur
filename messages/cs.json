@@ -171,7 +171,7 @@
     "legendRooms": "Pokoje: plněji znamená více obsazeno",
     "loadError": "Kalendář se nepodařilo načíst.",
     "night": "Noc z {date}",
-    "legendClosed": "Zavřeno",
+    "legendClosed": "Zavřeno nebo nejde rezervovat",
     "closedTitle": "V tento den",
     "closedArea": {
       "restaurant": "Restaurace má zavřeno",
