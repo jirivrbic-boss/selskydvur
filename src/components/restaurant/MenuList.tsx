@@ -13,7 +13,7 @@ export function MenuList({ sections }: { sections: MenuSection[] }) {
           <h2>{section.title[locale] ?? section.title.cs}</h2>
           <ul>
             {section.items.map((item) => (
-              <li key={item.name.cs}>
+              <li key={`${item.name.cs}-${item.weight ?? ""}`}>
                 {item.name[locale] ?? item.name.cs}
                 {item.de && <span lang="de">, {item.de}</span>}, {item.weight}{" "}
                 {item.allergens && `(${item.allergens.join(", ")})`} {item.price} Kč

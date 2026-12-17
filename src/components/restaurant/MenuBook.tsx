@@ -266,7 +266,7 @@ function OpenableBook({ pages, layout, sections }: { pages: PagePart[][]; layout
               <div key={part.section.title.cs} style={{ marginTop: i ? SECTION_GAP : 0 }}>
                 <PartTitle section={part.section} continued={part.continued} />
                 {part.items.map((item) => (
-                  <Dish key={item.name.cs} item={item} />
+                  <Dish key={`${item.name.cs}-${item.weight ?? ""}`} item={item} />
                 ))}
               </div>
             ))}

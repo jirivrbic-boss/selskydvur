@@ -33,9 +33,12 @@ export function MenuTabs({ sections, label }: { sections: MenuSection[]; label: 
 
       <ul key={open} role="tabpanel" aria-label={title(section)} className="rise-in columns-1 gap-12 md:columns-2">
         {section.items.map((item) => (
-          <li key={item.name.cs} className="break-inside-avoid py-3">
+          <li key={`${item.name.cs}-${item.weight ?? ""}`} className="break-inside-avoid py-3">
             <p className="flex items-baseline gap-3 font-serif text-lg sm:text-xl">
-              <span>{item.name[locale] ?? item.name.cs}</span>
+              <span>
+                {item.name[locale] ?? item.name.cs}
+                {item.weight && <span className="whitespace-nowrap text-base text-wood-dark"> {item.weight}</span>}
+              </span>
               <span className="min-w-6 flex-1 border-b-2 border-dotted border-wood-light" aria-hidden />
               <span className="whitespace-nowrap font-semibold text-olive">{item.price} Kč</span>
             </p>
