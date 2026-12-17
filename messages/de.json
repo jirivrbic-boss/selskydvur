@@ -1,7 +1,7 @@
 {
   "metadata": {
     "siteName": "Selský dvůr Nový Drahov",
-    "siteDescription": "Restaurant und Pension in den Erzgebirgen bei Skalná. Traditionelle Küche, gemütliche Zimmer und ruhige Umgebung."
+    "siteDescription": "Familienrestaurant mit böhmischer Küche und Pension in Nový Drahov bei Skalná im Egerland, nahe Franzensbad und dem Naturschutzgebiet SOOS."
   },
   "nav": {
     "home": "Start",
@@ -489,5 +489,55 @@
     "settings": "Cookie-Einstellungen",
     "mapBlocked": "Die Karte stammt von Google, das Cookies verwenden kann. Wir laden sie, sobald Sie es erlauben.",
     "mapLoad": "Karte anzeigen"
+  },
+  "seo": {
+    "home": {
+      "title": "Selský dvůr Nový Drahov – Restaurant & Pension bei Eger",
+      "description": "Familienrestaurant mit böhmischer Küche und Pension in Nový Drahov bei Skalná, nahe Franzensbad und dem Naturschutzgebiet SOOS. Hochzeiten, Feiern, Zimmer."
+    },
+    "pension": {
+      "title": "Pension bei Franzensbad und Eger (Cheb) – Zimmer",
+      "description": "Gemütliche Zimmer in einem rustikalen Bauernhof in Nový Drahov bei Skalná. Frühstück, Fahrradraum und Ruhe nahe Franzensbad, Eger und SOOS."
+    },
+    "restaurant": {
+      "title": "Restaurant & Speisekarte – böhmische Küche bei Eger",
+      "description": "Hausgemachte böhmische Küche, Lendenbraten, Ente und Damwild-Spezialitäten im Selský dvůr in Nový Drahov bei Skalná. Speisekarte, Preise, Tischreservierung."
+    },
+    "events": {
+      "title": "Kalender – freie Termine für Hochzeiten und Feiern",
+      "description": "Sehen Sie, wann wir für Ihre Hochzeit, Feier oder Firmenveranstaltung frei haben und wie viele Zimmer noch frei sind. Selský dvůr Nový Drahov."
+    },
+    "trips": {
+      "title": "Ausflüge – SOOS, Franzensbad, Eger",
+      "description": "Ausflugstipps ab Nový Drahov: Naturschutzgebiet SOOS, Franzensbad, Eger (Cheb) und die Radwege im Egerland."
+    },
+    "gallery": {
+      "title": "Galerie – Bauernhof, Restaurant und Zimmer",
+      "description": "Fotos vom Selský dvůr in Nový Drahov: Hof, Restaurant unter Holzbalken, Terrasse, Saal für Hochzeiten und die Zimmer der Pension."
+    },
+    "reviews": {
+      "title": "Gästebewertungen",
+      "description": "Was Gäste bei Google über Restaurant und Pension Selský dvůr in Nový Drahov schreiben."
+    },
+    "faq": {
+      "title": "Häufige Fragen – Restaurant, Pension, Hochzeiten",
+      "description": "Antworten auf häufige Fragen unserer Gäste: Öffnungszeiten, Zimmer, Parken, Hochzeiten und Feiern. Selský dvůr Nový Drahov bei Skalná."
+    },
+    "contact": {
+      "title": "Kontakt & Anfahrt – Nový Drahov 5, Skalná",
+      "description": "Selský dvůr, Nový Drahov 5, 351 34 Skalná, Tschechien. Telefon +420 354 542 449, E-Mail info@bauernhof.cz. Karte, Parken und Anfahrt aus Eger und Franzensbad."
+    },
+    "reservation": {
+      "title": "Tisch, Zimmer, Hochzeit oder Feier reservieren",
+      "description": "Reservieren Sie einen Tisch im Restaurant, ein Zimmer in der Pension oder einen Termin für Hochzeit oder Feier im Selský dvůr Nový Drahov. Bestätigung per E-Mail."
+    },
+    "news": {
+      "title": "Aktuelles – Öffnungszeiten und Neuigkeiten",
+      "description": "Neues aus dem Selský dvůr Nový Drahov: geänderte Öffnungszeiten, Veranstaltungen, neue Speisekarte und saisonale Spezialitäten."
+    },
+    "privacy": {
+      "title": "Datenschutz",
+      "description": "Welche personenbezogenen Daten Selský dvůr Nový Drahov verarbeitet, warum und wer Zugriff hat."
+    }
   }
 }

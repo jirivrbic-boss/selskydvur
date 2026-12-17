@@ -1,7 +1,7 @@
 {
   "metadata": {
     "siteName": "Selský dvůr Nový Drahov",
-    "siteDescription": "Restaurace a penzion v srdci Krušných hor u Skalné. Tradiční kuchyně, útulné ubytování a klidné prostředí."
+    "siteDescription": "Rodinná restaurace s českou kuchyní a penzion v Novém Drahově u Skalné na Chebsku, kousek od Františkových Lázní a přírodní rezervace SOOS."
   },
   "nav": {
     "home": "Úvod",
@@ -489,5 +489,55 @@
     "settings": "Nastavení cookies",
     "mapBlocked": "Mapu zobrazuje Google, který může použít cookies. Načteme ji, až to povolíte.",
     "mapLoad": "Zobrazit mapu"
+  },
+  "seo": {
+    "home": {
+      "title": "Selský dvůr Nový Drahov – restaurace a penzion u Chebu",
+      "description": "Rodinná restaurace s českou kuchyní a penzion v Novém Drahově u Skalné na Chebsku, kousek od Františkových Lázní a rezervace SOOS. Svatby, oslavy i ubytování."
+    },
+    "pension": {
+      "title": "Penzion u Františkových Lázní a Chebu – ubytování",
+      "description": "Útulné pokoje v rustikálním statku v Novém Drahově u Skalné. Snídaně, úschovna kol, klid kousek od Františkových Lázní, Chebu a přírodní rezervace SOOS."
+    },
+    "restaurant": {
+      "title": "Restaurace a jídelní lístek – česká kuchyně u Chebu",
+      "description": "Domácí česká kuchyně, svíčková, kachna a dančí speciality v restauraci Selský dvůr v Novém Drahově u Skalné. Jídelní lístek, ceny a rezervace stolu."
+    },
+    "events": {
+      "title": "Kalendář – volné termíny na svatbu a akce",
+      "description": "Podívejte se, kdy je u nás volno na svatbu, oslavu nebo firemní akci a kolik pokojů v penzionu zbývá. Selský dvůr Nový Drahov na Chebsku."
+    },
+    "trips": {
+      "title": "Výlety do okolí – SOOS, Františkovy Lázně, Cheb",
+      "description": "Tipy na výlety z Nového Drahova: přírodní rezervace SOOS, Františkovy Lázně, Cheb a cyklostezky Chebska. Vše kousek od penzionu."
+    },
+    "gallery": {
+      "title": "Galerie – statek, restaurace a pokoje",
+      "description": "Fotky Selského dvora v Novém Drahově: dvůr, restaurace pod trámy, terasa, sál pro svatby a pokoje penzionu."
+    },
+    "reviews": {
+      "title": "Recenze hostů – co o nás píšou",
+      "description": "Co o restauraci a penzionu Selský dvůr Nový Drahov píšou hosté na Googlu."
+    },
+    "faq": {
+      "title": "Časté dotazy – restaurace, penzion a svatby",
+      "description": "Odpovědi na nejčastější dotazy hostů: otevírací doba, ubytování, parkování, svatby a oslavy. Selský dvůr Nový Drahov u Skalné."
+    },
+    "contact": {
+      "title": "Kontakt a cesta – Nový Drahov 5, Skalná",
+      "description": "Selský dvůr, Nový Drahov 5, 351 34 Skalná. Telefon +420 354 542 449, e-mail info@bauernhof.cz. Mapa, parkování a jak k nám dojet z Chebu a Františkových Lázní."
+    },
+    "reservation": {
+      "title": "Rezervace stolu, pokoje, svatby nebo akce",
+      "description": "Rezervujte stůl v restauraci, pokoj v penzionu nebo termín na svatbu či oslavu v Selském dvoře Nový Drahov. Potvrzení přijde e-mailem."
+    },
+    "news": {
+      "title": "Aktuality – otevírací doba a novinky",
+      "description": "Co je nového v Selském dvoře Nový Drahov: změny otevírací doby, akce, nové menu a sezónní speciality."
+    },
+    "privacy": {
+      "title": "Ochrana osobních údajů",
+      "description": "Jaké údaje Selský dvůr Nový Drahov zpracovává, proč a kdo se k nim dostane."
+    }
   }
 }

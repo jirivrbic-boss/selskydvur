@@ -56,6 +56,7 @@ function sourceOf(referrer: string, ownHost: string): TrafficSource {
 export async function POST(request: Request) {
   const agent = request.headers.get("user-agent") ?? "";
   if (request.headers.get("sec-fetch-site") === "cross-site") return new Response(null, { status: 204 });
+  if (Number(request.headers.get("content-length") ?? 0) > 2000) return new Response(null, { status: 204 });
   if (!agent || bots.test(agent)) return new Response(null, { status: 204 });
   const ip = request.headers.get("x-real-ip") ?? request.headers.get("x-forwarded-for")?.split(",")[0] ?? "local";
   if (tooMany(ip)) return new Response(null, { status: 204 });

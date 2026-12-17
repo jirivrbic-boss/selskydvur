@@ -2,6 +2,7 @@ import { PageHero, PageSection } from "@/components/ui/PageHero";
 import { EventsCalendarLoader } from "@/components/events/EventsCalendarLoader";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { pageMeta } from "@/lib/server/page-meta";
+import { EventsData } from "@/components/events/EventsData";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -19,6 +20,7 @@ export default async function EventsPage({ params }: Props) {
         subtitle={t("subtitle")}
         image="/Fotky/Akce/aDSC_0881-2.jpg"
       />
+      <EventsData locale={locale} />
       <PageSection>
         <EventsCalendarLoader />
       </PageSection>

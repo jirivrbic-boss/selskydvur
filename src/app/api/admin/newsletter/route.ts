@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { ApiError, db, handler, requireAdmin } from "@/lib/server/admin";
+import { ApiError, countLimit, db, handler, requireAdmin } from "@/lib/server/admin";
 import { HOURLY_LIMIT, startCampaign, updateSubscriber } from "@/lib/server/newsletter";
 
 export const maxDuration = 60;
@@ -57,6 +57,7 @@ export const POST = handler(async (request) => {
   const parsed = schema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) throw new ApiError(400, "invalid");
   const input = parsed.data;
+  if (input.action === "start") await countLimit("admin-newsletter", 5, 24 * 60);
   if (input.action === "start") return NextResponse.json({ ok: true, ...(await startCampaign(input.newsId, session.email)) });
   if (input.action === "cancel") {
     await db().collection("newsletters").doc(input.id).update({ status: "cancelled", queue: [] });

@@ -27,6 +27,8 @@ const securityHeaders = [
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()" },
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+  // Prohlížeč se k webu připojí vždy jen šifrovaně, ani první návštěva nejde odposlechnout.
+  { key: "Strict-Transport-Security", value: "max-age=63072000" },
 ];
 const noStore = [{ key: "Cache-Control", value: "no-store" }];
 
@@ -35,6 +37,9 @@ const nextConfig: NextConfig = {
   headers: async () => [
     { source: "/:path*", headers: securityHeaders },
     { source: "/api/admin/:path*", headers: noStore },
+    // Administrace se nikdy nemá objevit ve vyhledávání.
+    { source: "/:locale/admin/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+    { source: "/:locale/admin", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
     { source: "/api/offer", headers: noStore },
   ],
   // Ukrajinská verze webu skončila, staré odkazy vedou na češtinu.

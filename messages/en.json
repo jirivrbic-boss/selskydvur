@@ -1,7 +1,7 @@
 {
   "metadata": {
     "siteName": "Selský dvůr Nový Drahov",
-    "siteDescription": "Restaurant and guesthouse in the Ore Mountains near Skalná. Traditional cuisine, cozy rooms and peaceful surroundings."
+    "siteDescription": "Family restaurant with Czech cuisine and a guesthouse in Nový Drahov near Skalná in the Cheb region, close to Františkovy Lázně and the SOOS nature reserve."
   },
   "nav": {
     "home": "Home",
@@ -489,5 +489,55 @@
     "settings": "Cookie settings",
     "mapBlocked": "The map is provided by Google, which may use cookies. We will load it once you allow it.",
     "mapLoad": "Show the map"
+  },
+  "seo": {
+    "home": {
+      "title": "Selský dvůr Nový Drahov – restaurant & guesthouse near Cheb",
+      "description": "Family restaurant with Czech cuisine and a guesthouse in Nový Drahov near Skalná, close to Františkovy Lázně and the SOOS nature reserve. Weddings, parties and rooms."
+    },
+    "pension": {
+      "title": "Guesthouse near Františkovy Lázně and Cheb – rooms",
+      "description": "Cosy rooms in a rustic farmstead in Nový Drahov near Skalná. Breakfast, bike storage and peace and quiet close to Františkovy Lázně, Cheb and SOOS."
+    },
+    "restaurant": {
+      "title": "Restaurant & menu – Czech cuisine near Cheb",
+      "description": "Home-style Czech cooking, svíčková, duck and fallow deer specialities at Selský dvůr in Nový Drahov near Skalná. Menu, prices and table booking."
+    },
+    "events": {
+      "title": "Calendar – free dates for weddings and events",
+      "description": "See when we have a free date for your wedding, party or company event and how many guesthouse rooms are left. Selský dvůr Nový Drahov."
+    },
+    "trips": {
+      "title": "Day trips – SOOS, Františkovy Lázně, Cheb",
+      "description": "Trip ideas from Nový Drahov: the SOOS nature reserve, Františkovy Lázně spa town, Cheb and the cycle paths of the Cheb region."
+    },
+    "gallery": {
+      "title": "Gallery – farmstead, restaurant and rooms",
+      "description": "Photos of Selský dvůr in Nový Drahov: the courtyard, the beamed restaurant, the terrace, the wedding hall and the guesthouse rooms."
+    },
+    "reviews": {
+      "title": "Guest reviews",
+      "description": "What guests say on Google about the Selský dvůr restaurant and guesthouse in Nový Drahov."
+    },
+    "faq": {
+      "title": "FAQ – restaurant, guesthouse and weddings",
+      "description": "Answers to common guest questions: opening hours, rooms, parking, weddings and parties. Selský dvůr Nový Drahov near Skalná."
+    },
+    "contact": {
+      "title": "Contact & directions – Nový Drahov 5, Skalná",
+      "description": "Selský dvůr, Nový Drahov 5, 351 34 Skalná, Czech Republic. Phone +420 354 542 449, e-mail info@bauernhof.cz. Map, parking and directions."
+    },
+    "reservation": {
+      "title": "Book a table, room, wedding or event",
+      "description": "Book a table at the restaurant, a room at the guesthouse or a date for your wedding or party at Selský dvůr Nový Drahov. Confirmation by e-mail."
+    },
+    "news": {
+      "title": "News – opening hours and updates",
+      "description": "What is new at Selský dvůr Nový Drahov: changes to opening hours, events, new menu and seasonal specials."
+    },
+    "privacy": {
+      "title": "Privacy policy",
+      "description": "Which personal data Selský dvůr Nový Drahov processes, why, and who can access it."
+    }
   }
 }

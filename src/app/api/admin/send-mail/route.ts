@@ -1,7 +1,7 @@
 import { FieldValue } from "firebase-admin/firestore";
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { ApiError, db, handler, requireAdmin } from "@/lib/server/admin";
+import { ApiError, countLimit, db, handler, requireAdmin } from "@/lib/server/admin";
 import { sendMail, type MailTone } from "@/lib/server/mail";
 import { localeSchema } from "@/lib/server/reservations";
 import { freeTemplates, templateMail } from "@/lib/server/templates";
@@ -38,6 +38,8 @@ export const POST = handler(async (request) => {
   const input = parsed.data;
 
   if (input.action === "template") return NextResponse.json(await templateMail(input.template, input.type, input.locale));
+  // Pojistka pro případ ukradeného účtu: z administrace nejde rozeslat spam.
+  await countLimit("admin-send-mail", 100, 24 * 60);
 
   const reservationTemplate = !["universal", "contactReceived", "answer"].includes(input.template);
   const sent = await sendMail({

@@ -6,8 +6,8 @@ import { contact } from "@/lib/contact";
 import { formatDay, pragueNow } from "@/lib/dates";
 import { localize } from "@/lib/localized";
 import { getHours, getMenu, getNews } from "@/lib/server/public-data";
+import { seoMeta } from "@/lib/server/page-meta";
 import { googleReviews, reviewsSummary } from "@/lib/reviews-data";
-import { languageVersions } from "@/lib/pages";
 import { BusinessData } from "@/components/home/BusinessData";
 import { FarmPanorama } from "@/components/home/FarmPanorama";
 import { DaysStrip } from "@/components/home/DaysStrip";
@@ -18,12 +18,7 @@ type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "metadata" });
-  return {
-    title: { absolute: t("siteName") },
-    description: t("siteDescription"),
-    alternates: { canonical: `/${locale}`, languages: languageVersions("") },
-  };
+  return seoMeta(locale, "home", "");
 }
 
 /** Začátek textu do dvou tří řádků, celý text je na stránce Aktuality. */

@@ -20,6 +20,14 @@ export async function BusinessData({ description }: { description: string }) {
     email: contact.email,
     address: { "@type": "PostalAddress", streetAddress: contact.street, addressLocality: town, postalCode, addressCountry: "CZ" },
     hasMap: GOOGLE_MAPS_URL,
+    geo: { "@type": "GeoCoordinates", latitude: 50.1390043, longitude: 12.3926683 },
+    servesCuisine: ["Czech", "Česká kuchyně"],
+    acceptsReservations: true,
+    menu: `${siteUrl()}/cs/restaurace`,
+    priceRange: "$$",
+    areaServed: ["Skalná", "Cheb", "Františkovy Lázně", "Karlovarský kraj"],
+    availableLanguage: ["cs", "de", "en"],
+    potentialAction: { "@type": "ReserveAction", target: `${siteUrl()}/cs/rezervace` },
     ...(hours && {
       openingHoursSpecification: hours.week.flatMap((day, i) =>
         day.closed ? [] : [{ "@type": "OpeningHoursSpecification", dayOfWeek: days[i], opens: day.open, closes: day.close }]

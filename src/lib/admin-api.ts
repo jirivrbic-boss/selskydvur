@@ -48,7 +48,7 @@ const messages: Record<string, string> = {
   "mail-failed": "E-mail se nepodařilo odeslat, zpráva zůstala mezi čekajícími. Zkontrolujte nastavení pošty.",
   "ai-failed": "AI teď odpověď nepřipravila. Zkuste to za chvíli, nebo ji napište sami.",
   "ai-not-configured": "AI ještě není zapojená, chybí klíč ANTHROPIC_API_KEY.",
-  "too-many-requests": "Denní strop pro AI je vyčerpaný, zítra se obnoví.",
+  "too-many-requests": "Denní limit je vyčerpaný (ochrana proti zneužití účtu), zítra se obnoví.",
   "email-exists": "Účet s tímto e-mailem už existuje.",
   "own-account": "Vlastní účet si nemůžete změnit ani smazat.",
   "no-subscribers": "Zatím nikdo odběr nepotvrdil, není komu posílat.",
