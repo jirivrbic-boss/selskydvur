@@ -92,7 +92,7 @@ export function FarmPanorama({ intro }: { intro: ReactNode }) {
       {/* Skutečný dvůr za nadpisem: nahoře vidět, směrem ke kresbě mizí */}
       <div className="relative isolate">
         <div className="farm-photo" aria-hidden>
-          <Image src="/Fotky/Exterier_Dvur/nove-7-scaled.jpg" alt="" fill priority className="object-cover object-[50%_40%]" sizes="100vw" />
+          <Image src="/Fotky/Exterier_Dvur/DSC_7546.jpg" alt="" fill priority className="object-cover object-[50%_35%]" sizes="100vw" />
         </div>
         {intro}
       </div>
