@@ -248,7 +248,7 @@
     @apply pointer-events-none absolute inset-0 -z-10;
     opacity: 0.75;
     filter: saturate(0.9);
-    mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 82%, transparent 98%),
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 8%, #000 32%, transparent 62%),
       linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
     mask-composite: intersect;
   }
