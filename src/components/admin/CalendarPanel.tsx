@@ -188,6 +188,9 @@ export function CalendarPanel() {
                 <span className="block text-sm font-normal">Mění se v části Provozní doba.</span>
               </p>
             )}
+            {noBooking(selected).length > 0 && (
+              <p className="closed-day mt-2 rounded-md p-3 font-semibold">{noBooking(selected).map((a) => blockedLabels[a]).join(", ")}</p>
+            )}
             <ul className="mt-2">
               {rooms.map((r) => <li key={r.id}>{localize(r.name, "cs")}: volno {freeRooms(r, stays, selected)} z {r.count}</li>)}
             </ul>

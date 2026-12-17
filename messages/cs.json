@@ -179,7 +179,12 @@
       "events": "Svatby a akce nepřijímáme"
     },
     "closedAll": "Celý statek má zavřeno",
-    "booked": "Obsazeno"
+    "booked": "Obsazeno",
+    "blockedArea": {
+      "restaurant": "Stůl nejde rezervovat",
+      "pension": "Pokoje nejde rezervovat",
+      "events": "Svatby a akce nejde rezervovat"
+    }
   },
   "gallery": {
     "title": "Galerie",

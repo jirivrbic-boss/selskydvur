@@ -44,6 +44,10 @@ export function EventsCalendar() {
   const closed = (area: (typeof areas)[number]) => closures.some((c) => c.area === area);
   // Běžné pondělní zavření restaurace kalendář nebarví, jen mimořádné dny.
   const specialClosure = (key: string) => closuresOn(hours, key).filter((c) => c.special);
+  // Dny, kdy je otevřeno, ale stůl nebo pokoj se rezervovat nedá (svatby řeší „Obsazeno“).
+  const noBooking = (key: string) =>
+    (["restaurant", "pension"] as const).filter((a) => bookingBlocked(hours, key, a) && !closuresOn(hours, key).some((c) => c.area === a));
+  const selectedNoBooking = noBooking(selected);
 
   return (
     <div className="grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
@@ -54,9 +58,17 @@ export function EventsCalendar() {
             const list = events.filter((e) => e.date === key);
             const shut = key >= today ? specialClosure(key) : [];
             const booked = key >= today && bookingBlocked(hours, key, "events") && !list.some((e) => e.blocks);
+            const blocked = key >= today ? noBooking(key) : [];
             return {
-              tone: key === selected ? "selected" : key < today ? "muted" : list.length || booked ? "taken" : shut.length ? "closed" : "free",
-              hint: [...shut.map((c) => t(`closedArea.${c.area}`)), ...list.map(title), ...(booked ? [t("booked")] : [])].join(", ") || undefined,
+              tone:
+                key === selected ? "selected" : key < today ? "muted" : list.length || booked ? "taken" : shut.length || blocked.length ? "closed" : "free",
+              hint:
+                [
+                  ...shut.map((c) => t(`closedArea.${c.area}`)),
+                  ...blocked.map((a) => t(`blockedArea.${a}`)),
+                  ...list.map(title),
+                  ...(booked ? [t("booked")] : []),
+                ].join(", ") || undefined,
               extra: key >= today && <OccupancyBar share={1 - free(key) / Math.max(1, total)} />,
             };
           }}
@@ -95,6 +107,13 @@ export function EventsCalendar() {
                 {closures.length === areas.length && closures[0].note && <p>{closures[0].note}</p>}
               </div>
             )}
+            {selectedNoBooking.length > 0 && (
+              <div className="closed-day mt-5 rounded-md p-4 text-lg">
+                <ul className="font-semibold">
+                  {selectedNoBooking.map((a) => <li key={a}>{t(`blockedArea.${a}`)}</li>)}
+                </ul>
+              </div>
+            )}
             {!closed("events") && (
               <p className={`mt-5 rounded-md p-4 text-lg font-semibold ${hallBlocked ? "bg-brick/10 text-brick" : "bg-forest/10 text-forest"}`}>
                 {blocker ? t("hallTaken", { title: title(blocker) }) : hallBlocked ? t("booked") : t("hallFree")}
@@ -115,7 +134,7 @@ export function EventsCalendar() {
                   {t("requestWedding")}
                 </Link>
               )}
-              {!closed("pension") && (
+              {!closed("pension") && !selectedNoBooking.includes("pension") && (
                 <Link href={`/rezervace?typ=pokoj&datum=${selected}`} className="btn-secondary">
                   {t("requestRoom")}
                 </Link>

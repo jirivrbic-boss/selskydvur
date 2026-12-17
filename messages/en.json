@@ -179,7 +179,12 @@
       "events": "No weddings or events"
     },
     "closedAll": "The whole farm is closed",
-    "booked": "Booked"
+    "booked": "Booked",
+    "blockedArea": {
+      "restaurant": "No table bookings",
+      "pension": "No room bookings",
+      "events": "No wedding or event bookings"
+    }
   },
   "gallery": {
     "title": "Gallery",

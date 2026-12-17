@@ -179,7 +179,12 @@
       "events": "Keine Hochzeiten oder Feiern"
     },
     "closedAll": "Der ganze Hof ist geschlossen",
-    "booked": "Ausgebucht"
+    "booked": "Ausgebucht",
+    "blockedArea": {
+      "restaurant": "Keine Tischreservierung",
+      "pension": "Keine Zimmerreservierung",
+      "events": "Keine Reservierung für Hochzeiten und Feiern"
+    }
   },
   "gallery": {
     "title": "Galerie",
